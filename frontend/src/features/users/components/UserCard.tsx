@@ -76,10 +76,10 @@ export default function UserCard({
             {serverId && <UserRoles userId={user.id} serverId={serverId} />}
 
             {currentUserId !== user.id && (
-              <>
+              <div className="mt-3 flex flex-col gap-3 border-t border-zinc-200 pt-3 empty:hidden dark:border-zinc-700">
                 <MutualServers userId={user.id} />
                 <MutualFriends userId={user.id} />
-              </>
+              </div>
             )}
           </div>
         </>
