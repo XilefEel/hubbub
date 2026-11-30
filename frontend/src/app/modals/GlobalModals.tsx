@@ -2,6 +2,7 @@ import CreateChannelModal from "@/features/channels/modals/CreateChannelModal";
 import DeleteChannelModal from "@/features/channels/modals/DeleteChannelModal";
 import EditChannelModal from "@/features/channels/modals/EditChannelModal";
 import CreateGroupModal from "@/features/conversations/modals/GroupModal";
+import KickMemberModal from "@/features/members/modals/KickMemberModal";
 import DeleteMessageModal from "@/features/messages/modals/DeleteMessageModal";
 import RoleModal from "@/features/roles/modals/RoleModal";
 import DeleteServerModal from "@/features/servers/modals/DeleteServerModal";
@@ -26,6 +27,7 @@ export default function GlobalModals() {
       <ChangePasswordModal />
       <CreateGroupModal />
       <RoleModal />
+      <KickMemberModal />
     </>
   );
 }

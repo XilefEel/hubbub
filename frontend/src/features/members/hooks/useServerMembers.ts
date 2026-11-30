@@ -82,6 +82,22 @@ export function useBanMember(serverId: string) {
   });
 }
 
+export function useKickMember() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ serverId, userId }: { serverId: string; userId: string }) =>
+      pb.send<void>(`/api/servers/${serverId}/members/${userId}`, {
+        method: "DELETE",
+      }),
+    onSuccess: (_data, { serverId }) => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.serverMembers.byServer(serverId),
+      });
+    },
+  });
+}
+
 export function useMemberRoles(serverId: string, userId: string) {
   const { data: members } = useServerMembers(serverId);
 

@@ -44,6 +44,10 @@ import {
   type UpdateUsernameSlice,
   updateUsernameSlice,
 } from "@/features/settings/modals/updateUsernameSlice";
+import {
+  type KickMemberSlice,
+  kickMemberSlice,
+} from "@/features/members/modals/kickMemberSlice";
 import { type RoleSlice, roleSlice } from "@/features/roles/modals/roleSlice";
 
 export type ModalStore = ServerSlice &
@@ -57,7 +61,8 @@ export type ModalStore = ServerSlice &
   UpdateUsernameSlice &
   ChangePasswordSlice &
   GroupSlice &
-  RoleSlice;
+  RoleSlice &
+  KickMemberSlice;
 
 export type Slice<T> = StateCreator<ModalStore, [], [], T>;
 
@@ -74,4 +79,5 @@ export const useModalStore = create<ModalStore>((...a) => ({
   ...changePasswordSlice(...a),
   ...groupSlice(...a),
   ...roleSlice(...a),
+  ...kickMemberSlice(...a),
 }));

@@ -13,6 +13,7 @@ import {
   useRoles,
 } from "@/features/roles/hooks/useRoles";
 import { useMyPerms, useMyRank } from "@/features/roles/hooks/usePermissions";
+import { useKickMemberModal } from "../modals/useKickMemberModal";
 
 export default function MemberContextMenu({
   member,
@@ -30,6 +31,8 @@ export default function MemberContextMenu({
   const { data: roles } = useRoles(serverId);
   const addMemberRole = useAddMemberRole(serverId);
   const removeMemberRole = useRemoveMemberRole(serverId);
+
+  const { openModal } = useKickMemberModal();
 
   const myPerms = useMyPerms(serverId);
   const myRank = useMyRank(serverId);
@@ -55,8 +58,7 @@ export default function MemberContextMenu({
     }
   };
 
-  // TODO: Add kick and ban functionality
-  // const handleKickMember = () => {...}
+  // TODO: Add  ban functionality
   // const handleBanMember = () => {...}
 
   return (
@@ -88,7 +90,7 @@ export default function MemberContextMenu({
           />
 
           <ContextMenuItem
-            action={() => {}}
+            action={() => openModal(serverId, member)}
             Icon={UserMinus}
             label="Kick"
             show={myPerms.KickMembers}
