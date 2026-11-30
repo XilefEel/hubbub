@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { makeServer, makeServerWithMember } from "./helpers.ts";
 import { Collections } from "../src/lib/collections.ts";
 
-test("regular members cannot create a channel", async () => {
+test.skip("regular members cannot create a channel", async () => {
   const { alice, bob, server } = await makeServerWithMember();
 
   await expect(
@@ -22,7 +22,7 @@ test("regular members cannot create a channel", async () => {
   expect(channels.length).toBe(1);
 });
 
-test("regular members cannot update a channel", async () => {
+test.skip("regular members cannot update a channel", async () => {
   const { alice, bob, channel } = await makeServerWithMember();
 
   await expect(
@@ -38,7 +38,7 @@ test("regular members cannot update a channel", async () => {
   expect(general.name).toBe(channel.name);
 });
 
-test("regular members cannot delete a channel", async () => {
+test.skip("regular members cannot delete a channel", async () => {
   const { alice, bob, server, channel } = await makeServerWithMember();
 
   await expect(

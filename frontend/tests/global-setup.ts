@@ -1,3 +1,5 @@
+/// <reference types="node" />
+
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import { rmSync } from "node:fs";
 import path from "node:path";

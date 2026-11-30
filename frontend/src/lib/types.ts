@@ -19,6 +19,7 @@ export type PresenceStatus = (typeof PRESENCE_STATUSES)[number];
 
 export type User = BaseRecord & {
   name: string;
+  email: string;
   bio?: string;
   bannerColor?: string;
   avatar?: string;
