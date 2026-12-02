@@ -15,4 +15,5 @@ const (
 	Stickers            = "stickers"
 	UserStickers        = "user_stickers"
 	Roles               = "roles"
+	ServerBans          = "server_bans"
 )
