@@ -68,13 +68,15 @@ export function useCurrentMember(serverId: string) {
   return members?.find((m) => m.user === userId) ?? null;
 }
 
-export function useBanMember(serverId: string) {
+export function useBanMember() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (membershipId: string) =>
-      pb.collection(Collections.ServerMembers).delete(membershipId),
-    onSuccess: () => {
+    mutationFn: ({ serverId, userId }: { serverId: string; userId: string }) =>
+      pb.send<void>(`/api/servers/${serverId}/bans/${userId}`, {
+        method: "POST",
+      }),
+    onSuccess: (_data, { serverId }) => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.serverMembers.byServer(serverId),
       });

@@ -3,6 +3,7 @@ import DeleteChannelModal from "@/features/channels/modals/DeleteChannelModal";
 import EditChannelModal from "@/features/channels/modals/EditChannelModal";
 import CreateGroupModal from "@/features/conversations/modals/GroupModal";
 import KickMemberModal from "@/features/members/modals/KickMemberModal";
+import BanMemberModal from "@/features/members/modals/BanMemberModal";
 import DeleteMessageModal from "@/features/messages/modals/DeleteMessageModal";
 import RoleModal from "@/features/roles/modals/RoleModal";
 import DeleteServerModal from "@/features/servers/modals/DeleteServerModal";
@@ -28,6 +29,7 @@ export default function GlobalModals() {
       <CreateGroupModal />
       <RoleModal />
       <KickMemberModal />
+      <BanMemberModal />
     </>
   );
 }
