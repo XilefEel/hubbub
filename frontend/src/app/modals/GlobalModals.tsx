@@ -5,7 +5,6 @@ import CreateGroupModal from "@/features/conversations/modals/GroupModal";
 import KickMemberModal from "@/features/members/modals/KickMemberModal";
 import BanMemberModal from "@/features/members/modals/BanMemberModal";
 import DeleteMessageModal from "@/features/messages/modals/DeleteMessageModal";
-import RoleModal from "@/features/roles/modals/RoleModal";
 import DeleteServerModal from "@/features/servers/modals/DeleteServerModal";
 import JoinServerModal from "@/features/servers/modals/JoinServerModal";
 import ServerModal from "@/features/servers/modals/ServerModal";
@@ -27,7 +26,6 @@ export default function GlobalModals() {
       <UpdateUsernameModal />
       <ChangePasswordModal />
       <CreateGroupModal />
-      <RoleModal />
       <KickMemberModal />
       <BanMemberModal />
     </>

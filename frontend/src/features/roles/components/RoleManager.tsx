@@ -4,15 +4,14 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 import { useServerDetail } from "@/features/servers/hooks/useServers";
 import { pb } from "@/lib/pocketbase";
+import { DEFAULT_COLOR } from "@/lib/constants";
 
 export default function RoleManager({
   serverId,
-  setSelectedRole,
-  setMode,
+  onSelect,
 }: {
   serverId: string;
-  setSelectedRole: (role: Role | null) => void;
-  setMode: (mode: "create" | "edit") => void;
+  onSelect: (role: Role | null) => void;
 }) {
   const { data: server } = useServerDetail(serverId);
 
@@ -38,8 +37,8 @@ export default function RoleManager({
   const isOwner = server?.owner === pb.authStore.record?.id;
 
   return (
-    <div className="mr-4 flex w-60 flex-col gap-1 overflow-y-auto border-r border-zinc-200 pr-2 text-sm dark:border-zinc-700">
-      <div className="mb-2 px-2">
+    <div className="flex flex-col gap-1">
+      <div className="mb-2">
         <p className="text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
           Roles ({roles?.length ?? 0})
         </p>
@@ -48,6 +47,8 @@ export default function RoleManager({
           <p className="mt-0.5 text-xs text-zinc-400 dark:text-zinc-500">
             Drag to reorder. Roles higher in the list can manage roles below
             them.
+            <br />
+            Click a role to edit its permissions.
           </p>
         )}
       </div>
@@ -60,24 +61,22 @@ export default function RoleManager({
           onDragOver={(e) => e.preventDefault()}
           onDrop={() => handleDrop(role.id)}
           onDragEnd={() => setDragId(null)}
-          onClick={() => {
-            setSelectedRole(role);
-            setMode("edit");
-          }}
-          className="dark:hover:bg-zinc-750 flex rounded-md px-2 py-1 hover:bg-zinc-50"
+          onClick={() => onSelect(role)}
+          className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-zinc-600 transition-colors duration-100 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-700/50"
         >
-          @{role.name}
+          <span
+            style={{ backgroundColor: role.color || DEFAULT_COLOR }}
+            className="size-3 shrink-0 rounded-full"
+          />
+          <span className="truncate">{role.name}</span>
         </button>
       ))}
 
       <button
-        onClick={() => {
-          setSelectedRole(null);
-          setMode("create");
-        }}
-        className="dark:hover:bg-zinc-750 flex items-center gap-1 rounded-md px-2 py-1 hover:bg-zinc-50"
+        onClick={() => onSelect(null)}
+        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-zinc-600 transition-colors duration-100 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-700/50"
       >
-        <Plus className="size-3.5 shrink-0" /> Create new role
+        <Plus className="size-4 shrink-0" /> Create new role
       </button>
     </div>
   );

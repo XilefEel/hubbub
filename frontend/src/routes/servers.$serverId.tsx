@@ -3,9 +3,9 @@ import Tooltip from "@/components/ui/Tooltip";
 import ChannelList from "@/features/channels/components/ChannelList";
 import { useChannelsSubscription } from "@/features/channels/hooks/useChannels";
 import MemberList from "@/features/members/components/MemberList";
-import { useRoleModal } from "@/features/roles/modals/useRoleModal";
 import { useMyPerms } from "@/features/roles/hooks/usePermissions";
 import { usePanelSync } from "@/features/servers/hooks/usePanelSync";
+import { useServerModal } from "@/features/servers/modals/useServerModal";
 import {
   serverDetailOptions,
   useServerDetail,
@@ -44,7 +44,7 @@ function ServerPage() {
   const { serverId } = Route.useParams();
   const { data: server, isLoading, isError, error } = useServerDetail(serverId);
 
-  const { openModal } = useRoleModal();
+  const { openEdit } = useServerModal();
 
   const channelsRef = useRef<PanelImperativeHandle>(null);
   const membersRef = useRef<PanelImperativeHandle>(null);
@@ -111,7 +111,7 @@ function ServerPage() {
 
             {myPerms.ManageRoles && (
               <div
-                onClick={() => openModal(serverId)}
+                onClick={() => server && openEdit(server, "roles")}
                 className="mb-4 text-sm text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-300"
               >
                 Manage Roles

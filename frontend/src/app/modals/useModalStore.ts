@@ -52,7 +52,6 @@ import {
   type BanMemberSlice,
   banMemberSlice,
 } from "@/features/members/modals/banMemberSlice";
-import { type RoleSlice, roleSlice } from "@/features/roles/modals/roleSlice";
 
 export type ModalStore = ServerSlice &
   JoinServerSlice &
@@ -65,7 +64,6 @@ export type ModalStore = ServerSlice &
   UpdateUsernameSlice &
   ChangePasswordSlice &
   GroupSlice &
-  RoleSlice &
   KickMemberSlice &
   BanMemberSlice;
 
@@ -83,7 +81,6 @@ export const useModalStore = create<ModalStore>((...a) => ({
   ...updateUsernameSlice(...a),
   ...changePasswordSlice(...a),
   ...groupSlice(...a),
-  ...roleSlice(...a),
   ...kickMemberSlice(...a),
   ...banMemberSlice(...a),
 }));
