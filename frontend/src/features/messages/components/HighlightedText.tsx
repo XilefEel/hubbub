@@ -14,10 +14,7 @@ export default function HighlightedText({
     <>
       {parseMentions(mentions, content).map((part, i) =>
         i % 2 === 1 ? (
-          <span
-            key={i}
-            className="rounded bg-primary/10 text-primary"
-          >
+          <span key={i} className="bg-selected text-primary rounded">
             {part}
           </span>
         ) : (

@@ -35,7 +35,7 @@ export default function VoiceTile({
         return (
           <div
             className={cn(
-              "relative overflow-hidden rounded-2xl bg-card ring-2",
+              "bg-background relative overflow-hidden rounded-2xl ring-2",
               participant.isSpeaking ? "ring-ring" : "ring-transparent",
             )}
           >
@@ -45,19 +45,21 @@ export default function VoiceTile({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-foreground">
+              <div className="bg-foreground flex h-full w-full items-center justify-center">
                 <UserAvatar user={user} size="size-16" />
               </div>
             )}
 
-            <div className="absolute bottom-2 left-2 flex items-center gap-3 rounded-lg bg-overlay px-3 py-1">
-              {showMuted && <MicOff className="size-4 shrink-0 text-destructive-text" />}
-
-              {isDeafened && participant.isLocal && (
-                <HeadphoneOff className="size-4 shrink-0 text-destructive-text" />
+            <div className="bg-overlay absolute bottom-2 left-2 flex items-center gap-3 rounded-lg px-3 py-1">
+              {showMuted && (
+                <MicOff className="text-destructive-text size-4 shrink-0" />
               )}
 
-              <span className="text-sm font-medium text-background">
+              {isDeafened && participant.isLocal && (
+                <HeadphoneOff className="text-destructive-text size-4 shrink-0" />
+              )}
+
+              <span className="text-background text-sm font-medium">
                 {participant.name || participant.identity}
               </span>
             </div>

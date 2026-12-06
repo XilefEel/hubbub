@@ -41,7 +41,7 @@ export function EmojiPickerPopover({
               onEmojiSelect(emoji);
               setOpen(false);
             }}
-            className="bg-popover flex h-90 w-75 flex-col rounded-lg border shadow-md"
+            className="bg-background flex h-90 w-75 flex-col rounded-lg border shadow-md"
           >
             <EmojiPicker.Search
               className="text-foreground mx-2 mt-2 rounded-lg border px-2 py-1 text-sm outline-none focus:outline-none"
@@ -61,7 +61,7 @@ export function EmojiPickerPopover({
                     ...props
                   }: EmojiPickerListCategoryHeaderProps) => (
                     <div
-                      className="bg-popover text-muted-foreground px-3 pt-3 pb-1.5 text-xs font-medium"
+                      className="bg-background text-muted-foreground px-3 pt-3 pb-1.5 text-xs font-medium"
                       {...props}
                     >
                       {category.label}

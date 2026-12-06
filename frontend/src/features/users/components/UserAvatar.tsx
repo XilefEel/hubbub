@@ -23,13 +23,7 @@ export default function UserAvatar({
       className={cn("shrink-0 rounded-full object-cover", size, className)}
     />
   ) : (
-    <div
-      className={cn(
-        "shrink-0 rounded-full bg-primary/10",
-        size,
-        className,
-      )}
-    />
+    <div className={cn("bg-selected shrink-0 rounded-full", size, className)} />
   );
 
   if (!showStatus || !user) return avatar;

@@ -12,7 +12,7 @@ export default function MentionSuggestions({
   handleSelectMention: (user: User) => void;
 }) {
   return (
-    <ul className="bg-popover absolute bottom-full mb-2 w-64 overflow-hidden rounded-xl border shadow-lg">
+    <ul className="bg-background absolute bottom-full mb-2 w-64 overflow-hidden rounded-xl border shadow-lg">
       {mentions.map((user, i) => (
         <li key={user.id}>
           <button

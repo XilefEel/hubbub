@@ -20,10 +20,6 @@
   --background: var(--color-white);
   --foreground: var(--color-zinc-900);
 
-  --card: var(--color-white);
-  --card-foreground: var(--color-zinc-900);
-  --popover: var(--color-white);
-  --popover-foreground: var(--color-zinc-900);
   --sidebar: var(--color-white);
 
   --primary: var(--color-teal-600);
@@ -55,16 +51,16 @@
 
   --scrollbar-thumb: rgb(from var(--color-zinc-300) r g b / 0.5);
   --scrollbar-thumb-hover: rgb(from var(--color-zinc-400) r g b / 0.5);
+
+  --selected: color-mix(in oklab, var(--primary) 10%, transparent);
+  --selected-hover: color-mix(in oklab, var(--primary) 15%, transparent);
+  --selected-border: var(--primary);
 }
 
 .dark {
   --background: var(--color-zinc-800);
   --foreground: var(--color-zinc-100);
 
-  --card: var(--color-zinc-800);
-  --card-foreground: var(--color-zinc-100);
-  --popover: var(--color-zinc-800);
-  --popover-foreground: var(--color-zinc-100);
   --sidebar: var(--color-zinc-850);
 
   --primary: var(--color-teal-500);
@@ -90,16 +86,16 @@
 
   --scrollbar-thumb: rgb(from var(--color-zinc-700) r g b / 0.5);
   --scrollbar-thumb-hover: rgb(from var(--color-zinc-600) r g b / 0.5);
+
+  --selected: color-mix(in oklab, var(--primary) 10%, transparent);
+  --selected-hover: color-mix(in oklab, var(--primary) 15%, transparent);
+  --selected-border: var(--primary);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-sidebar: var(--sidebar);
 
   --color-primary: var(--primary);
@@ -128,6 +124,10 @@
   --color-presence-offline: var(--presence-offline);
 
   --color-overlay: var(--overlay);
+
+  --color-selected: var(--selected);
+  --color-selected-hover: var(--selected-hover);
+  --color-selected-border: var(--selected-border);
 }
 
 @layer base {

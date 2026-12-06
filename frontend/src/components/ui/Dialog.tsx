@@ -24,7 +24,7 @@ export default function Dialog({
           className={cn(
             "fixed w-full rounded-xl p-4 shadow-lg",
             "top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2",
-            "text-foreground bg-card border",
+            "text-foreground bg-background border",
             "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
             "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
             width,

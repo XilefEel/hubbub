@@ -49,7 +49,7 @@ export function StickerMessage({ sticker }: { sticker: Sticker | undefined }) {
         }}
         className="backdrop:bg-overlay m-auto bg-transparent backdrop:backdrop-blur-sm"
       >
-        <div className="bg-card flex flex-col gap-2 rounded-xl border p-2 shadow-2xl">
+        <div className="bg-background flex flex-col gap-2 rounded-xl border p-2 shadow-2xl">
           <img
             src={full}
             alt="sticker"

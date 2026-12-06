@@ -47,7 +47,7 @@ export default function Select<T extends string>({
           align="end"
           sideOffset={4}
           className={cn(
-            "bg-popover z-50 min-w-(--radix-select-trigger-width) rounded-md border shadow-md",
+            "bg-background z-50 min-w-(--radix-select-trigger-width) rounded-md border shadow-md",
             "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
             "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           )}
@@ -59,7 +59,7 @@ export default function Select<T extends string>({
                 value={o.value}
                 className={cn(
                   "flex items-center justify-between gap-2 rounded px-3 py-1.5 transition-colors duration-100 outline-none select-none",
-                  "text-popover-foreground text-sm",
+                  "text-foreground text-sm",
                   "data-highlighted:bg-accent",
                 )}
               >

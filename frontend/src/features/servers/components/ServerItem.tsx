@@ -21,7 +21,7 @@ export default function ServerItem({
       <div className="group relative flex w-full justify-center">
         <span
           className={cn(
-            "absolute top-1/2 left-0 w-1 -translate-y-1/2 rounded-r-full bg-foreground",
+            "bg-foreground absolute top-1/2 left-0 w-1 -translate-y-1/2 rounded-r-full",
             "transition-[height] duration-100",
             selectedServerId === server.id ? "h-10" : "h-0 group-hover:h-5",
           )}
@@ -37,8 +37,8 @@ export default function ServerItem({
                 "flex size-10 shrink-0 items-center justify-center overflow-hidden",
                 "transition-[border-radius,background-color] duration-100",
                 selectedServerId === server.id
-                  ? "rounded-xl bg-primary text-primary-foreground"
-                  : "rounded-[50%] bg-muted hover:rounded-xl hover:bg-accent text-foreground",
+                  ? "bg-primary text-primary-foreground rounded-xl"
+                  : "bg-muted hover:bg-accent text-foreground rounded-[50%] hover:rounded-xl",
               )}
             >
               {server.icon ? (
@@ -55,7 +55,7 @@ export default function ServerItem({
             </Link>
 
             {hasMentions && (
-              <span className="absolute -right-1 -bottom-1 rounded-full bg-destructive px-1.5 text-xs font-medium text-destructive-foreground">
+              <span className="bg-destructive text-destructive-foreground absolute -right-1 -bottom-1 rounded-full px-1.5 text-xs font-medium">
                 {unreads!.mentions > 99 ? "99+" : unreads!.mentions}
               </span>
             )}

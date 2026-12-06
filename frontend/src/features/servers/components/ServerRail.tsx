@@ -1,6 +1,5 @@
 import { useServerId, useServers } from "../hooks/useServers";
 import { Compass, Plus, Settings } from "lucide-react";
-import { cn } from "cn";
 import ServerSkeleton from "./ServerSkeleton";
 import { useSettingsModal } from "@/features/settings/modals/useSettingsModal";
 import { useJoinServerModal } from "../modals/useJoinServerModal";

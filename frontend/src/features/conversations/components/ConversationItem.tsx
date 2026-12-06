@@ -65,7 +65,7 @@ export default function ConversationItem({
         )}
       >
         {unread && (
-          <span className="absolute top-1/2 -left-0.5 h-4 w-1 -translate-y-1/2 rounded-full bg-primary" />
+          <span className="bg-primary absolute top-1/2 -left-0.5 h-4 w-1 -translate-y-1/2 rounded-full" />
         )}
 
         <ConversationAvatar
@@ -82,7 +82,7 @@ export default function ConversationItem({
 
         <div className="relative flex shrink-0 items-center justify-end">
           {participants.length > 0 && (
-            <span className="flex items-center gap-1.5 rounded-full bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary transition-opacity duration-100 group-hover:opacity-0">
+            <span className="bg-selected text-primary flex items-center gap-1.5 rounded-full px-1.5 py-0.5 text-xs font-medium transition-opacity duration-100 group-hover:opacity-0">
               <Phone className="size-3 shrink-0" />
               {participants.length}
             </span>
@@ -97,7 +97,7 @@ export default function ConversationItem({
                   "absolute inset-y-0 right-0 flex items-center",
               )}
             >
-              <X className="size-4 text-muted-foreground transition-colors duration-100 hover:text-foreground" />
+              <X className="text-muted-foreground hover:text-foreground size-4 transition-colors duration-100" />
             </button>
           </Tooltip>
         </div>

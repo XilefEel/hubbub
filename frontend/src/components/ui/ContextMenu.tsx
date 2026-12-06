@@ -26,7 +26,7 @@ export function ContextMenu({
             e.stopPropagation();
           }}
           className={cn(
-            "bg-popover z-50 min-w-55 rounded-lg border p-2 shadow-lg select-none",
+            "bg-background z-50 min-w-55 rounded-lg border p-2 shadow-lg select-none",
             "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
             "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           )}
@@ -64,7 +64,7 @@ export function ContextMenuItem({
       onClick={(e) => e.stopPropagation()}
       className={cn(
         "flex items-center gap-3 rounded px-2 py-1.5 text-sm transition-colors duration-100 outline-none",
-        "text-popover-foreground",
+        "text-foreground",
         "data-highlighted:bg-accent",
         isDelete &&
           "text-destructive-text data-highlighted:bg-destructive-subtle",
@@ -103,7 +103,7 @@ export function ContextSubMenu({
         disabled={disabled}
         className={cn(
           "flex items-center gap-3 rounded px-2 py-1.5 text-sm transition-colors duration-100 outline-none",
-          "text-popover-foreground",
+          "text-foreground",
           "data-highlighted:bg-accent data-[state=open]:bg-accent",
           disabled && "pointer-events-none opacity-50",
         )}
@@ -119,7 +119,7 @@ export function ContextSubMenu({
           alignOffset={-8}
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            "bg-popover z-50 min-w-56 rounded-lg border p-2 shadow-lg select-none",
+            "bg-background z-50 min-w-56 rounded-lg border p-2 shadow-lg select-none",
             "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
             "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           )}
@@ -152,8 +152,7 @@ export function ContextMenuCheckboxItem({
       onClick={(e) => e.stopPropagation()}
       className={cn(
         "flex items-center gap-3 rounded py-1.5 text-sm transition-colors duration-100 outline-none",
-        "text-popover-foreground",
-        "data-highlighted:bg-accent",
+        "text-foreground data-highlighted:bg-accent",
         disabled && "pointer-events-none opacity-50",
       )}
     >

@@ -92,7 +92,7 @@ export default function MessageInput({
           className={cn(
             "text-primary fixed inset-0 z-50 flex flex-col items-center justify-center gap-2 rounded-2xl",
             "border-primary border-2 border-dashed",
-            "bg-primary/10",
+            "bg-selected",
           )}
         >
           <Upload className="size-8 shrink-0" />

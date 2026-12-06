@@ -20,9 +20,9 @@ export default function ReactionRow({
           key={emoji}
           onClick={() => onToggle(emoji)}
           className={cn(
-            "rounded-full border border-transparent bg-muted px-2 py-1 text-sm transition-colors duration-100 hover:bg-accent",
+            "bg-muted hover:bg-accent rounded-full border border-transparent px-2 py-1 text-sm transition-colors duration-100",
             reactedByMe &&
-              "border-primary bg-primary/10 hover:bg-primary/15",
+              "border-selected-border bg-selected hover:bg-selected-hover",
           )}
         >
           {emoji} {count}

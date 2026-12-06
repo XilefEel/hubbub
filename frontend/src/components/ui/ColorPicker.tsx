@@ -29,7 +29,7 @@ export default function ColorPicker({
           side={side}
           align={align}
           className={cn(
-            "bg-popover text-popover-foreground z-50 rounded-lg border p-1.5 shadow-md",
+            "bg-background text-foreground z-50 rounded-lg border p-1.5 shadow-md",
             "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
             "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           )}

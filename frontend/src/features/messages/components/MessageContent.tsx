@@ -13,12 +13,12 @@ export default function MessageContent({
   const parts = mentions?.length ? parseMentions(mentions, content) : [content];
 
   return (
-    <p className="text-sm wrap-anywhere whitespace-pre-wrap text-foreground">
+    <p className="text-foreground text-sm wrap-anywhere whitespace-pre-wrap">
       {parts.map((part, i) =>
         i % 2 === 1 ? (
           <span
             key={i}
-            className="rounded bg-primary/10 px-1 font-semibold text-primary"
+            className="bg-selected text-primary rounded px-1 font-semibold"
           >
             {part}
           </span>
