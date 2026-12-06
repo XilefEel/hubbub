@@ -1,14 +1,16 @@
 import type { Slice } from "@/app/modals/useModalStore";
 import type { Server } from "@/lib/types";
 
+export type TabId = "overview" | "roles" | "bans";
+
 export type ServerSlice = {
   isServerOpen: boolean;
   serverModalServer: Server | null;
-  serverModalTab: "overview" | "roles";
+  serverModalTab: TabId;
   setServerOpen: (isOpen: boolean) => void;
   openCreateServerModal: () => void;
-  openEditServerModal: (server: Server, tab?: "overview" | "roles") => void;
-  setServerModalTab: (tab: "overview" | "roles") => void;
+  openEditServerModal: (server: Server, tab?: TabId) => void;
+  setServerModalTab: (tab: TabId) => void;
   closeServerModal: () => void;
 };
 

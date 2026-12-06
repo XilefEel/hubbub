@@ -5,8 +5,7 @@ import { cn } from "cn";
 import ServerForm from "./ServerForm";
 import RolesTab from "@/features/roles/components/RolesTab";
 import BansTab from "@/features/members/components/BansTab";
-
-type TabId = "overview" | "roles" | "bans";
+import type { TabId } from "../modals/serverSlice";
 
 const TABS: { id: TabId; label: string; Icon: LucideIcon }[] = [
   { id: "overview", label: "Overview", Icon: Settings },
@@ -26,21 +25,20 @@ export default function ServerSettings({
   closeModal: () => void;
 }) {
   const permissions = useMyPerms(server.id);
-  const canManageSettings = permissions.ManageServer;
-  const canManageRoles = permissions.ManageRoles;
 
   const allowed: Record<TabId, boolean> = {
-    overview: canManageSettings,
-    roles: canManageRoles,
+    overview: permissions.ManageServer,
+    roles: permissions.ManageRoles,
     bans: permissions.BanMembers,
   };
 
   const tabs = TABS.filter((t) => allowed[t.id]);
-  const activeTab = allowed[tab] ? tab : tabs[0].id;
+  const activeTab = allowed[tab] ? tab : tabs[0]?.id;
+  if (!activeTab) return null;
 
   return (
     <div className="flex h-120">
-      <nav className="flex w-48 shrink-0 flex-col gap-1 border-r border-zinc-200 pr-2 dark:border-zinc-700">
+      <nav className="flex w-48 shrink-0 flex-col border-r border-zinc-200 pr-2 dark:border-zinc-700">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -63,7 +61,10 @@ export default function ServerSettings({
       <div className="min-w-0 flex-1 overflow-y-auto px-6">
         {activeTab === "overview" ? (
           // edit server details
-          <ServerForm server={server} closeModal={closeModal} />
+          <>
+            <h2 className="mb-2 font-semibold">Server details</h2>
+            <ServerForm server={server} closeModal={closeModal} />
+          </>
         ) : activeTab === "roles" ? (
           <RolesTab serverId={server.id} closeModal={closeModal} />
         ) : (

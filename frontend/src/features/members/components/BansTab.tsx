@@ -1,24 +1,11 @@
-import { useMyPerms } from "@/features/roles/hooks/usePermissions";
-import { useBans } from "../hooks/useServerMembers";
+import { useServerBans } from "../hooks/useBans";
 import type { ServerBan } from "@/lib/types";
 import UserAvatar from "@/features/users/components/UserAvatar";
 import { formatDistanceToNow } from "date-fns";
 
 export default function BansTab({ serverId }: { serverId: string }) {
-  const myPerms = useMyPerms(serverId);
-  const {
-    data: bans,
-    isLoading,
-    isError,
-  } = useBans(serverId, myPerms.BanMembers);
+  const { data: bans, isLoading, isError } = useServerBans(serverId);
 
-  if (!myPerms.BanMembers) {
-    return (
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
-        You can't view bans.
-      </p>
-    );
-  }
   if (isLoading) {
     return (
       <p className="text-sm text-zinc-500 dark:text-zinc-400">Loading bans…</p>
@@ -37,7 +24,7 @@ export default function BansTab({ serverId }: { serverId: string }) {
       <h2 className="mb-2 font-semibold">Bans ({bans.length})</h2>
 
       {bans.length === 0 ? (
-        <p className="text-sm text-zinc-500">No bans yet.</p>
+        <p className="text-sm text-zinc-500">No banned users.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {bans.map((ban) => (

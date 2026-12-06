@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { pb } from "@/lib/pocketbase";
 import { queryKeys } from "@/lib/querykeys";
 import { Collections } from "@/lib/collections";
-import type { ServerBan, ServerMember } from "@/lib/types";
+import type { ServerMember } from "@/lib/types";
 import { useEffect } from "react";
 
 export function useServerMembers(serverId: string) {
@@ -68,31 +68,6 @@ export function useCurrentMember(serverId: string) {
   return members?.find((m) => m.user === userId) ?? null;
 }
 
-export function useBanMember() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ serverId, userId }: { serverId: string; userId: string }) =>
-      pb.send<void>(`/api/servers/${serverId}/bans/${userId}`, {
-        method: "POST",
-      }),
-    onSuccess: (_data, { serverId }) => {
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.serverMembers.byServer(serverId),
-      });
-    },
-  });
-}
-
-export function useBans(serverId: string, enabled = true) {
-  return useQuery({
-    queryKey: queryKeys.bans.byServer(serverId),
-    queryFn: () =>
-      pb.send<ServerBan[]>(`/api/servers/${serverId}/bans`, { method: "GET" }),
-    enabled: !!serverId && enabled,
-  });
-}
-
 export function useKickMember() {
   const queryClient = useQueryClient();
 
@@ -111,6 +86,5 @@ export function useKickMember() {
 
 export function useMemberRoles(serverId: string, userId: string) {
   const { data: members } = useServerMembers(serverId);
-
   return members?.find((m) => m.user === userId)?.expand?.roles ?? [];
 }

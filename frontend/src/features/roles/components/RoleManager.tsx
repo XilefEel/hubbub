@@ -39,9 +39,7 @@ export default function RoleManager({
   return (
     <div className="flex flex-col gap-1">
       <div className="mb-2">
-        <p className="text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
-          Roles ({roles?.length ?? 0})
-        </p>
+        <h2 className="font-semibold">Roles ({roles?.length ?? 0})</h2>
 
         {isOwner && (
           <p className="mt-0.5 text-xs text-zinc-400 dark:text-zinc-500">

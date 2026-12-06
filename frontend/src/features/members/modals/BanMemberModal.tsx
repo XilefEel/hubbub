@@ -1,6 +1,6 @@
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { useBanMemberModal } from "./useBanMemberModal";
-import { useBanMember } from "../hooks/useServerMembers";
+import { useBanMember } from "../hooks/useBans";
 
 export default function BanMemberModal() {
   const { isOpen, target, serverId, setIsOpen, closeModal } =
