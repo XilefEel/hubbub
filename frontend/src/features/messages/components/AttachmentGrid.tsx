@@ -118,6 +118,9 @@ const LightboxIcon = ({
   size?: string;
 }) => (
   <Icon
-    className={cn(size, "text-muted-foreground transition-colors hover:text-foreground")}
+    className={cn(
+      size,
+      "text-muted-foreground hover:text-foreground transition-colors",
+    )}
   />
 );

@@ -1,9 +1,9 @@
 export default function UnreadDivider() {
   return (
     <div className="my-2 flex items-center gap-2 px-4">
-      <div className="h-px flex-1 bg-destructive/60" />
-      <span className="text-xs font-semibold text-destructive-text">New</span>
-      <div className="h-px flex-1 bg-destructive/60" />
+      <div className="bg-destructive/60 h-px flex-1" />
+      <span className="text-destructive-text text-xs font-semibold">New</span>
+      <div className="bg-destructive/60 h-px flex-1" />
     </div>
   );
 }

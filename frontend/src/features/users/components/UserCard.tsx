@@ -10,6 +10,7 @@ import MutualServers from "./MutualServers";
 import MutualFriends from "./MutualFriends";
 import { useServerId } from "@/features/servers/hooks/useServers";
 import UserRoles from "@/features/users/components/UserRoles";
+import { DEFAULT_COLOR } from "@/lib/constants";
 
 export default function UserCard({
   user,
@@ -35,7 +36,7 @@ export default function UserCard({
         <>
           <div
             style={{
-              backgroundColor: user?.bannerColor ?? "#14B8A6",
+              backgroundColor: user?.bannerColor ?? DEFAULT_COLOR,
             }}
             className="flex h-20 w-full items-start justify-end gap-2 rounded-t-lg p-3"
           >

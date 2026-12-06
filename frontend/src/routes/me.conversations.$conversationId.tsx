@@ -69,9 +69,9 @@ function ConversationPage() {
   const typingNames = useTypingIndicator(scope, members);
 
   return (
-    <div className="flex h-full flex-col text-foreground">
+    <div className="text-foreground flex h-full flex-col">
       {isInVoiceCall && (
-        <div className="m-2 h-1/2 min-h-0 shrink-0 rounded-2xl bg-foreground">
+        <div className="bg-foreground m-2 h-1/2 min-h-0 shrink-0 rounded-2xl">
           <VoiceRoomView scope={scope} />
         </div>
       )}

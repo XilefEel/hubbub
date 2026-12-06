@@ -9,7 +9,7 @@ function HomePage() {
   const navigate = useNavigate();
 
   return (
-    <div className="flex h-full flex-col gap-6 overflow-y-auto bg-background p-8">
+    <div className="bg-background flex h-full flex-col gap-6 overflow-y-auto p-8">
       <button
         onClick={() => {
           pb.authStore.clear();

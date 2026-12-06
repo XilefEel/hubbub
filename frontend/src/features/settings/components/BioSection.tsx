@@ -55,7 +55,7 @@ export default function BioSection() {
         About Me
       </span>
 
-      <p className="text-xs text-muted-foreground">
+      <p className="text-muted-foreground text-xs">
         {isEditing
           ? "Click outside or press Enter to save"
           : "Double click to edit your bio."}
@@ -66,7 +66,7 @@ export default function BioSection() {
         className={cn(
           "mt-1 ml-0.5 cursor-text rounded-lg transition-all",
           isEditing
-            ? "px-3 shadow-sm ring ring-ring"
+            ? "ring-ring px-3 shadow-sm ring"
             : "text-muted-foreground hover:opacity-80",
         )}
       >

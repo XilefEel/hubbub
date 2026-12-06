@@ -49,7 +49,9 @@ function UpdateUsernameForm({
       />
 
       {updateUsername.isError && (
-        <p className="text-sm text-destructive-text">{updateUsername.error.message}</p>
+        <p className="text-destructive-text text-sm">
+          {updateUsername.error.message}
+        </p>
       )}
 
       <div className="flex justify-end gap-2">

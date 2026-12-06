@@ -11,7 +11,7 @@ export default function SubmitButton({
     <button
       type="submit"
       className={cn(
-        "rounded-lg bg-primary px-3 py-1.5 text-primary-foreground transition-colors duration-100 hover:bg-primary-hover disabled:opacity-50 disabled:hover:bg-primary",
+        "bg-primary text-primary-foreground hover:bg-primary-hover disabled:hover:bg-primary rounded-lg px-3 py-1.5 transition-colors duration-100 disabled:opacity-50",
         className,
       )}
       {...props}

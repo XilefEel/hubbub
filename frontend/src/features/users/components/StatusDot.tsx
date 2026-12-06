@@ -21,7 +21,7 @@ export default function StatusDot({
   return (
     <span
       className={cn(
-        "absolute rounded-full ring-background",
+        "ring-background absolute rounded-full",
         DOT_COLOR[status],
         className,
       )}

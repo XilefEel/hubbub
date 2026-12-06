@@ -38,7 +38,7 @@ export default function PresenceSection() {
           Status
         </span>
 
-        <p className="text-xs text-muted-foreground">
+        <p className="text-muted-foreground text-xs">
           {presenceDescription(current.value)}
         </p>
       </div>

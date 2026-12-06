@@ -53,7 +53,7 @@ export default function MessageActions({
       >
         <div>
           <Tooltip content="Add reaction" side="top">
-            <div className="text-muted-foreground transition-colors duration-100 hover:text-foreground disabled:opacity-50">
+            <div className="text-muted-foreground hover:text-foreground transition-colors duration-100 disabled:opacity-50">
               <SmilePlus className="size-4 shrink-0" />
             </div>
           </Tooltip>
@@ -63,7 +63,7 @@ export default function MessageActions({
       <Tooltip content="Reply">
         <button
           onClick={onReply}
-          className="text-muted-foreground transition-colors duration-100 hover:text-foreground disabled:opacity-50"
+          className="text-muted-foreground hover:text-foreground transition-colors duration-100 disabled:opacity-50"
         >
           <Reply className="size-4 shrink-0" />
         </button>
@@ -74,7 +74,7 @@ export default function MessageActions({
           <button
             disabled={isPending}
             onClick={onEdit}
-            className="text-muted-foreground transition-colors duration-100 hover:text-foreground disabled:opacity-50"
+            className="text-muted-foreground hover:text-foreground transition-colors duration-100 disabled:opacity-50"
           >
             <Pencil className="size-4 shrink-0" />
           </button>
@@ -86,7 +86,7 @@ export default function MessageActions({
           <button
             disabled={isPending}
             onClick={() => openModal(messageId)}
-            className="text-muted-foreground transition-colors duration-100 hover:text-destructive-text disabled:opacity-50"
+            className="text-muted-foreground hover:text-destructive-text transition-colors duration-100 disabled:opacity-50"
           >
             <Trash className="size-4 shrink-0" />
           </button>

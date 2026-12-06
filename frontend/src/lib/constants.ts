@@ -24,4 +24,4 @@ export const COLORS = [
   "#64748B", // slate-400
 ];
 
-export const DEFAULT_COLOR = "#2DD4BF";
+export const DEFAULT_COLOR = "#2DD4BF"; // teal-400

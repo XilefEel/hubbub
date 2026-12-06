@@ -70,11 +70,13 @@ function ChangePasswordForm({ onSuccess }: { onSuccess?: () => void }) {
       />
 
       {passwordConfirm && !passwordsMatch && (
-        <p className="text-sm text-destructive-text">Passwords do not match</p>
+        <p className="text-destructive-text text-sm">Passwords do not match</p>
       )}
 
       {changePassword.isError && (
-        <p className="text-sm text-destructive-text">{changePassword.error.message}</p>
+        <p className="text-destructive-text text-sm">
+          {changePassword.error.message}
+        </p>
       )}
 
       <div className="flex justify-end gap-2">

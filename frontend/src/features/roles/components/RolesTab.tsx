@@ -38,7 +38,7 @@ export default function RolesTab({
       <button
         type="button"
         onClick={() => setView({ type: "list" })}
-        className="flex w-fit items-center gap-1 text-sm text-muted-foreground transition-colors duration-100 hover:text-foreground"
+        className="text-muted-foreground hover:text-foreground flex w-fit items-center gap-1 text-sm transition-colors duration-100"
       >
         <ChevronLeft className="size-4 shrink-0" /> All roles
       </button>

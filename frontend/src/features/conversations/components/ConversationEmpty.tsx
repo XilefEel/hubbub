@@ -24,7 +24,7 @@ export default function ConversationEmpty({
 
       <h1 className="text-3xl font-bold">{title}</h1>
 
-      <p className="text-sm text-muted-foreground">
+      <p className="text-muted-foreground text-sm">
         This is the beginning of your direct message history with{" "}
         <span className="font-medium">{title}</span>.
       </p>

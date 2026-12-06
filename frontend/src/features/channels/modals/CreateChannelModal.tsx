@@ -70,7 +70,7 @@ function CreateChannelForm({
             className={cn(
               "group flex items-center justify-between rounded-lg p-3 transition-colors duration-100",
               "hover:bg-accent data-[state=checked]:bg-accent",
-              "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "focus-visible:ring-ring focus:outline-none focus-visible:ring-2",
             )}
           >
             <div className="flex items-center gap-3">
@@ -78,14 +78,14 @@ function CreateChannelForm({
 
               <div className="flex flex-col text-left">
                 <span className="font-semibold">Text</span>
-                <span className="text-xs text-muted-foreground">
+                <span className="text-muted-foreground text-xs">
                   Post images, stickers, opinions, and puns
                 </span>
               </div>
             </div>
 
-            <div className="flex size-5 items-center justify-center rounded-full border-2 border-input group-data-[state=checked]:border-primary">
-              <RadioGroup.Indicator className="size-3 rounded-full bg-primary" />
+            <div className="border-input group-data-[state=checked]:border-primary flex size-5 items-center justify-center rounded-full border-2">
+              <RadioGroup.Indicator className="bg-primary size-3 rounded-full" />
             </div>
           </RadioGroup.Item>
 
@@ -94,7 +94,7 @@ function CreateChannelForm({
             className={cn(
               "group flex items-center justify-between rounded-lg p-3 transition-colors duration-100",
               "hover:bg-accent data-[state=checked]:bg-accent",
-              "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "focus-visible:ring-ring focus:outline-none focus-visible:ring-2",
             )}
           >
             <div className="flex items-center gap-3">
@@ -102,14 +102,14 @@ function CreateChannelForm({
 
               <div className="flex flex-col text-left">
                 <span className="font-semibold">Voice</span>
-                <span className="text-xs text-muted-foreground">
+                <span className="text-muted-foreground text-xs">
                   Hang out together with voice, video, and screen share
                 </span>
               </div>
             </div>
 
-            <div className="flex size-5 items-center justify-center rounded-full border-2 border-input group-data-[state=checked]:border-primary">
-              <RadioGroup.Indicator className="size-3 rounded-full bg-primary" />
+            <div className="border-input group-data-[state=checked]:border-primary flex size-5 items-center justify-center rounded-full border-2">
+              <RadioGroup.Indicator className="bg-primary size-3 rounded-full" />
             </div>
           </RadioGroup.Item>
         </RadioGroup.Root>
@@ -119,7 +119,7 @@ function CreateChannelForm({
         <label>Channel Name</label>
 
         <div className="relative flex items-center">
-          <span className="absolute left-3 text-lg font-bold text-placeholder">
+          <span className="text-placeholder absolute left-3 text-lg font-bold">
             {type === "text" ? (
               <Hash className="size-4 shrink-0" />
             ) : (
@@ -138,7 +138,9 @@ function CreateChannelForm({
       </div>
 
       {createChannel.isError && (
-        <p className="text-sm text-destructive-text">{createChannel.error.message}</p>
+        <p className="text-destructive-text text-sm">
+          {createChannel.error.message}
+        </p>
       )}
 
       <div className="flex justify-end gap-2">

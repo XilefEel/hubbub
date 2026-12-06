@@ -6,7 +6,7 @@ export const Route = createFileRoute("/servers/$serverId/")({
 
 function RouteComponent() {
   return (
-    <div className="h-full bg-background p-8 text-muted-foreground">
+    <div className="bg-background text-muted-foreground h-full p-8">
       Select a channel to get started
     </div>
   );

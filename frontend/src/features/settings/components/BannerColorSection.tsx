@@ -2,14 +2,13 @@ import { Palette } from "lucide-react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useUpdateBannerColor } from "@/features/users/hooks/useUserProfile";
 import ColorPicker from "@/components/ui/ColorPicker";
-
-const DEFAULT_BANNER_COLOR = "#14B8A6";
+import { DEFAULT_COLOR } from "@/lib/constants";
 
 export default function BannerColorSection() {
   const { user } = useAuth();
   const updateBannerColor = useUpdateBannerColor();
 
-  const color = user?.bannerColor ?? DEFAULT_BANNER_COLOR;
+  const color = user?.bannerColor ?? DEFAULT_COLOR;
 
   return (
     <div className="flex flex-col gap-2">

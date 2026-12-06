@@ -11,7 +11,7 @@ export default function FriendsList() {
 
   return (
     <div className="flex flex-col gap-1 text-sm">
-      <h2 className="font-semibold text-muted-foreground">
+      <h2 className="text-muted-foreground font-semibold">
         Friends — {friends.length}
       </h2>
 
@@ -26,7 +26,7 @@ export default function FriendsList() {
           key={friend.id}
           onClick={() => open(friend.id)}
           disabled={isPending}
-          className="flex w-full items-center gap-2 rounded px-2 py-1 transition-colors duration-100 hover:bg-accent"
+          className="hover:bg-accent flex w-full items-center gap-2 rounded px-2 py-1 transition-colors duration-100"
         >
           <UserAvatar user={friend} size="size-10" showStatus />
           <span>{friend.name || "Unknown User"}</span>

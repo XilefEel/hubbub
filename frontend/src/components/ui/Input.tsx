@@ -7,8 +7,8 @@ export default function Input({ className, ...props }: InputProps) {
     <input
       className={cn(
         "w-full rounded-lg px-3 py-1.5 text-sm outline-none focus:outline-none",
-        "border border-input",
-        "focus-visible:ring-2 focus-visible:ring-ring",
+        "border-input border",
+        "focus-visible:ring-ring focus-visible:ring-2",
         className,
       )}
       {...props}

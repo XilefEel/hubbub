@@ -17,10 +17,10 @@ export default function MutualServers({ userId }: { userId: string }) {
                   thumb: "100x100",
                 })}
                 alt="server icon"
-                className="size-6 rounded-full object-cover ring-2 ring-background"
+                className="ring-background size-6 rounded-full object-cover ring-2"
               />
             ) : (
-              <span className="flex size-6 items-center justify-center rounded-full bg-muted text-xs font-semibold text-foreground ring-2 ring-background">
+              <span className="bg-muted text-foreground ring-background flex size-6 items-center justify-center rounded-full text-xs font-semibold ring-2">
                 {server.name.slice(0, 2).toUpperCase()}
               </span>
             )}
@@ -28,13 +28,13 @@ export default function MutualServers({ userId }: { userId: string }) {
         ))}
 
         {servers.length > 5 && (
-          <li className="relative flex size-6 items-center justify-center rounded-full bg-muted text-xs font-semibold text-foreground ring-2 ring-background">
+          <li className="bg-muted text-foreground ring-background relative flex size-6 items-center justify-center rounded-full text-xs font-semibold ring-2">
             +{servers.length - 5}
           </li>
         )}
       </ul>
 
-      <span className="text-xs text-muted-foreground">
+      <span className="text-muted-foreground text-xs">
         {servers.length} mutual {servers.length === 1 ? "server" : "servers"}
       </span>
     </div>

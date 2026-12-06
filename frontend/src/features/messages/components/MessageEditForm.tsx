@@ -20,7 +20,7 @@ export default function MessageEditForm({
         onKeyDown={onKeyDown}
         autoFocus
         disabled={disabled}
-        className="flex-1 rounded border border-input px-2 py-0.5 text-sm outline-none focus:border-ring"
+        className="border-input focus:border-ring flex-1 rounded border px-2 py-0.5 text-sm outline-none"
       />
     </form>
   );
