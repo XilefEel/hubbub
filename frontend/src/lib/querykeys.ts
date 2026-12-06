@@ -72,4 +72,8 @@ export const queryKeys = {
     all: () => ["roles"] as const,
     byServer: (serverId: string) => ["roles", "byServer", serverId] as const,
   },
+  bans: {
+    all: () => ["bans"] as const,
+    byServer: (serverId: string) => ["bans", "byServer", serverId] as const,
+  },
 };

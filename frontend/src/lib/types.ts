@@ -187,3 +187,13 @@ export type UserSticker = BaseRecord & {
     sticker?: Sticker;
   };
 };
+
+export type ServerBan = BaseRecord & {
+  server: string; // server id
+  user: string; // user id
+  bannedBy: string; // user id
+  expand?: {
+    user?: User;
+    bannedBy?: User;
+  };
+};

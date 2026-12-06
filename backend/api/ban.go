@@ -56,6 +56,35 @@ func banMemberHandler(e *core.RequestEvent) error {
 	return e.NoContent(http.StatusNoContent)
 }
 
+func listBansHandler(e *core.RequestEvent) error {
+	server, actor, err := getServerAndActor(e)
+	if err != nil {
+		return err
+	}
+
+	if !permissions.Can(e.App, server, actor, permissions.BanMembers) {
+		return e.ForbiddenError("You don't have permission to view bans", nil)
+	}
+
+	bans, err := e.App.FindRecordsByFilter(
+		collections.ServerBans,
+		"server = {:server}",
+		"-created",
+		0,
+		0,
+		dbx.Params{"server": server.Id},
+	)
+	if err != nil {
+		return e.InternalServerError("Failed to load bans", err)
+	}
+
+	if errs := e.App.ExpandRecords(bans, []string{"user", "bannedBy"}, nil); len(errs) > 0 {
+		return e.InternalServerError("Failed to load bans", nil)
+	}
+
+	return e.JSON(http.StatusOK, bans)
+}
+
 func IsBanned(app core.App, serverId string, userId string) bool {
 	_, err := app.FindFirstRecordByFilter(
 		collections.ServerBans,

@@ -1,15 +1,17 @@
 import { useMyPerms } from "@/features/roles/hooks/usePermissions";
 import type { Server } from "@/lib/types";
-import { Settings, Shield, type LucideIcon } from "lucide-react";
+import { Ban, Settings, Shield, type LucideIcon } from "lucide-react";
 import { cn } from "cn";
 import ServerForm from "./ServerForm";
 import RolesTab from "@/features/roles/components/RolesTab";
+import BansTab from "@/features/members/components/BansTab";
 
-type TabId = "overview" | "roles";
+type TabId = "overview" | "roles" | "bans";
 
 const TABS: { id: TabId; label: string; Icon: LucideIcon }[] = [
   { id: "overview", label: "Overview", Icon: Settings },
   { id: "roles", label: "Roles", Icon: Shield },
+  { id: "bans", label: "Bans", Icon: Ban },
 ];
 
 export default function ServerSettings({
@@ -30,6 +32,7 @@ export default function ServerSettings({
   const allowed: Record<TabId, boolean> = {
     overview: canManageSettings,
     roles: canManageRoles,
+    bans: permissions.BanMembers,
   };
 
   const tabs = TABS.filter((t) => allowed[t.id]);
@@ -61,8 +64,10 @@ export default function ServerSettings({
         {activeTab === "overview" ? (
           // edit server details
           <ServerForm server={server} closeModal={closeModal} />
-        ) : (
+        ) : activeTab === "roles" ? (
           <RolesTab serverId={server.id} closeModal={closeModal} />
+        ) : (
+          <BansTab serverId={server.id} />
         )}
       </div>
     </div>

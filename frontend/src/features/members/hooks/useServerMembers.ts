@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { pb } from "@/lib/pocketbase";
 import { queryKeys } from "@/lib/querykeys";
 import { Collections } from "@/lib/collections";
-import type { ServerMember } from "@/lib/types";
+import type { ServerBan, ServerMember } from "@/lib/types";
 import { useEffect } from "react";
 
 export function useServerMembers(serverId: string) {
@@ -81,6 +81,15 @@ export function useBanMember() {
         queryKey: queryKeys.serverMembers.byServer(serverId),
       });
     },
+  });
+}
+
+export function useBans(serverId: string, enabled = true) {
+  return useQuery({
+    queryKey: queryKeys.bans.byServer(serverId),
+    queryFn: () =>
+      pb.send<ServerBan[]>(`/api/servers/${serverId}/bans`, { method: "GET" }),
+    enabled: !!serverId && enabled,
   });
 }
 
