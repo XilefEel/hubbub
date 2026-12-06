@@ -42,7 +42,7 @@ export default function RoleManager({
         <h2 className="font-semibold">Roles ({roles?.length ?? 0})</h2>
 
         {isOwner && (
-          <p className="mt-0.5 text-xs text-zinc-400 dark:text-zinc-500">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             Drag to reorder. Roles higher in the list can manage roles below
             them.
             <br />
@@ -60,7 +60,7 @@ export default function RoleManager({
           onDrop={() => handleDrop(role.id)}
           onDragEnd={() => setDragId(null)}
           onClick={() => onSelect(role)}
-          className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-zinc-600 transition-colors duration-100 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-700/50"
+          className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-muted-foreground transition-colors duration-100 hover:bg-accent"
         >
           <span
             style={{ backgroundColor: role.color || DEFAULT_COLOR }}
@@ -72,7 +72,7 @@ export default function RoleManager({
 
       <button
         onClick={() => onSelect(null)}
-        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-zinc-600 transition-colors duration-100 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-700/50"
+        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-muted-foreground transition-colors duration-100 hover:bg-accent"
       >
         <Plus className="size-4 shrink-0" /> Create new role
       </button>

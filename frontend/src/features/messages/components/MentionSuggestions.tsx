@@ -12,7 +12,7 @@ export default function MentionSuggestions({
   handleSelectMention: (user: User) => void;
 }) {
   return (
-    <ul className="absolute bottom-full mb-2 w-64 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-800">
+    <ul className="bg-popover absolute bottom-full mb-2 w-64 overflow-hidden rounded-xl border shadow-lg">
       {mentions.map((user, i) => (
         <li key={user.id}>
           <button
@@ -23,7 +23,7 @@ export default function MentionSuggestions({
             }}
             className={cn(
               "flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition-colors duration-100",
-              i === selectedIndex && "bg-zinc-50 dark:bg-zinc-700/50",
+              i === selectedIndex && "bg-accent",
             )}
           >
             <UserAvatar user={user} size="size-5" />

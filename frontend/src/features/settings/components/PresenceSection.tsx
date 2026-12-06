@@ -8,9 +8,9 @@ import Select from "@/components/ui/Select";
 import type { PresencePreference } from "@/lib/types";
 
 const OPTIONS: { value: PresencePreference; label: string; dot: string }[] = [
-  { value: "auto", label: "Online", dot: "bg-green-500" },
-  { value: "dnd", label: "Do Not Disturb", dot: "bg-red-500" },
-  { value: "invisible", label: "Invisible", dot: "bg-zinc-400" },
+  { value: "auto", label: "Online", dot: "bg-presence-online" },
+  { value: "dnd", label: "Do Not Disturb", dot: "bg-presence-dnd" },
+  { value: "invisible", label: "Invisible", dot: "bg-presence-offline" },
 ];
 
 function presenceDescription(status: PresencePreference) {
@@ -38,7 +38,7 @@ export default function PresenceSection() {
           Status
         </span>
 
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="text-xs text-muted-foreground">
           {presenceDescription(current.value)}
         </p>
       </div>

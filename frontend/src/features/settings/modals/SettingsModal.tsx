@@ -32,7 +32,7 @@ export default function SettingsModal() {
       width="max-w-3xl"
     >
       <div className="flex h-120">
-        <nav className="flex w-48 shrink-0 flex-col border-r border-zinc-200 pr-2 dark:border-zinc-700">
+        <nav className="flex w-48 shrink-0 flex-col border-r pr-2">
           {TABS.map((tab) => (
             <button
               key={tab.id}
@@ -40,8 +40,8 @@ export default function SettingsModal() {
               className={cn(
                 "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100",
                 tab.id === activeTab
-                  ? "bg-zinc-100 font-medium dark:bg-zinc-700"
-                  : "dark:hover:bg-zinc-750 text-zinc-600 hover:bg-zinc-50 dark:text-zinc-300",
+                  ? "bg-accent font-medium"
+                  : "text-muted-foreground hover:bg-accent",
               )}
             >
               <tab.Icon className="size-4 shrink-0" />
@@ -57,7 +57,7 @@ export default function SettingsModal() {
               queryClient.clear();
               navigate({ to: "/login" });
             }}
-            className="mt-auto flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-red-600 transition-colors duration-100 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/30"
+            className="text-destructive-text hover:bg-destructive-subtle mt-auto flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100"
           >
             <LogOut className="size-4 shrink-0" />
             Log out

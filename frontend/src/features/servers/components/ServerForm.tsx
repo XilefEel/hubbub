@@ -75,7 +75,7 @@ export default function ServerForm({
             className="size-16 shrink-0 rounded-full object-cover"
           />
         ) : (
-          <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-xl dark:bg-zinc-700">
+          <div className="bg-muted flex size-16 shrink-0 items-center justify-center rounded-full text-xl">
             {name.slice(0, 2).toUpperCase()}
           </div>
         )}
@@ -100,7 +100,7 @@ export default function ServerForm({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={mutation.isPending}
-              className="dark:hover:bg-zinc-750 rounded-md border border-zinc-200 px-3 py-1.5 text-sm transition-colors duration-100 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700"
+              className="hover:bg-accent rounded-md border px-3 py-1.5 text-sm transition-colors duration-100 disabled:opacity-50"
             >
               {previewUrl ? "Change icon" : "Upload icon"}
             </button>
@@ -113,14 +113,14 @@ export default function ServerForm({
                   setRemoveIcon(true);
                 }}
                 disabled={mutation.isPending}
-                className="dark:hover:bg-zinc-750 rounded-md border border-zinc-200 px-3 py-1.5 text-sm transition-colors duration-100 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700"
+                className="hover:bg-accent rounded-md border px-3 py-1.5 text-sm transition-colors duration-100 disabled:opacity-50"
               >
                 Remove
               </button>
             )}
           </div>
 
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="text-muted-foreground mt-1 text-xs">
             JPG, PNG or GIF. Max 5MB.
           </p>
         </div>
@@ -135,7 +135,7 @@ export default function ServerForm({
         />
 
         {mutation.isError && (
-          <p className="text-red-500">{mutation.error.message}</p>
+          <p className="text-destructive-text">{mutation.error.message}</p>
         )}
 
         <div className="flex justify-end">

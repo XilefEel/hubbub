@@ -38,11 +38,11 @@ export default function VoiceToolbar() {
   if (!activeScope) return null;
 
   return (
-    <div className="dark:bg-zinc-750 mt-auto flex items-center justify-center gap-2 rounded bg-zinc-50 px-2 py-1">
+    <div className="mt-auto flex items-center justify-center gap-2 rounded bg-muted px-2 py-1">
       <Tooltip content={isMuted ? "Unmute" : "Mute"}>
         <button
           onClick={toggleMute}
-          className="rounded p-1.5 transition-colors duration-100 hover:bg-zinc-100 dark:hover:bg-zinc-700"
+          className="rounded p-1.5 transition-colors duration-100 hover:bg-accent"
         >
           {isMuted ? (
             <MicOff className="size-4 shrink-0" />
@@ -55,7 +55,7 @@ export default function VoiceToolbar() {
       <Tooltip content={isDeafened ? "Undeafen" : "Deafen"}>
         <button
           onClick={toggleDeafen}
-          className="rounded p-1.5 transition-colors duration-100 hover:bg-zinc-100 dark:hover:bg-zinc-700"
+          className="rounded p-1.5 transition-colors duration-100 hover:bg-accent"
         >
           {isDeafened ? (
             <HeadphoneOff className="size-4 shrink-0" />
@@ -68,7 +68,7 @@ export default function VoiceToolbar() {
       <Tooltip content={isVideoEnabled ? "Disable Video" : "Enable Video"}>
         <button
           onClick={toggleVideo}
-          className="rounded p-1.5 transition-colors duration-100 hover:bg-zinc-100 dark:hover:bg-zinc-700"
+          className="rounded p-1.5 transition-colors duration-100 hover:bg-accent"
         >
           {isVideoEnabled ? (
             <Video className="size-4 shrink-0" />
@@ -85,7 +85,7 @@ export default function VoiceToolbar() {
       >
         <button
           onClick={toggleScreenShare}
-          className="rounded p-1.5 transition-colors duration-100 hover:bg-zinc-100 dark:hover:bg-zinc-700"
+          className="rounded p-1.5 transition-colors duration-100 hover:bg-accent"
         >
           {isScreenSharing ? (
             <Monitor className="size-4 shrink-0" />
@@ -98,7 +98,7 @@ export default function VoiceToolbar() {
       <Tooltip content="Disconnect">
         <button
           onClick={disconnect}
-          className="rounded p-1.5 text-red-500 transition-colors duration-100 hover:bg-red-100 dark:hover:bg-red-900/30"
+          className="rounded p-1.5 text-destructive-text transition-colors duration-100 hover:bg-destructive-subtle"
         >
           <PhoneOff className="size-4 shrink-0" />
         </button>

@@ -17,7 +17,7 @@ export default function TypingIndicator({
   }
 
   return (
-    <div className="mb-1 h-4 text-xs text-zinc-400 italic dark:text-zinc-500">
+    <div className="mb-1 h-4 text-xs text-muted-foreground italic">
       {text}
     </div>
   );

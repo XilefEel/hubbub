@@ -19,7 +19,9 @@ export function StickerMessage({ sticker }: { sticker: Sticker | undefined }) {
   };
 
   if (!sticker) {
-    return <p className="text-sm text-zinc-500 italic">Sticker removed</p>;
+    return (
+      <p className="text-muted-foreground text-sm italic">Sticker removed</p>
+    );
   }
 
   const thumb = pb.files.getURL(sticker, sticker.file, { thumb: "512x512" });
@@ -45,9 +47,9 @@ export function StickerMessage({ sticker }: { sticker: Sticker | undefined }) {
         onClick={(e) => {
           if (e.target === dialogRef.current) closeDialog();
         }}
-        className="m-auto bg-transparent backdrop:bg-black/30 backdrop:backdrop-blur-sm"
+        className="backdrop:bg-overlay m-auto bg-transparent backdrop:backdrop-blur-sm"
       >
-        <div className="flex flex-col gap-2 rounded-xl border border-zinc-200 bg-white p-2 shadow-2xl dark:border-zinc-700 dark:bg-zinc-900">
+        <div className="bg-card flex flex-col gap-2 rounded-xl border p-2 shadow-2xl">
           <img
             src={full}
             alt="sticker"
@@ -63,8 +65,8 @@ export function StickerMessage({ sticker }: { sticker: Sticker | undefined }) {
             className={cn(
               "flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors duration-100 disabled:opacity-50",
               isSaved
-                ? "border-red-200 bg-red-50 text-red-500 hover:bg-red-100 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20"
-                : "dark:hover:bg-zinc-750 border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
+                ? "border-destructive/30 bg-destructive-subtle text-destructive-text hover:bg-destructive-subtle"
+                : "hover:bg-accent bg-background text-foreground",
             )}
           >
             <Heart className={cn("size-4", isSaved && "fill-current")} />

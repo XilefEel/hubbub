@@ -19,7 +19,7 @@ export default function FriendPicker({
         const disabled = disabledIds.includes(u.id);
         return (
           <li key={u.id}>
-            <label className="flex cursor-pointer items-center gap-2 rounded px-2 py-1 hover:bg-zinc-50 dark:hover:bg-zinc-700/50">
+            <label className="flex cursor-pointer items-center gap-2 rounded px-2 py-1 hover:bg-accent">
               <UserAvatar user={u} size="size-6" />
               <span className="flex-1 truncate">{u.name}</span>
               <Checkbox

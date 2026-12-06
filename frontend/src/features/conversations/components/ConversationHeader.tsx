@@ -32,13 +32,13 @@ export default function ConversationHeader({
   const { toggleConversations } = useUIActions();
 
   return (
-    <div className="mb-2 flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-700">
+    <div className="mb-2 flex items-center justify-between border-b pb-4">
       <div className="flex items-center gap-4 text-sm font-bold">
         {!isConversationsOpen && (
           <Tooltip content="Show Conversations">
             <button
               onClick={toggleConversations}
-              className="text-sm transition-colors duration-100 hover:text-teal-500 dark:hover:text-teal-400"
+              className="hover:text-primary text-sm transition-colors duration-100"
             >
               <PanelLeft className="size-4 shrink-0" />
             </button>
@@ -54,7 +54,7 @@ export default function ConversationHeader({
         <h1 className="font-semibold">{title}</h1>
 
         {conversation.isGroup && (
-          <span className="text-xs text-zinc-500">
+          <span className="text-muted-foreground text-xs">
             {users.length + 1} members
           </span>
         )}
@@ -71,11 +71,11 @@ export default function ConversationHeader({
           <button
             onClick={() => joinVoice.mutate(scope)}
             disabled={joinVoice.isPending}
-            className="flex items-center gap-1.5 rounded-lg bg-teal-500 px-3 py-1 text-sm font-medium text-white transition-colors duration-100 hover:bg-teal-600 disabled:opacity-50"
+            className="bg-primary text-primary-foreground hover:bg-primary-hover flex items-center gap-1.5 rounded-lg px-3 py-1 text-sm font-medium transition-colors duration-100 disabled:opacity-50"
           >
             <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-white opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-white" />
+              <span className="bg-primary-foreground absolute inline-flex size-full animate-ping rounded-full opacity-75" />
+              <span className="bg-primary-foreground relative inline-flex size-2 rounded-full" />
             </span>
             Join call
           </button>
@@ -85,7 +85,7 @@ export default function ConversationHeader({
           <button
             onClick={() => joinVoice.mutate(scope)}
             disabled={joinVoice.isPending}
-            className="text-sm transition-colors duration-100 hover:text-teal-500 disabled:opacity-50 dark:hover:text-teal-400"
+            className="hover:text-primary text-sm transition-colors duration-100 disabled:opacity-50"
           >
             <Video className="size-4 shrink-0" />
           </button>

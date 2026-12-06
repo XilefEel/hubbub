@@ -50,8 +50,8 @@ export default function ChannelItem({
           onClick={handleClick}
           className={cn(
             "flex w-full items-center gap-1 rounded px-2 py-1 text-sm transition-colors duration-100",
-            "not-data-[status=active]:hover:bg-zinc-50 dark:not-data-[status=active]:hover:bg-zinc-800",
-            "dark:data-[status=active]:bg-zinc-750 data-[status=active]:bg-zinc-100 data-[status=active]:font-semibold",
+            "not-data-[status=active]:hover:bg-accent",
+            "data-[status=active]:bg-accent data-[status=active]:font-semibold",
           )}
         >
           {channel.type === "voice" ? (
@@ -63,12 +63,12 @@ export default function ChannelItem({
           <span className="truncate">{channel.name}</span>
 
           {mentionCount > 0 ? (
-            <span className="ml-auto rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">
+            <span className="bg-destructive text-destructive-foreground ml-auto rounded-full px-1.5 text-[10px] font-bold">
               {mentionCount}
             </span>
           ) : (
             isUnread && (
-              <span className="ml-auto size-1.5 rounded-full bg-teal-500" />
+              <span className="bg-primary ml-auto size-1.5 rounded-full" />
             )
           )}
         </Link>

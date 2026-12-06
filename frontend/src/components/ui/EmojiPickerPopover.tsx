@@ -41,15 +41,15 @@ export function EmojiPickerPopover({
               onEmojiSelect(emoji);
               setOpen(false);
             }}
-            className="flex h-90 w-75 flex-col rounded-lg border border-zinc-200 bg-white shadow-md dark:border-zinc-700 dark:bg-zinc-800"
+            className="bg-popover flex h-90 w-75 flex-col rounded-lg border shadow-md"
           >
             <EmojiPicker.Search
-              className="mx-2 mt-2 rounded-lg border border-zinc-200 px-2 py-1 text-sm text-zinc-900 outline-none focus:outline-none dark:border-zinc-700 dark:text-zinc-100"
+              className="text-foreground mx-2 mt-2 rounded-lg border px-2 py-1 text-sm outline-none focus:outline-none"
               placeholder="Search emoji..."
             />
 
             <EmojiPicker.Viewport className="relative flex-1 outline-none">
-              <EmojiPicker.Empty className="absolute inset-0 flex items-center justify-center text-sm text-zinc-400 dark:text-zinc-500">
+              <EmojiPicker.Empty className="text-muted-foreground absolute inset-0 flex items-center justify-center text-sm">
                 No emoji found.
               </EmojiPicker.Empty>
 
@@ -61,7 +61,7 @@ export function EmojiPickerPopover({
                     ...props
                   }: EmojiPickerListCategoryHeaderProps) => (
                     <div
-                      className="bg-white px-3 pt-3 pb-1.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                      className="bg-popover text-muted-foreground px-3 pt-3 pb-1.5 text-xs font-medium"
                       {...props}
                     >
                       {category.label}
@@ -74,7 +74,7 @@ export function EmojiPickerPopover({
                   ),
                   Emoji: ({ emoji, ...props }: EmojiPickerListEmojiProps) => (
                     <button
-                      className="flex size-8 items-center justify-center rounded-md text-xl transition-colors duration-100 data-active:bg-zinc-50 dark:data-active:bg-zinc-700/50"
+                      className="data-active:bg-accent flex size-8 items-center justify-center rounded-md text-xl transition-colors duration-100"
                       {...props}
                     >
                       {emoji.emoji}

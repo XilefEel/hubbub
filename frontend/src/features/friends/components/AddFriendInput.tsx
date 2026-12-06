@@ -62,7 +62,7 @@ export default function AddFriendInput() {
         <p
           className={cn(
             "text-sm",
-            feedback.tone === "success" ? "text-teal-500" : "text-red-500",
+            feedback.tone === "success" ? "text-primary" : "text-destructive-text",
           )}
         >
           {feedback.text}

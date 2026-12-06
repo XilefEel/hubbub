@@ -3,10 +3,10 @@ import type { Message } from "@/lib/types";
 
 export default function ReplyReference({ replyTo }: { replyTo: Message }) {
   return (
-    <div className="flex items-center gap-1 text-xs text-zinc-400 dark:text-zinc-500">
+    <div className="flex items-center gap-1 text-xs text-muted-foreground">
       <CornerUpLeft className="size-3 shrink-0" />
 
-      <span className="font-medium text-zinc-500 dark:text-zinc-400">
+      <span className="font-medium text-muted-foreground">
         {replyTo.expand?.user?.name ?? "Unknown"}
       </span>
 

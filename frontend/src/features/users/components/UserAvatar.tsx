@@ -25,7 +25,7 @@ export default function UserAvatar({
   ) : (
     <div
       className={cn(
-        "shrink-0 rounded-full bg-teal-100 dark:bg-teal-800/50",
+        "shrink-0 rounded-full bg-primary/10",
         size,
         className,
       )}

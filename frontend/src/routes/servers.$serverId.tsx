@@ -69,20 +69,18 @@ function ServerPage() {
 
   if (isLoading)
     return (
-      <div className="h-full bg-white text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
-        Loading...
-      </div>
+      <div className="bg-background text-foreground h-full">Loading...</div>
     );
 
   if (isError)
     return (
-      <p className="h-full bg-white text-red-500 dark:bg-zinc-800">
+      <p className="bg-background text-destructive-text h-full">
         Failed to load server: {error.message}
       </p>
     );
 
   return (
-    <div className="flex h-full bg-white dark:bg-zinc-800">
+    <div className="bg-background flex h-full">
       <Group defaultLayout={defaultLayout} onLayoutChanged={onLayoutChanged}>
         <Panel
           id="channels-sidebar"
@@ -91,28 +89,28 @@ function ServerPage() {
           onResize={handleChannelsResize}
           collapsible
         >
-          <aside className="dark:bg-zinc-850 flex h-full flex-col bg-white p-4 text-zinc-900 dark:text-zinc-100">
+          <aside className="bg-sidebar text-foreground flex h-full flex-col p-4">
             <div className="flex items-center justify-between">
               <h1 className="text-xl font-bold">{server?.name}</h1>
 
               <Tooltip content="Hide Channels">
                 <button
                   onClick={toggleChannels}
-                  className="text-sm hover:text-teal-500 dark:hover:text-teal-400"
+                  className="hover:text-primary text-sm"
                 >
                   <PanelLeft className="size-4 shrink-0" />
                 </button>
               </Tooltip>
             </div>
 
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="text-muted-foreground text-sm">
               Invite code: {server?.inviteCode}
             </p>
 
             {myPerms.ManageRoles && (
               <div
                 onClick={() => server && openEdit(server, "roles")}
-                className="mb-4 text-sm text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-300"
+                className="text-muted-foreground hover:text-foreground mb-4 text-sm"
               >
                 Manage Roles
               </div>
@@ -124,15 +122,15 @@ function ServerPage() {
           </aside>
         </Panel>
 
-        <Separator className="w-px cursor-col-resize border-l border-zinc-200 transition-colors duration-100 hover:border-teal-400 dark:border-transparent dark:hover:border-teal-500" />
+        <Separator className="hover:border-primary w-px cursor-col-resize border-l transition-colors duration-100 dark:border-transparent" />
 
         <Panel id="main-content" minSize="50%">
-          <main className="h-full bg-white dark:bg-zinc-800">
+          <main className="bg-background h-full">
             <Outlet />
           </main>
         </Panel>
 
-        <Separator className="w-px cursor-col-resize border-l border-zinc-200 transition-colors duration-100 hover:border-teal-400 dark:border-zinc-700 dark:hover:border-teal-500" />
+        <Separator className="hover:border-primary w-px cursor-col-resize border-l transition-colors duration-100" />
 
         <Panel
           id="members-sidebar"
@@ -141,7 +139,7 @@ function ServerPage() {
           onResize={handleMembersResize}
           collapsible
         >
-          <aside className="flex h-full flex-col gap-2 bg-white p-4 dark:bg-zinc-800">
+          <aside className="bg-background flex h-full flex-col gap-2 p-4">
             <MemberList serverId={serverId} owner={server?.owner} />
           </aside>
         </Panel>

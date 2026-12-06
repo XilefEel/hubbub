@@ -69,9 +69,9 @@ function ConversationPage() {
   const typingNames = useTypingIndicator(scope, members);
 
   return (
-    <div className="flex h-full flex-col text-zinc-900 dark:text-zinc-100">
+    <div className="flex h-full flex-col text-foreground">
       {isInVoiceCall && (
-        <div className="m-2 h-1/2 min-h-0 shrink-0 rounded-2xl bg-zinc-900">
+        <div className="m-2 h-1/2 min-h-0 shrink-0 rounded-2xl bg-foreground">
           <VoiceRoomView scope={scope} />
         </div>
       )}
@@ -82,7 +82,7 @@ function ConversationPage() {
         )}
 
         {isError ? (
-          <p className="text-red-500">
+          <p className="text-destructive-text">
             Error loading messages: {error.message}
           </p>
         ) : isLoading ? (

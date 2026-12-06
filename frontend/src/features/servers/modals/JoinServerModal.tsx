@@ -43,7 +43,7 @@ function JoinServerForm({ onClose }: { onClose: () => void }) {
       />
 
       {joinServer.isError && (
-        <p className="text-sm text-red-500">{joinServer.error.message}</p>
+        <p className="text-sm text-destructive-text">{joinServer.error.message}</p>
       )}
 
       <div className="flex justify-end gap-2">

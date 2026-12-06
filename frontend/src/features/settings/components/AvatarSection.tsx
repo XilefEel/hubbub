@@ -56,7 +56,7 @@ export default function AvatarSection() {
           )}
         </div>
 
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-xs text-muted-foreground">
           JPG, PNG or GIF. Max 5MB.
         </p>
       </div>

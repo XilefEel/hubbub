@@ -26,9 +26,7 @@ export function ContextMenu({
             e.stopPropagation();
           }}
           className={cn(
-            "z-50 min-w-55 rounded-lg p-2 shadow-lg select-none",
-            "border border-zinc-200 dark:border-zinc-700",
-            "bg-white dark:bg-zinc-800",
+            "bg-popover z-50 min-w-55 rounded-lg border p-2 shadow-lg select-none",
             "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
             "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           )}
@@ -66,10 +64,10 @@ export function ContextMenuItem({
       onClick={(e) => e.stopPropagation()}
       className={cn(
         "flex items-center gap-3 rounded px-2 py-1.5 text-sm transition-colors duration-100 outline-none",
-        "text-zinc-900 dark:text-zinc-100",
-        "dark:data-highlighted:bg-zinc-750 data-highlighted:bg-zinc-50",
+        "text-popover-foreground",
+        "data-highlighted:bg-accent",
         isDelete &&
-          "text-red-600 data-highlighted:bg-red-50 dark:text-red-400 dark:data-highlighted:bg-red-900/30",
+          "text-destructive-text data-highlighted:bg-destructive-subtle",
         disabled && "pointer-events-none opacity-50",
       )}
     >
@@ -81,9 +79,7 @@ export function ContextMenuItem({
 
 export function ContextMenuSeparator({ show = true }: { show?: boolean }) {
   if (!show) return null;
-  return (
-    <RadixContextMenu.Separator className="my-1 shrink-0 border-t border-zinc-200 dark:border-zinc-700" />
-  );
+  return <RadixContextMenu.Separator className="my-1 shrink-0 border-t" />;
 }
 
 export function ContextSubMenu({
@@ -107,9 +103,8 @@ export function ContextSubMenu({
         disabled={disabled}
         className={cn(
           "flex items-center gap-3 rounded px-2 py-1.5 text-sm transition-colors duration-100 outline-none",
-          "text-zinc-900 dark:text-zinc-100",
-          "dark:data-highlighted:bg-zinc-750 data-highlighted:bg-zinc-50",
-          "dark:data-[state=open]:bg-zinc-750 data-[state=open]:bg-zinc-50",
+          "text-popover-foreground",
+          "data-highlighted:bg-accent data-[state=open]:bg-accent",
           disabled && "pointer-events-none opacity-50",
         )}
       >
@@ -124,9 +119,7 @@ export function ContextSubMenu({
           alignOffset={-8}
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            "z-50 min-w-56 rounded-lg p-2 shadow-lg select-none",
-            "border border-zinc-200 dark:border-zinc-700",
-            "bg-white dark:bg-zinc-800",
+            "bg-popover z-50 min-w-56 rounded-lg border p-2 shadow-lg select-none",
             "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
             "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           )}
@@ -159,8 +152,8 @@ export function ContextMenuCheckboxItem({
       onClick={(e) => e.stopPropagation()}
       className={cn(
         "flex items-center gap-3 rounded py-1.5 text-sm transition-colors duration-100 outline-none",
-        "text-zinc-900 dark:text-zinc-100",
-        "dark:data-highlighted:bg-zinc-750 data-highlighted:bg-zinc-50",
+        "text-popover-foreground",
+        "data-highlighted:bg-accent",
         disabled && "pointer-events-none opacity-50",
       )}
     >

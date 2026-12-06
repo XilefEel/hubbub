@@ -54,8 +54,8 @@ export default function Popover({
           onContextMenu={(e) => e.preventDefault()}
           onOpenAutoFocus={(e) => e.preventDefault()}
           className={cn(
-            "z-50 rounded-lg border border-zinc-200 bg-white shadow-md dark:border-zinc-700 dark:bg-zinc-800",
-            "text-zinc-900 dark:text-white",
+            "bg-popover z-50 rounded-lg border shadow-md",
+            "text-popover-foreground",
             "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
             "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
             width,

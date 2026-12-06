@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { PanelRight, Search } from "lucide-react";
-// import { useCurrentMembership } from "../hooks/useCurrentMembership";
 import { useOnlineUsers } from "../hooks/usePresence";
 import { useServerMembers } from "../hooks/useServerMembers";
 import MemberListItem from "./MemberListItem";
@@ -50,18 +49,18 @@ export default function MemberList({
   }, [filteredMembers, onlineUsers]);
 
   return (
-    <div className="flex flex-col gap-4 text-zinc-900 dark:text-zinc-100">
+    <div className="text-foreground flex flex-col gap-4">
       <div className="relative flex items-center gap-4">
         <Tooltip content="Hide Members">
           <button
             onClick={toggleMembers}
-            className="text-sm transition-colors duration-100 hover:text-teal-500"
+            className="hover:text-primary text-sm transition-colors duration-100"
           >
             <PanelRight className="size-4 shrink-0" />
           </button>
         </Tooltip>
 
-        <Search className="absolute top-1/2 left-10 size-4 shrink-0 -translate-y-1/2 text-zinc-400 dark:text-zinc-500" />
+        <Search className="text-muted-foreground absolute top-1/2 left-10 size-4 shrink-0 -translate-y-1/2" />
 
         <Input
           type="text"
@@ -73,7 +72,7 @@ export default function MemberList({
       </div>
 
       {isError ? (
-        <p className="text-sm text-red-500">
+        <p className="text-destructive-text text-sm">
           Failed to load channels: {error.message}
         </p>
       ) : isLoading ? (
@@ -81,12 +80,14 @@ export default function MemberList({
       ) : (
         <>
           {query && filteredMembers.length === 0 && (
-            <p className="text-xs text-zinc-400">No members match "{query}"</p>
+            <p className="text-muted-foreground text-xs">
+              No members match "{query}"
+            </p>
           )}
 
           {onlineMembers.length > 0 && (
             <div>
-              <h3 className="mb-1 text-xs font-semibold text-zinc-400 uppercase">
+              <h3 className="text-muted-foreground mb-1 text-xs font-semibold uppercase">
                 Online — {onlineMembers.length}
               </h3>
 
@@ -106,7 +107,7 @@ export default function MemberList({
 
           {offlineMembers.length > 0 && (
             <div>
-              <h3 className="mb-1 text-xs font-semibold text-zinc-400 uppercase">
+              <h3 className="text-muted-foreground mb-1 text-xs font-semibold uppercase">
                 Offline — {offlineMembers.length}
               </h3>
 

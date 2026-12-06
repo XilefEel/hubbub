@@ -22,7 +22,7 @@ export default function PendingRequests() {
 
   if (incoming.length === 0 && outgoing.length === 0) {
     return (
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="text-sm text-muted-foreground">
         No pending friend requests.
       </p>
     );
@@ -32,7 +32,7 @@ export default function PendingRequests() {
     <div className="flex flex-col gap-4 text-sm">
       {incoming.length > 0 && (
         <section className="flex flex-col gap-1">
-          <h2 className="font-semibold text-zinc-500 dark:text-zinc-400">
+          <h2 className="font-semibold text-muted-foreground">
             Incoming — {incoming.length}
           </h2>
 
@@ -41,13 +41,13 @@ export default function PendingRequests() {
               <UserAvatar user={f.expand?.requester} size="size-10" />
               <span>{f.expand?.requester?.name}</span>
 
-              <div className="ml-auto flex gap-2 text-xs text-zinc-400 dark:text-zinc-500">
+              <div className="ml-auto flex gap-2 text-xs text-muted-foreground">
                 <button
                   onClick={() =>
                     respond.mutate({ friendshipId: f.id, accept: true })
                   }
                   disabled={respond.isPending}
-                  className="transition-colors duration-100 hover:text-zinc-500 dark:hover:text-zinc-400"
+                  className="transition-colors duration-100 hover:text-foreground"
                 >
                   accept
                 </button>
@@ -57,7 +57,7 @@ export default function PendingRequests() {
                     respond.mutate({ friendshipId: f.id, accept: false })
                   }
                   disabled={respond.isPending}
-                  className="transition-colors duration-100 hover:text-zinc-500 dark:hover:text-zinc-400"
+                  className="transition-colors duration-100 hover:text-foreground"
                 >
                   ignore
                 </button>
@@ -69,7 +69,7 @@ export default function PendingRequests() {
 
       {outgoing.length > 0 && (
         <section className="flex flex-col gap-1">
-          <h2 className="font-semibold text-zinc-500 dark:text-zinc-400">
+          <h2 className="font-semibold text-muted-foreground">
             Outgoing — {outgoing.length}
           </h2>
 
@@ -83,7 +83,7 @@ export default function PendingRequests() {
                   respond.mutate({ friendshipId: f.id, accept: false })
                 }
                 disabled={respond.isPending}
-                className="ml-auto text-xs text-zinc-400 transition-colors duration-100 hover:text-zinc-500 dark:text-zinc-500 dark:hover:text-zinc-400"
+                className="ml-auto text-xs text-muted-foreground transition-colors duration-100 hover:text-foreground"
               >
                 cancel
               </button>

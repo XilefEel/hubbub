@@ -29,19 +29,13 @@ export default function ServerRail() {
   }, [count]);
 
   return (
-    <nav
-      className={cn(
-        "flex h-full w-16 shrink-0 flex-col items-center gap-2 overflow-y-auto py-3",
-        "border-r border-zinc-200 dark:border-zinc-700",
-        "dark:bg-zinc-850 bg-white",
-      )}
-    >
+    <nav className="bg-sidebar flex h-full w-16 shrink-0 flex-col items-center gap-2 overflow-y-auto border-r py-3">
       <HomeItem active={serverId === undefined} unread={count} />
 
-      <div className="w-12 border-t border-zinc-200 dark:border-zinc-700" />
+      <div className="w-12 border-t" />
 
       {isError ? (
-        <p className="h-full w-16 bg-white text-red-500 dark:bg-zinc-800">
+        <p className="bg-background text-destructive-text h-full w-16">
           Failed to load servers: {error.message}
         </p>
       ) : isLoading ? (
@@ -59,7 +53,7 @@ export default function ServerRail() {
         </div>
       )}
 
-      <div className="mt-auto w-12 border-t border-zinc-200 dark:border-zinc-700" />
+      <div className="mt-auto w-12 border-t" />
 
       <ServerRailButton
         label="Create server"

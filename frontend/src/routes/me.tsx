@@ -33,7 +33,7 @@ function MePage() {
   const { toggleConversations } = useUIActions();
 
   return (
-    <div className="flex h-full bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
+    <div className="bg-background text-foreground flex h-full">
       <Group defaultLayout={defaultLayout} onLayoutChanged={onLayoutChanged}>
         <Panel
           id="dm-sidebar"
@@ -42,11 +42,11 @@ function MePage() {
           onResize={handleConversationsResize}
           collapsible
         >
-          <div className="dark:bg-zinc-850 flex h-full min-w-56 flex-col bg-white p-4">
+          <div className="bg-sidebar flex h-full min-w-56 flex-col p-4">
             <div className="mb-3 flex items-center justify-between gap-2">
               <Link
                 to="/me"
-                className="dark:hover:bg-zinc-750 flex w-full items-center gap-2 rounded px-2 py-1 transition-colors duration-100 hover:bg-zinc-50"
+                className="hover:bg-accent flex w-full items-center gap-2 rounded px-2 py-1 transition-colors duration-100"
               >
                 <UsersRound className="size-4" />
                 Friends
@@ -55,14 +55,14 @@ function MePage() {
               <Tooltip content="Hide Conversations">
                 <button
                   onClick={toggleConversations}
-                  className="text-sm transition-colors duration-100 hover:text-teal-500 dark:hover:text-teal-400"
+                  className="hover:text-primary text-sm transition-colors duration-100"
                 >
                   <PanelLeft className="size-4 shrink-0" />
                 </button>
               </Tooltip>
             </div>
 
-            <div className="my-3 shrink-0 border-t border-zinc-200 dark:border-zinc-700" />
+            <div className="my-3 shrink-0 border-t" />
 
             <ConversationList />
 
@@ -72,10 +72,10 @@ function MePage() {
           </div>
         </Panel>
 
-        <Separator className="w-px cursor-col-resize border-l border-zinc-200 transition-colors duration-100 hover:border-teal-400 dark:border-transparent dark:hover:border-teal-500" />
+        <Separator className="hover:border-primary w-px cursor-col-resize border-l transition-colors duration-100 dark:border-transparent" />
 
         <Panel id="main-content" minSize="50%">
-          <main className="h-full bg-white dark:bg-zinc-800">
+          <main className="bg-background h-full">
             <Outlet />
           </main>
         </Panel>

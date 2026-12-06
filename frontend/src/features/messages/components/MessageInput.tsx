@@ -90,9 +90,9 @@ export default function MessageInput({
       {attachments.isDragging && (
         <div
           className={cn(
-            "fixed inset-0 z-50 flex flex-col items-center justify-center gap-2 rounded-2xl text-teal-500",
-            "border-2 border-dashed border-teal-400 dark:border-teal-500",
-            "bg-teal-50/90 dark:bg-teal-900",
+            "text-primary fixed inset-0 z-50 flex flex-col items-center justify-center gap-2 rounded-2xl",
+            "border-primary border-2 border-dashed",
+            "bg-primary/10",
           )}
         >
           <Upload className="size-8 shrink-0" />
@@ -129,7 +129,7 @@ export default function MessageInput({
               className={cn(
                 "pointer-events-none absolute inset-0 overflow-hidden rounded-xl py-2 pr-28 pl-12 whitespace-pre",
                 "border border-transparent",
-                "text-zinc-900 dark:text-zinc-100",
+                "text-foreground",
               )}
             >
               <HighlightedText content={content} mentions={mentions.users} />
@@ -154,9 +154,7 @@ export default function MessageInput({
               className={cn(
                 "relative w-full rounded-xl py-2 pr-28 pl-12",
                 "bg-transparent text-transparent outline-none focus:outline-none",
-                "border border-zinc-200 dark:border-zinc-700",
-                "caret-zinc-900 dark:caret-zinc-100",
-                "placeholder:text-zinc-400 dark:placeholder:text-zinc-500",
+                "border-input caret-foreground placeholder:text-placeholder border",
               )}
             />
           </div>
@@ -172,7 +170,7 @@ export default function MessageInput({
             disabled={sendMessage.isPending || !canSend}
             className={cn(
               "absolute top-1/2 right-4 z-10 -translate-y-1/2 transition-colors duration-100",
-              "text-zinc-400 hover:text-zinc-500 dark:text-zinc-500 dark:hover:text-zinc-400",
+              "text-muted-foreground hover:text-foreground",
               "disabled:opacity-50 disabled:hover:cursor-not-allowed",
             )}
           >

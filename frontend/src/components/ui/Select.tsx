@@ -30,16 +30,14 @@ export default function Select<T extends string>({
       <RadixSelect.Trigger
         className={cn(
           "flex items-center justify-between gap-2 rounded-md px-3 py-1.5 text-sm transition-colors duration-100 disabled:opacity-50",
-          "hover:bg-zinc-50 dark:hover:bg-zinc-800",
-          "border border-zinc-200 dark:border-zinc-700",
-          "focus:outline-none focus-visible:ring focus-visible:ring-teal-500",
+          "hover:bg-accent focus-visible:ring-ring border focus:outline-none focus-visible:ring",
           className,
         )}
       >
         <RadixSelect.Value />
 
         <RadixSelect.Icon>
-          <ChevronDown className="size-4 shrink-0 text-zinc-500" />
+          <ChevronDown className="text-muted-foreground size-4 shrink-0" />
         </RadixSelect.Icon>
       </RadixSelect.Trigger>
 
@@ -49,9 +47,7 @@ export default function Select<T extends string>({
           align="end"
           sideOffset={4}
           className={cn(
-            "z-50 min-w-(--radix-select-trigger-width) rounded-md shadow-md",
-            "bg-white dark:bg-zinc-800",
-            "border border-zinc-200 dark:border-zinc-700",
+            "bg-popover z-50 min-w-(--radix-select-trigger-width) rounded-md border shadow-md",
             "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
             "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           )}
@@ -63,8 +59,8 @@ export default function Select<T extends string>({
                 value={o.value}
                 className={cn(
                   "flex items-center justify-between gap-2 rounded px-3 py-1.5 transition-colors duration-100 outline-none select-none",
-                  "text-sm text-zinc-900 dark:text-zinc-100",
-                  "dark:data-highlighted:bg-zinc-750 data-highlighted:bg-zinc-50",
+                  "text-popover-foreground text-sm",
+                  "data-highlighted:bg-accent",
                 )}
               >
                 <RadixSelect.ItemText>
@@ -75,7 +71,7 @@ export default function Select<T extends string>({
                 </RadixSelect.ItemText>
 
                 <RadixSelect.ItemIndicator>
-                  <Check className="size-4 text-teal-500" />
+                  <Check className="text-primary size-4" />
                 </RadixSelect.ItemIndicator>
               </RadixSelect.Item>
             ))}

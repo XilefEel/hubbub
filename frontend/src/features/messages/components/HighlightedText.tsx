@@ -16,7 +16,7 @@ export default function HighlightedText({
         i % 2 === 1 ? (
           <span
             key={i}
-            className="rounded bg-teal-50 text-teal-800 dark:bg-teal-900/30 dark:text-teal-400"
+            className="rounded bg-primary/10 text-primary"
           >
             {part}
           </span>

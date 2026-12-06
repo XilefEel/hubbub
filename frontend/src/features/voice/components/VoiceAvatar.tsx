@@ -30,17 +30,17 @@ export default function VoiceAvatar({
         <div
           className={cn(
             "flex rounded-full ring-3 transition-all",
-            participant.isSpeaking ? "ring-teal-500" : "ring-transparent",
+            participant.isSpeaking ? "ring-ring" : "ring-transparent",
           )}
         >
           <UserAvatar user={user} size="size-24" />
         </div>
 
         {(showMuted || showDeafened) && (
-          <div className="absolute right-0 bottom-0 flex items-center gap-1.5 rounded-full bg-zinc-900 p-1.5">
-            {showMuted && <MicOff className="size-4 shrink-0 text-red-500" />}
+          <div className="absolute right-0 bottom-0 flex items-center gap-1.5 rounded-full bg-foreground p-1.5">
+            {showMuted && <MicOff className="size-4 shrink-0 text-destructive-text" />}
             {showDeafened && (
-              <HeadphoneOff className="size-4 shrink-0 text-red-500" />
+              <HeadphoneOff className="size-4 shrink-0 text-destructive-text" />
             )}
           </div>
         )}

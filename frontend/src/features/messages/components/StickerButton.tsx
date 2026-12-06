@@ -14,7 +14,7 @@ export default function StickerButton({
           <Tooltip content="Send Sticker" side="top">
             <button
               type="button"
-              className="block text-zinc-400 transition-colors duration-100 hover:text-zinc-500 dark:text-zinc-500 dark:hover:text-zinc-400"
+              className="block text-muted-foreground transition-colors duration-100 hover:text-foreground"
             >
               <Sticker className="size-5 shrink-0" />
             </button>

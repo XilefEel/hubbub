@@ -23,7 +23,7 @@ export default function SettingsRow({
       </label>
 
       {value && (
-        <div className="ml-auto text-sm text-zinc-600 dark:text-zinc-300">
+        <div className="ml-auto text-sm text-muted-foreground">
           {value}
         </div>
       )}

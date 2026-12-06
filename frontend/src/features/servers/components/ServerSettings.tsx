@@ -38,7 +38,7 @@ export default function ServerSettings({
 
   return (
     <div className="flex h-120">
-      <nav className="flex w-48 shrink-0 flex-col border-r border-zinc-200 pr-2 dark:border-zinc-700">
+      <nav className="flex w-48 shrink-0 flex-col border-r pr-2">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -48,8 +48,8 @@ export default function ServerSettings({
             className={cn(
               "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100",
               tab.id === activeTab
-                ? "bg-zinc-100 font-medium dark:bg-zinc-700"
-                : "dark:hover:bg-zinc-750 text-zinc-600 hover:bg-zinc-50 dark:text-zinc-300",
+                ? "bg-accent font-medium"
+                : "text-muted-foreground hover:bg-accent",
             )}
           >
             <tab.Icon className="size-4 shrink-0" />

@@ -12,11 +12,11 @@ export default function UserRoles({
   if (roles.length === 0) return null;
 
   return (
-    <div className="mt-2 flex flex-wrap gap-1 text-zinc-600 dark:text-zinc-300">
+    <div className="text-muted-foreground mt-2 flex flex-wrap gap-1">
       {roles.map((role) => (
         <span
           key={role.id}
-          className="flex items-center gap-1 rounded-lg border border-zinc-200 px-2 py-0.5 text-xs dark:border-zinc-700"
+          className="flex items-center gap-1 rounded-lg border px-2 py-0.5 text-xs"
         >
           <span
             className="size-2.5 rounded-full"

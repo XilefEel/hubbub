@@ -21,18 +21,18 @@ export default function ConversationList() {
 
   return (
     <div className="flex flex-col gap-1">
-      <h2 className="flex flex-row px-2 text-xs font-semibold text-zinc-500 uppercase dark:text-zinc-400">
+      <h2 className="flex flex-row px-2 text-xs font-semibold text-muted-foreground uppercase">
         <span>Direct Messages</span>
 
         <Tooltip content="Create Group">
           <button className="ml-auto" onClick={() => openModal(null)}>
-            <Plus className="size-4 text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200" />
+            <Plus className="size-4 text-muted-foreground hover:text-foreground" />
           </button>
         </Tooltip>
       </h2>
 
       {isError ? (
-        <p className="text-sm text-red-500">
+        <p className="text-sm text-destructive-text">
           Failed to load conversations: {error.message}
         </p>
       ) : isLoading ? (

@@ -44,9 +44,7 @@ export function StickerPopover({
               disabled={createSticker.isPending}
               className={cn(
                 "flex aspect-square w-full items-center justify-center rounded-md transition-colors duration-100",
-                "dark:hover:bg-zinc-750 hover:bg-zinc-100",
-                "border-2 border-dashed border-zinc-300 dark:border-zinc-600",
-                "text-zinc-500",
+                "hover:bg-accent text-muted-foreground border-2 border-dashed",
               )}
             >
               {createSticker.isPending ? (
@@ -73,7 +71,7 @@ export function StickerPopover({
                   <button
                     type="button"
                     onClick={() => onSend(sticker.id)}
-                    className="block size-full rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-700"
+                    className="hover:bg-accent block size-full rounded-md"
                   >
                     <img
                       src={pb.files.getURL(sticker, sticker.file, {
@@ -89,7 +87,7 @@ export function StickerPopover({
                     type="button"
                     aria-label="Remove sticker"
                     onClick={() => removeSticker.mutate(ms.id)}
-                    className="absolute -top-1 -right-1 rounded-full bg-zinc-900/80 p-0.5 text-white opacity-0 transition-opacity duration-100 group-hover:opacity-100"
+                    className="bg-overlay text-primary-foreground absolute -top-1 -right-1 rounded-full p-0.5 opacity-0 transition-opacity duration-100 group-hover:opacity-100"
                   >
                     <X className="size-3" />
                   </button>
@@ -99,7 +97,7 @@ export function StickerPopover({
           </div>
 
           {myStickers?.length === 0 && (
-            <p className="px-3 pb-3 text-center text-xs text-zinc-500">
+            <p className="text-muted-foreground px-3 pb-3 text-center text-xs">
               No stickers yet. Upload an image or save one from chat.
             </p>
           )}

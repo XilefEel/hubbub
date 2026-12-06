@@ -25,7 +25,7 @@ export default function FriendRequestButton({ user }: { user: User }) {
   if (relation?.kind === "outgoing_pending") {
     return (
       <Tooltip content="Friend Request Sent">
-        <span className="rounded-full bg-black/50 p-1.5 text-sm text-white opacity-70">
+        <span className="rounded-full bg-overlay p-1.5 text-sm text-primary-foreground opacity-70">
           <Clock className="size-4 shrink-0" />
         </span>
       </Tooltip>
@@ -37,7 +37,7 @@ export default function FriendRequestButton({ user }: { user: User }) {
       <Tooltip content="Accept Friend Request">
         <button
           onClick={() => handleAccept(relation.friendship.id)}
-          className="rounded-full bg-black/50 p-1.5 text-sm text-white transition-colors duration-100 hover:text-teal-400"
+          className="rounded-full bg-overlay p-1.5 text-sm text-primary-foreground transition-colors duration-100 hover:text-primary"
         >
           <UserRoundCheck className="size-4 shrink-0" />
         </button>
@@ -50,7 +50,7 @@ export default function FriendRequestButton({ user }: { user: User }) {
       <Tooltip content="Remove Friend">
         <button
           onClick={() => handleRemove(relation.friendship.id)}
-          className="rounded-full bg-black/50 p-1.5 text-sm text-white transition-colors duration-100 hover:text-red-400"
+          className="rounded-full bg-overlay p-1.5 text-sm text-primary-foreground transition-colors duration-100 hover:text-destructive-text"
         >
           <UserRoundX className="size-4 shrink-0" />
         </button>
@@ -62,7 +62,7 @@ export default function FriendRequestButton({ user }: { user: User }) {
     <Tooltip content="Add Friend">
       <button
         onClick={handleSubmit}
-        className="rounded-full bg-black/50 p-1.5 text-sm text-white transition-colors duration-100 hover:text-teal-400"
+        className="rounded-full bg-overlay p-1.5 text-sm text-primary-foreground transition-colors duration-100 hover:text-primary"
       >
         <UserRoundPlus className="size-4 shrink-0" />
       </button>

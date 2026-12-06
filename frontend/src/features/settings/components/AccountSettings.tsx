@@ -15,12 +15,12 @@ export default function AccountSettings() {
       <AvatarSection />
       <AccountDetailsSection />
 
-      <div className="w-full border-t border-zinc-200 dark:border-zinc-700" />
+      <div className="w-full border-t" />
 
       <BioSection />
       <BannerColorSection />
 
-      <div className="w-full border-t border-zinc-200 dark:border-zinc-700" />
+      <div className="w-full border-t" />
 
       <DeleteAccountSection />
     </div>

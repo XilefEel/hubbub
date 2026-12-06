@@ -17,12 +17,12 @@ export default function ChannelHeader({
   const isMembersOpen = useIsMembersOpen();
 
   return (
-    <div className="mb-2 flex items-center gap-4 border-b border-zinc-200 pb-4 dark:border-zinc-700">
+    <div className="mb-2 flex items-center gap-4 border-b pb-4">
       {!isChannelsOpen && (
         <Tooltip content="Show Channels">
           <button
             onClick={toggleChannels}
-            className="text-sm transition-colors duration-100 hover:text-teal-500 dark:hover:text-teal-400"
+            className="hover:text-primary text-sm transition-colors duration-100"
           >
             <PanelLeft className="size-4 shrink-0" />
           </button>
@@ -38,7 +38,7 @@ export default function ChannelHeader({
         <Tooltip content="Show Members">
           <button
             onClick={toggleMembers}
-            className="ml-auto text-sm transition-colors duration-100 hover:text-teal-500 dark:hover:text-teal-400"
+            className="hover:text-primary ml-auto text-sm transition-colors duration-100"
           >
             <PanelRight className="size-4 shrink-0" />
           </button>

@@ -55,7 +55,7 @@ export default function BioSection() {
         About Me
       </span>
 
-      <p className="text-xs text-zinc-500 dark:text-zinc-400">
+      <p className="text-xs text-muted-foreground">
         {isEditing
           ? "Click outside or press Enter to save"
           : "Double click to edit your bio."}
@@ -66,8 +66,8 @@ export default function BioSection() {
         className={cn(
           "mt-1 ml-0.5 cursor-text rounded-lg transition-all",
           isEditing
-            ? "px-3 shadow-sm ring ring-teal-500"
-            : "text-zinc-600 hover:opacity-80 dark:text-zinc-300 dark:hover:opacity-80",
+            ? "px-3 shadow-sm ring ring-ring"
+            : "text-muted-foreground hover:opacity-80",
         )}
       >
         {isEditing ? (
@@ -83,7 +83,7 @@ export default function BioSection() {
           <p
             className={cn(
               "h-6 truncate text-sm select-none",
-              !displayValue && "text-zinc-400",
+              !displayValue && "text-placeholder",
             )}
           >
             {displayValue || "No bio yet."}
