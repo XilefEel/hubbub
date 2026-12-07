@@ -11,9 +11,7 @@ export default function BansTab({ serverId }: { serverId: string }) {
     return <p className="text-muted-foreground text-sm">Loading bans…</p>;
   }
   if (isError || !bans) {
-    return (
-      <p className="text-destructive-text text-sm">Failed to load bans.</p>
-    );
+    return <p className="text-destructive text-sm">Failed to load bans.</p>;
   }
 
   return (
@@ -36,9 +34,7 @@ export default function BansTab({ serverId }: { serverId: string }) {
       )}
 
       {unban.isError && (
-        <p className="text-destructive-text mt-2 text-xs">
-          Failed to unban user.
-        </p>
+        <p className="text-destructive mt-2 text-xs">Failed to unban user.</p>
       )}
     </section>
   );
@@ -75,7 +71,7 @@ function BanRow({
           if (window.confirm(`Unban ${name}?`)) onUnban();
         }}
         disabled={disabled}
-        className="text-destructive-text ml-auto text-sm opacity-0 transition-opacity duration-100 group-hover:opacity-100 hover:underline focus-visible:opacity-100"
+        className="text-destructive ml-auto text-sm opacity-0 transition-opacity duration-100 group-hover:opacity-100 hover:underline focus-visible:opacity-100"
       >
         unban
       </button>

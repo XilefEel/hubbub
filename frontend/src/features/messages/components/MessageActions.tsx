@@ -86,7 +86,7 @@ export default function MessageActions({
           <button
             disabled={isPending}
             onClick={() => openModal(messageId)}
-            className="text-muted-foreground hover:text-destructive-text transition-colors duration-100 disabled:opacity-50"
+            className="text-muted-foreground hover:text-destructive transition-colors duration-100 disabled:opacity-50"
           >
             <Trash className="size-4 shrink-0" />
           </button>

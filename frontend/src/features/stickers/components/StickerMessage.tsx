@@ -65,7 +65,7 @@ export function StickerMessage({ sticker }: { sticker: Sticker | undefined }) {
             className={cn(
               "flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors duration-100 disabled:opacity-50",
               isSaved
-                ? "border-destructive/30 bg-destructive-subtle text-destructive-text hover:bg-destructive-subtle"
+                ? "border-destructive/30 bg-destructive-subtle text-destructive hover:bg-destructive-subtle"
                 : "hover:bg-accent bg-background text-foreground",
             )}
           >

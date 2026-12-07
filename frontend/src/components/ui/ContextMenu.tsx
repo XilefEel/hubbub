@@ -66,8 +66,7 @@ export function ContextMenuItem({
         "flex items-center gap-3 rounded px-2 py-1.5 text-sm transition-colors duration-100 outline-none",
         "text-foreground",
         "data-highlighted:bg-accent",
-        isDelete &&
-          "text-destructive-text data-highlighted:bg-destructive-subtle",
+        isDelete && "text-destructive data-highlighted:bg-destructive-subtle",
         disabled && "pointer-events-none opacity-50",
       )}
     >

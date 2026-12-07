@@ -119,7 +119,7 @@ function CreateChannelForm({
         <label>Channel Name</label>
 
         <div className="relative flex items-center">
-          <span className="text-placeholder absolute left-3 text-lg font-bold">
+          <span className="absolute left-3 text-lg font-bold">
             {type === "text" ? (
               <Hash className="size-4 shrink-0" />
             ) : (
@@ -138,7 +138,7 @@ function CreateChannelForm({
       </div>
 
       {createChannel.isError && (
-        <p className="text-destructive-text text-sm">
+        <p className="text-destructive text-sm">
           {createChannel.error.message}
         </p>
       )}

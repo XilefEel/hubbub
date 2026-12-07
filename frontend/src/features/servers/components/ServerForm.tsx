@@ -135,7 +135,7 @@ export default function ServerForm({
         />
 
         {mutation.isError && (
-          <p className="text-destructive-text">{mutation.error.message}</p>
+          <p className="text-destructive">{mutation.error.message}</p>
         )}
 
         <div className="flex justify-end">

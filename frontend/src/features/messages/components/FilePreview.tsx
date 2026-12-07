@@ -34,7 +34,7 @@ export default function FilePreview({
       <button
         type="button"
         onClick={onRemove}
-        className="text-muted-foreground hover:text-destructive-text ml-auto transition-colors duration-100"
+        className="text-muted-foreground hover:text-destructive ml-auto transition-colors duration-100"
       >
         <X className="size-4 shrink-0" />
       </button>

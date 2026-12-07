@@ -126,7 +126,7 @@ export default function RoleForm({
       </fieldset>
 
       {error && (
-        <p className="text-destructive-text text-sm">
+        <p className="text-destructive text-sm">
           {error.message || "An error occurred"}
         </p>
       )}

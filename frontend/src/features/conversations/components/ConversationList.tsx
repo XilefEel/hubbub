@@ -32,7 +32,7 @@ export default function ConversationList() {
       </h2>
 
       {isError ? (
-        <p className="text-destructive-text text-sm">
+        <p className="text-destructive text-sm">
           Failed to load conversations: {error.message}
         </p>
       ) : isLoading ? (

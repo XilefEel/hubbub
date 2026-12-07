@@ -19,7 +19,7 @@ export default function ReplyBanner({
 
       <button
         onClick={onCancelReply}
-        className="text-muted-foreground hover:text-destructive-text transition-colors duration-100"
+        className="text-muted-foreground hover:text-destructive transition-colors duration-100"
       >
         <X className="size-4 shrink-0" />
       </button>

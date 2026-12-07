@@ -50,7 +50,7 @@ export default function FriendRequestButton({ user }: { user: User }) {
       <Tooltip content="Remove Friend">
         <button
           onClick={() => handleRemove(relation.friendship.id)}
-          className="bg-overlay text-primary-foreground hover:text-destructive-text rounded-full p-1.5 text-sm transition-colors duration-100"
+          className="bg-overlay text-primary-foreground hover:text-destructive rounded-full p-1.5 text-sm transition-colors duration-100"
         >
           <UserRoundX className="size-4 shrink-0" />
         </button>

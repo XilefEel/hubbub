@@ -74,7 +74,7 @@ function ServerPage() {
 
   if (isError)
     return (
-      <p className="bg-background text-destructive-text h-full">
+      <p className="bg-background text-destructive h-full">
         Failed to load server: {error.message}
       </p>
     );

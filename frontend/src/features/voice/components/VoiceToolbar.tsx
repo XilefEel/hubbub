@@ -98,7 +98,7 @@ export default function VoiceToolbar() {
       <Tooltip content="Disconnect">
         <button
           onClick={disconnect}
-          className="text-destructive-text hover:bg-destructive-subtle rounded p-1.5 transition-colors duration-100"
+          className="text-destructive hover:bg-destructive-subtle rounded p-1.5 transition-colors duration-100"
         >
           <PhoneOff className="size-4 shrink-0" />
         </button>

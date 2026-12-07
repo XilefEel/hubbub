@@ -39,10 +39,10 @@ export default function VoiceAvatar({
         {(showMuted || showDeafened) && (
           <div className="bg-foreground absolute right-0 bottom-0 flex items-center gap-1.5 rounded-full p-1.5">
             {showMuted && (
-              <MicOff className="text-destructive-text size-4 shrink-0" />
+              <MicOff className="text-destructive size-4 shrink-0" />
             )}
             {showDeafened && (
-              <HeadphoneOff className="text-destructive-text size-4 shrink-0" />
+              <HeadphoneOff className="text-destructive size-4 shrink-0" />
             )}
           </div>
         )}

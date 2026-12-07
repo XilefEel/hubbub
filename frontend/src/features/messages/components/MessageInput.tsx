@@ -154,7 +154,7 @@ export default function MessageInput({
               className={cn(
                 "relative w-full rounded-xl py-2 pr-28 pl-12",
                 "bg-transparent text-transparent outline-none focus:outline-none",
-                "border-input caret-foreground placeholder:text-placeholder border",
+                "border-input caret-foreground border",
               )}
             />
           </div>

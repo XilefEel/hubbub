@@ -52,7 +52,7 @@ export default function SignupForm() {
       />
 
       {signup.isError && (
-        <p className="text-destructive-text text-sm">{signup.error.message}</p>
+        <p className="text-destructive text-sm">{signup.error.message}</p>
       )}
 
       <SubmitButton>Sign up</SubmitButton>

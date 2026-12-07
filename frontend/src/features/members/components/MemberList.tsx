@@ -72,7 +72,7 @@ export default function MemberList({
       </div>
 
       {isError ? (
-        <p className="text-destructive-text text-sm">
+        <p className="text-destructive text-sm">
           Failed to load channels: {error.message}
         </p>
       ) : isLoading ? (

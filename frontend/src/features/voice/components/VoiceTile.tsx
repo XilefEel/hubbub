@@ -52,11 +52,11 @@ export default function VoiceTile({
 
             <div className="bg-overlay absolute bottom-2 left-2 flex items-center gap-3 rounded-lg px-3 py-1">
               {showMuted && (
-                <MicOff className="text-destructive-text size-4 shrink-0" />
+                <MicOff className="text-destructive size-4 shrink-0" />
               )}
 
               {isDeafened && participant.isLocal && (
-                <HeadphoneOff className="text-destructive-text size-4 shrink-0" />
+                <HeadphoneOff className="text-destructive size-4 shrink-0" />
               )}
 
               <span className="text-background text-sm font-medium">

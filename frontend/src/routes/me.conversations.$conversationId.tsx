@@ -82,7 +82,7 @@ function ConversationPage() {
         )}
 
         {isError ? (
-          <p className="text-destructive-text">
+          <p className="text-destructive">
             Error loading messages: {error.message}
           </p>
         ) : isLoading ? (

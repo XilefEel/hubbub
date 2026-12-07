@@ -80,12 +80,7 @@ export default function BioSection() {
             className="h-5 w-full bg-transparent text-sm focus:outline-none"
           />
         ) : (
-          <p
-            className={cn(
-              "h-6 truncate text-sm select-none",
-              !displayValue && "text-placeholder",
-            )}
-          >
+          <p className="h-6 truncate text-sm select-none">
             {displayValue || "No bio yet."}
           </p>
         )}

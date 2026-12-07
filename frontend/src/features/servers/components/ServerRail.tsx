@@ -34,7 +34,7 @@ export default function ServerRail() {
       <div className="w-12 border-t" />
 
       {isError ? (
-        <p className="bg-background text-destructive-text h-full w-16">
+        <p className="bg-background text-destructive h-full w-16">
           Failed to load servers: {error.message}
         </p>
       ) : isLoading ? (

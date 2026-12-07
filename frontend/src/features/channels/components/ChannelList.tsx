@@ -33,7 +33,7 @@ export default function ChannelList({ serverId }: { serverId: string }) {
       </div>
 
       {isError ? (
-        <p className="text-destructive-text text-sm">
+        <p className="text-destructive text-sm">
           Failed to load channels: {error.message}
         </p>
       ) : isLoading ? (

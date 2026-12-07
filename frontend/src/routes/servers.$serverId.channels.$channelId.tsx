@@ -93,7 +93,7 @@ function ChannelPage() {
 
   if (channelIsError)
     return (
-      <p className="bg-background text-destructive-text h-full p-8">
+      <p className="bg-background text-destructive h-full p-8">
         Channel not found or access denied: {channelError.message}
       </p>
     );
@@ -106,7 +106,7 @@ function ChannelPage() {
         <ChannelHeader channel={channel} />
 
         {messagesIsError ? (
-          <p className="text-destructive-text">
+          <p className="text-destructive">
             Error loading messages: {messagesError.message}
           </p>
         ) : messagesLoading ? (

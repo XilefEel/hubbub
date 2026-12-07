@@ -60,9 +60,7 @@ function EditChannelForm({
       />
 
       {editChannel.isError && (
-        <p className="text-destructive-text text-sm">
-          Failed to rename channel
-        </p>
+        <p className="text-destructive text-sm">Failed to rename channel</p>
       )}
 
       <div className="flex justify-end gap-2">

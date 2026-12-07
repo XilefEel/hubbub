@@ -3,7 +3,7 @@ import { Trash2 } from "lucide-react";
 export default function DeleteAccountSection() {
   return (
     <div className="flex items-center gap-4">
-      <span className="text-destructive-text flex items-center gap-2 text-sm">
+      <span className="text-destructive flex items-center gap-2 text-sm">
         <Trash2 className="size-4 shrink-0" />
         Delete Account
       </span>

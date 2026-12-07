@@ -41,7 +41,7 @@ export default function LoginForm() {
       />
 
       {login.isError && (
-        <p className="text-destructive-text text-sm">{login.error.message}</p>
+        <p className="text-destructive text-sm">{login.error.message}</p>
       )}
 
       <SubmitButton>Login</SubmitButton>

@@ -57,7 +57,7 @@ export default function SettingsModal() {
               queryClient.clear();
               navigate({ to: "/login" });
             }}
-            className="text-destructive-text hover:bg-destructive-subtle mt-auto flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100"
+            className="text-destructive hover:bg-destructive-subtle mt-auto flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100"
           >
             <LogOut className="size-4 shrink-0" />
             Log out
