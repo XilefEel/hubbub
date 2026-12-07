@@ -18,6 +18,7 @@ func RegisterRoutes(se *core.ServeEvent) {
 
 	se.Router.GET("/api/servers/{serverId}/bans", listBansHandler).Bind(apis.RequireAuth())
 	se.Router.POST("/api/servers/{serverId}/bans/{userId}", banMemberHandler).Bind(apis.RequireAuth())
+	se.Router.DELETE("/api/servers/{serverId}/bans/{userId}", unbanMemberHandler).Bind(apis.RequireAuth())
 
 	se.Router.POST("/api/channels/{channelId}/typing", channelTypingHandler).Bind(apis.RequireAuth())
 

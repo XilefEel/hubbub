@@ -85,6 +85,35 @@ func listBansHandler(e *core.RequestEvent) error {
 	return e.JSON(http.StatusOK, bans)
 }
 
+func unbanMemberHandler(e *core.RequestEvent) error {
+	server, actor, err := getServerAndActor(e)
+	if err != nil {
+		return err
+	}
+
+	if !permissions.Can(e.App, server, actor, permissions.BanMembers) {
+		return e.ForbiddenError("You don't have permission to unban members", nil)
+	}
+
+	ban, err := e.App.FindFirstRecordByFilter(
+		collections.ServerBans,
+		"server = {:server} && user = {:user}",
+		dbx.Params{
+			"server": server.Id,
+			"user":   e.Request.PathValue("userId"),
+		},
+	)
+	if err != nil {
+		return e.NotFoundError("Ban not found", nil)
+	}
+
+	if err := e.App.Delete(ban); err != nil {
+		return e.InternalServerError("Failed to unban member", err)
+	}
+
+	return e.NoContent(http.StatusNoContent)
+}
+
 func IsBanned(app core.App, serverId string, userId string) bool {
 	_, err := app.FindFirstRecordByFilter(
 		collections.ServerBans,

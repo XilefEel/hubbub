@@ -27,3 +27,19 @@ export function useServerBans(serverId: string) {
     enabled: !!serverId,
   });
 }
+
+export function useUnbanMember(serverId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (userId: string) =>
+      pb.send<void>(`/api/servers/${serverId}/bans/${userId}`, {
+        method: "DELETE",
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.bans.byServer(serverId),
+      });
+    },
+  });
+}
