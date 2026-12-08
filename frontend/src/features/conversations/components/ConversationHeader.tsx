@@ -38,7 +38,7 @@ export default function ConversationHeader({
           <Tooltip content="Show Conversations">
             <button
               onClick={toggleConversations}
-              className="hover:text-primary text-sm transition-colors duration-100"
+              className="hover:text-primary text-muted-foreground transition-colors duration-100"
             >
               <PanelLeft className="size-4 shrink-0" />
             </button>
@@ -85,7 +85,7 @@ export default function ConversationHeader({
           <button
             onClick={() => joinVoice.mutate(scope)}
             disabled={joinVoice.isPending}
-            className="hover:text-primary text-sm transition-colors duration-100 disabled:opacity-50"
+            className="hover:text-primary text-muted-foreground transition-colors duration-100 disabled:opacity-50"
           >
             <Video className="size-4 shrink-0" />
           </button>

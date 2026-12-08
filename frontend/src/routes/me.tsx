@@ -55,7 +55,7 @@ function MePage() {
               <Tooltip content="Hide Conversations">
                 <button
                   onClick={toggleConversations}
-                  className="hover:text-primary text-sm transition-colors duration-100"
+                  className="hover:text-primary text-muted-foreground transition-colors duration-100"
                 >
                   <PanelLeft className="size-4 shrink-0" />
                 </button>

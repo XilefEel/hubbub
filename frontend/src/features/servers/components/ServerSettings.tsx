@@ -48,8 +48,8 @@ export default function ServerSettings({
             className={cn(
               "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100",
               tab.id === activeTab
-                ? "bg-accent font-medium"
-                : "text-muted-foreground hover:bg-accent",
+                ? "bg-accent text-accent-foreground font-medium"
+                : "text-muted-foreground hover:bg-accent/50 hover:text-accent-foreground",
             )}
           >
             <tab.Icon className="size-4 shrink-0" />

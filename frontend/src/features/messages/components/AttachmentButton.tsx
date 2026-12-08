@@ -26,7 +26,7 @@ export default function AttachButton({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="text-muted-foreground hover:text-foreground absolute top-1/2 left-4 z-10 -translate-y-1/2 transition-colors duration-100"
+          className="text-muted-foreground hover:text-primary absolute top-1/2 left-4 z-10 -translate-y-1/2 transition-colors duration-100"
         >
           <Plus className="size-5 shrink-0" />
         </button>

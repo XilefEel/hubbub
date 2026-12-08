@@ -20,7 +20,7 @@
   --background: var(--color-white);
   --foreground: var(--color-zinc-900);
 
-  --sidebar: var(--color-white);
+  --sidebar: var(--color-zinc-50);
 
   --primary: var(--color-teal-600);
   --primary-hover: var(--color-teal-700);
@@ -29,7 +29,7 @@
   --muted: var(--color-zinc-50);
   --muted-foreground: var(--color-zinc-500);
 
-  --accent: var(--color-zinc-50);
+  --accent: var(--color-zinc-100);
   --accent-foreground: var(--color-zinc-900);
 
   --destructive: var(--color-red-600);

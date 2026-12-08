@@ -28,7 +28,7 @@ export default function HomeItem({
             "rounded-[50%] transition-[border-radius,background-color] duration-100 hover:rounded-xl",
             active
               ? "bg-primary text-primary-foreground rounded-xl"
-              : "bg-muted hover:bg-accent text-foreground",
+              : "bg-accent hover:bg-primary hover:text-primary-foreground text-foreground",
           )}
         >
           <Home className="size-5 shrink-0" />

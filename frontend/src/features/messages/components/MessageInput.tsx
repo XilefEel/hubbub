@@ -170,8 +170,8 @@ export default function MessageInput({
             disabled={sendMessage.isPending || !canSend}
             className={cn(
               "absolute top-1/2 right-4 z-10 -translate-y-1/2 transition-colors duration-100",
-              "text-muted-foreground hover:text-foreground",
-              "disabled:opacity-50 disabled:hover:cursor-not-allowed",
+              "text-muted-foreground hover:text-primary",
+              "disabled:hover:text-muted-foreground disabled:opacity-50 disabled:hover:cursor-not-allowed",
             )}
           >
             <ArrowUp className="size-5 shrink-0" />

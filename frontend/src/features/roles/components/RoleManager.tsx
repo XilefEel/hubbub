@@ -60,7 +60,7 @@ export default function RoleManager({
           onDrop={() => handleDrop(role.id)}
           onDragEnd={() => setDragId(null)}
           onClick={() => onSelect(role)}
-          className="text-muted-foreground hover:bg-accent flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100"
+          className="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100"
         >
           <span
             style={{ backgroundColor: role.color || DEFAULT_COLOR }}
@@ -72,7 +72,7 @@ export default function RoleManager({
 
       <button
         onClick={() => onSelect(null)}
-        className="text-muted-foreground hover:bg-accent flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100"
+        className="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100"
       >
         <Plus className="size-4 shrink-0" /> Create new role
       </button>

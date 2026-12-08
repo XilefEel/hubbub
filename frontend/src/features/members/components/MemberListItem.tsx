@@ -32,13 +32,13 @@ export default function MemberListItem({
           <li
             className={cn(
               "hover:bg-accent flex items-center gap-2 rounded px-2 py-1 text-sm transition-colors duration-100",
-              !isOnline && "opacity-70 hover:opacity-100",
+              !isOnline && "opacity-80 hover:opacity-100",
             )}
           >
             <UserAvatar user={member.expand?.user} size="size-8" showStatus />
 
             <span className={cn(isSelf && "font-semibold")}>
-              {member.expand?.user?.name || "Unknown User"}{" "}
+              {member.expand?.user?.name || "Unknown User"}
             </span>
 
             {isOwner && <Crown className="text-primary size-4" />}

@@ -22,7 +22,7 @@ export default function ChannelHeader({
         <Tooltip content="Show Channels">
           <button
             onClick={toggleChannels}
-            className="hover:text-primary text-sm transition-colors duration-100"
+            className="hover:text-primary text-muted-foreground transition-colors duration-100"
           >
             <PanelLeft className="size-4 shrink-0" />
           </button>
@@ -38,7 +38,7 @@ export default function ChannelHeader({
         <Tooltip content="Show Members">
           <button
             onClick={toggleMembers}
-            className="hover:text-primary ml-auto text-sm transition-colors duration-100"
+            className="hover:text-primary text-muted-foreground ml-auto transition-colors duration-100"
           >
             <PanelRight className="size-4 shrink-0" />
           </button>

@@ -38,7 +38,7 @@ export default function ServerItem({
                 "transition-[border-radius,background-color] duration-100",
                 selectedServerId === server.id
                   ? "bg-primary text-primary-foreground rounded-xl"
-                  : "bg-muted hover:bg-accent text-foreground rounded-[50%] hover:rounded-xl",
+                  : "bg-accent hover:bg-primary hover:text-primary-foreground text-foreground rounded-[50%] hover:rounded-xl",
               )}
             >
               {server.icon ? (

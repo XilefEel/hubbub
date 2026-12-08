@@ -26,7 +26,7 @@ export default function ConversationList() {
 
         <Tooltip content="Create Group">
           <button className="ml-auto" onClick={() => openModal(null)}>
-            <Plus className="text-muted-foreground hover:text-foreground size-4" />
+            <Plus className="text-muted-foreground hover:text-primary size-4" />
           </button>
         </Tooltip>
       </h2>

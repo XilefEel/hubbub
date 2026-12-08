@@ -60,8 +60,9 @@ export default function ConversationItem({
         params={{ conversationId: conversation.id }}
         className={cn(
           "group relative flex w-full items-center gap-2 rounded px-2 py-1 text-sm transition-colors duration-100",
-          "not-data-[status=active]:hover:bg-accent",
-          "data-[status=active]:bg-accent data-[status=active]:font-semibold",
+          "text-muted-foreground",
+          "not-data-[status=active]:hover:bg-accent/50 not-data-[status=active]:hover:text-accent-foreground",
+          "data-[status=active]:bg-accent data-[status=active]:text-foreground data-[status=active]:font-semibold",
         )}
       >
         {unread && (

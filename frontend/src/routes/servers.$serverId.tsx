@@ -96,7 +96,7 @@ function ServerPage() {
               <Tooltip content="Hide Channels">
                 <button
                   onClick={toggleChannels}
-                  className="hover:text-primary text-sm"
+                  className="hover:text-primary text-muted-foreground transition-colors duration-100"
                 >
                   <PanelLeft className="size-4 shrink-0" />
                 </button>
@@ -122,7 +122,7 @@ function ServerPage() {
           </aside>
         </Panel>
 
-        <Separator className="hover:border-primary w-px cursor-col-resize border-l transition-colors duration-100 dark:border-transparent" />
+        <Separator className="hover:border-primary w-px cursor-col-resize border-l transition-colors duration-100" />
 
         <Panel id="main-content" minSize="50%">
           <main className="bg-background h-full">
@@ -139,7 +139,7 @@ function ServerPage() {
           onResize={handleMembersResize}
           collapsible
         >
-          <aside className="bg-background flex h-full flex-col gap-2 p-4">
+          <aside className="bg-sidebar flex h-full flex-col gap-2 p-4">
             <MemberList serverId={serverId} owner={server?.owner} />
           </aside>
         </Panel>

@@ -13,7 +13,7 @@ export default function EmojiButton({
         <Tooltip content="Add emoji" side="top">
           <button
             type="button"
-            className="text-muted-foreground hover:text-foreground block transition-colors duration-100"
+            className="text-muted-foreground hover:text-primary block transition-colors duration-100"
           >
             <FaceSlightlySmiling className="size-5 shrink-0" />
           </button>
