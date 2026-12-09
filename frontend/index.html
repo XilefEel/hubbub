@@ -14,10 +14,14 @@
           mode === "dark" ||
           (mode !== "light" &&
             matchMedia("(prefers-color-scheme: dark)").matches);
+
         root.classList.toggle("dark", dark);
 
         const theme = localStorage.getItem("theme");
         if (theme) root.dataset.theme = theme;
+
+        const font = localStorage.getItem("font");
+        if (font) root.dataset.font = font;
       } catch {}
     </script>
   </head>

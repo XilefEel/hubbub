@@ -1,3 +1,4 @@
+import { FONTS, type FontId } from "@/lib/fonts";
 import { type ThemeId, THEMES } from "@/lib/themes";
 import { create } from "zustand";
 import { useShallow } from "zustand/react/shallow";
@@ -22,12 +23,18 @@ function getInitialTheme(): ThemeId {
   return THEMES.some((t) => t.id === theme) ? (theme as ThemeId) : "default";
 }
 
+function getInitialFont(): FontId {
+  const font = document.documentElement.dataset.font;
+  return FONTS.some((f) => f.id === font) ? (font as FontId) : "default";
+}
+
 type UIStore = {
   isChannelsOpen: boolean | null;
   isMembersOpen: boolean | null;
   isConversationsOpen: boolean | null;
   mode: Mode;
   theme: ThemeId;
+  font: FontId;
 
   setIsChannelsOpen: (isOpen: boolean | null) => void;
   setIsMembersOpen: (isOpen: boolean | null) => void;
@@ -37,7 +44,9 @@ type UIStore = {
   toggleMembers: () => void;
   toggleConversations: () => void;
   toggleMode: () => void;
+
   setTheme: (id: ThemeId) => void;
+  setFont: (id: FontId) => void;
 };
 
 const useUIStore = create<UIStore>((set, get) => ({
@@ -46,6 +55,7 @@ const useUIStore = create<UIStore>((set, get) => ({
   isConversationsOpen: null,
   mode: getInitialMode(),
   theme: getInitialTheme(),
+  font: getInitialFont(),
 
   setIsChannelsOpen: (isOpen) => set({ isChannelsOpen: isOpen }),
   setIsMembersOpen: (isOpen) => set({ isMembersOpen: isOpen }),
@@ -70,6 +80,14 @@ const useUIStore = create<UIStore>((set, get) => ({
     safeSet("theme", id === "default" ? null : id);
     set({ theme: id });
   },
+
+  setFont: (id) => {
+    const root = document.documentElement;
+    if (id === "default") delete root.dataset.font;
+    else root.dataset.font = id;
+    safeSet("font", id === "default" ? null : id);
+    set({ font: id });
+  },
 }));
 
 export const useIsChannelsOpen = () => useUIStore((s) => s.isChannelsOpen);
@@ -83,6 +101,8 @@ export const useMode = () => useUIStore((s) => s.mode);
 
 export const useTheme = () => useUIStore((s) => s.theme);
 
+export const useFont = () => useUIStore((s) => s.font);
+
 export const useUIActions = () =>
   useUIStore(
     useShallow((s) => ({
@@ -94,5 +114,6 @@ export const useUIActions = () =>
       toggleConversations: s.toggleConversations,
       toggleMode: s.toggleMode,
       setTheme: s.setTheme,
+      setFont: s.setFont,
     })),
   );

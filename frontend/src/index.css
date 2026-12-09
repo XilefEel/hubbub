@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/geist-mono";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/geist-mono";
 
 :root {
   color-scheme: light;
@@ -12,6 +14,12 @@
 }
 
 @theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --font-mono:
+    "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+
   --color-zinc-850: color-mix(
     in oklch,
     var(--color-zinc-900),
@@ -306,16 +314,17 @@
   --color-selected-border: var(--selected-border);
 }
 
-@layer base {
-  @font-face {
-    font-family: "Manrope";
-    src: url("./assets/fonts/Manrope.ttf") format("truetype");
-    font-weight: 200 800;
-    font-display: swap;
-  }
+[data-font="default"] {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+}
+[data-font="geist-mono"] {
+  --font-sans:
+    "Geist Mono Variable", "Manrope Variable", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+}
 
+@layer base {
   body {
-    font-family: "Manrope", sans-serif;
     background-color: var(--background);
     color: var(--foreground);
   }

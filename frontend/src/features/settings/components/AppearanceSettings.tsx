@@ -2,6 +2,7 @@ import { Moon, Sun, SunMoon } from "lucide-react";
 import { useMode, useUIActions } from "@/app/stores/useUIStore";
 import { cn } from "cn";
 import ThemePicker from "./ThemePicker";
+import FontPicker from "./FontPicker";
 
 export default function AppearanceSettings() {
   const mode = useMode();
@@ -35,6 +36,8 @@ export default function AppearanceSettings() {
       </div>
 
       <ThemePicker />
+
+      <FontPicker />
     </div>
   );
 }
