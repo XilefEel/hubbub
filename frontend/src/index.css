@@ -46,7 +46,8 @@
   );
 }
 
-:root {
+:root,
+[data-theme="default"] {
   --background: var(--color-white);
   --foreground: var(--color-zinc-900);
 

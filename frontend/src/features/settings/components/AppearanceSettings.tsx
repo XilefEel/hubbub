@@ -1,4 +1,4 @@
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, SunMoon } from "lucide-react";
 import { useMode, useUIActions } from "@/app/stores/useUIStore";
 import { cn } from "cn";
 import ThemePicker from "./ThemePicker";
@@ -12,7 +12,10 @@ export default function AppearanceSettings() {
       <h3 className="font-semibold">Appearance</h3>
 
       <div className="flex items-center justify-between">
-        <span className="text-sm">Toggle Mode</span>
+        <span className="flex items-center gap-2 text-sm font-medium">
+          <SunMoon className="size-4 shrink-0" />
+          Toggle Mode
+        </span>
 
         <button
           onClick={toggleMode}
