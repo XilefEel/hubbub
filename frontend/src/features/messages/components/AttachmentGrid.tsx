@@ -120,7 +120,7 @@ const LightboxIcon = ({
   <Icon
     className={cn(
       size,
-      "text-muted-foreground hover:text-foreground transition-colors",
+      "text-zinc-200 transition-colors duration-100 hover:text-white",
     )}
   />
 );

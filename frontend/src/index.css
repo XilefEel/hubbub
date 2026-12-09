@@ -3,6 +3,14 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
 @theme {
   --color-zinc-850: color-mix(
     in oklch,
@@ -13,6 +21,17 @@
     in oklch,
     var(--color-zinc-800),
     var(--color-zinc-700)
+  );
+
+  --color-stone-850: color-mix(
+    in oklch,
+    var(--color-stone-900),
+    var(--color-stone-800)
+  );
+  --color-stone-750: color-mix(
+    in oklch,
+    var(--color-stone-800),
+    var(--color-stone-700)
   );
 }
 
@@ -100,6 +119,58 @@
   --scrollbar-thumb-hover: color-mix(
     in oklab,
     var(--color-zinc-600) 50%,
+    transparent
+  );
+}
+
+[data-theme="stone-amber"] {
+  --background: var(--color-white);
+  --foreground: var(--color-stone-900);
+  --sidebar: var(--color-stone-50);
+  --primary: var(--color-amber-600);
+  --primary-hover: var(--color-amber-700);
+  --primary-foreground: var(--color-white);
+  --muted: var(--color-stone-50);
+  --muted-foreground: var(--color-stone-500);
+  --accent: var(--color-stone-100);
+  --accent-foreground: var(--color-stone-900);
+  --border: var(--color-stone-200);
+  --input: var(--color-stone-300);
+  --ring: var(--color-amber-500);
+  --presence-offline: var(--color-stone-400);
+  --scrollbar-thumb: color-mix(
+    in oklab,
+    var(--color-stone-300) 50%,
+    transparent
+  );
+  --scrollbar-thumb-hover: color-mix(
+    in oklab,
+    var(--color-stone-400) 50%,
+    transparent
+  );
+}
+[data-theme="stone-amber"].dark {
+  --background: var(--color-stone-800);
+  --foreground: var(--color-stone-100);
+  --sidebar: var(--color-stone-850);
+  --primary: var(--color-amber-500);
+  --primary-hover: var(--color-amber-600);
+  --primary-foreground: var(--color-white);
+  --muted: var(--color-stone-700);
+  --muted-foreground: var(--color-stone-400);
+  --accent: var(--color-stone-750);
+  --accent-foreground: var(--color-stone-100);
+  --border: var(--color-stone-700);
+  --input: var(--color-stone-600);
+  --ring: var(--color-amber-400);
+  --scrollbar-thumb: color-mix(
+    in oklab,
+    var(--color-stone-700) 50%,
+    transparent
+  );
+  --scrollbar-thumb-hover: color-mix(
+    in oklab,
+    var(--color-stone-600) 50%,
     transparent
   );
 }

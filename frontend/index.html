@@ -6,10 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hubbub</title>
     <script>
-      const theme = localStorage.getItem("theme");
-      if (theme === "dark") {
-        document.documentElement.classList.add("dark");
-      }
+      try {
+        const root = document.documentElement;
+
+        const mode = localStorage.getItem("mode");
+        const dark =
+          mode === "dark" ||
+          (mode !== "light" &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        root.classList.toggle("dark", dark);
+
+        const theme = localStorage.getItem("theme");
+        if (theme) root.dataset.theme = theme;
+      } catch {}
     </script>
   </head>
   <body>

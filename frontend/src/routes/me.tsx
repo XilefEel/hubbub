@@ -72,7 +72,7 @@ function MePage() {
           </div>
         </Panel>
 
-        <Separator className="hover:border-primary w-px cursor-col-resize border-l transition-colors duration-100 dark:border-transparent" />
+        <Separator className="hover:border-primary w-px cursor-col-resize border-l transition-colors duration-100" />
 
         <Panel id="main-content" minSize="50%">
           <main className="bg-background h-full">
