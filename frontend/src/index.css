@@ -71,6 +71,8 @@
   --accent: var(--color-zinc-100);
   --accent-foreground: var(--color-zinc-900);
 
+  --success: var(--color-green-600);
+
   --destructive: var(--color-red-600);
   --destructive-hover: var(--color-red-700);
   --destructive-foreground: var(--color-white);
@@ -117,6 +119,8 @@
 
   --accent: var(--color-zinc-750);
   --accent-foreground: var(--color-zinc-100);
+
+  --success: var(--color-green-500);
 
   --destructive: var(--color-red-500);
   --destructive-hover: var(--color-red-600);
@@ -294,6 +298,8 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
 
+  --color-success: var(--success);
+
   --color-destructive: var(--destructive);
   --color-destructive-hover: var(--destructive-hover);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -362,4 +368,10 @@
 .lk-grid-layout {
   padding: 0.5rem !important;
   gap: 0.5rem !important;
+}
+
+[data-sonner-toaster][data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: var(--background);
+  --normal-text: var(--foreground);
+  --normal-border: var(--border);
 }

@@ -15,6 +15,8 @@ import { usePresenceSubscription } from "@/features/members/hooks/usePresence";
 import { useReadStatesSubscription } from "@/features/channels/hooks/useReadStates";
 import { useMyChannelsSubscription } from "@/features/channels/hooks/useChannels";
 import { Toaster } from "sonner";
+import { CheckCircle2, XCircle, Info } from "lucide-react";
+import { useMode } from "@/app/stores/useUIStore";
 
 export const Route = createRootRoute({
   beforeLoad: ({ location }) => {
@@ -35,6 +37,8 @@ export const Route = createRootRoute({
 });
 
 function RootLayout() {
+  const mode = useMode();
+
   const location = useLocation();
   const isLoginPage = location.pathname === "/login";
 
@@ -50,7 +54,7 @@ function RootLayout() {
       <>
         <Outlet />
         <ReactQueryDevtools />
-        <Toaster position="top-right" richColors closeButton />
+        <AppToaster theme={mode} />
       </>
     );
   }
@@ -62,10 +66,25 @@ function RootLayout() {
         <div className="flex-1 overflow-hidden">
           <Outlet />
           <GlobalModals />
-          <Toaster position="top-right" richColors closeButton />
+          <AppToaster theme={mode} />
           <ReactQueryDevtools />
         </div>
       </div>
     </>
+  );
+}
+
+function AppToaster({ theme }: { theme: "light" | "dark" }) {
+  return (
+    <Toaster
+      theme={theme}
+      position="top-right"
+      closeButton
+      icons={{
+        success: <CheckCircle2 className="text-success size-4" />,
+        error: <XCircle className="text-destructive size-4" />,
+        info: <Info className="text-primary size-4" />,
+      }}
+    />
   );
 }
