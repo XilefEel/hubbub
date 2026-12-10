@@ -14,6 +14,7 @@ import { useDmCallsSubscription } from "@/features/voice/hooks/useVoiceParticipa
 import { usePresenceSubscription } from "@/features/members/hooks/usePresence";
 import { useReadStatesSubscription } from "@/features/channels/hooks/useReadStates";
 import { useMyChannelsSubscription } from "@/features/channels/hooks/useChannels";
+import { Toaster } from "sonner";
 
 export const Route = createRootRoute({
   beforeLoad: ({ location }) => {
@@ -49,6 +50,7 @@ function RootLayout() {
       <>
         <Outlet />
         <ReactQueryDevtools />
+        <Toaster position="top-right" richColors closeButton />
       </>
     );
   }
@@ -60,6 +62,7 @@ function RootLayout() {
         <div className="flex-1 overflow-hidden">
           <Outlet />
           <GlobalModals />
+          <Toaster position="top-right" richColors closeButton />
           <ReactQueryDevtools />
         </div>
       </div>

@@ -1,6 +1,7 @@
 import type { DateTime, Message, Reaction, User } from "./types";
 import { ClientResponseError } from "pocketbase";
 import { isToday, isYesterday } from "date-fns";
+import { ConnectionError, ConnectionErrorReason } from "livekit-client";
 
 export function isUniqueConstraintError(err: unknown): boolean {
   if (!(err instanceof ClientResponseError)) return false;
@@ -12,6 +13,53 @@ export function isNotFoundError(err: unknown) {
     err instanceof ClientResponseError &&
     (err.status === 404 || err.status === 400)
   );
+}
+
+export function getErrorMessage(error: unknown): string {
+  console.error(error);
+
+  if (error instanceof ClientResponseError) {
+    if (error.isAbort) return "";
+
+    switch (error.status) {
+      case 0:
+      case 502:
+      case 503:
+      case 504:
+        return "Can't reach the server";
+      case 400:
+        return error.response?.message || "Invalid request";
+      case 401:
+        return "You need to log in again";
+      case 403:
+        return "You don't have permission to do that";
+      case 404:
+        return "Not found";
+      case 429:
+        return "Slow down a bit";
+      default:
+        return "Something went wrong";
+    }
+  }
+
+  if (error instanceof ConnectionError) {
+    switch (error.reason) {
+      case ConnectionErrorReason.ServerUnreachable:
+        return "Can't connect to voice. Server unreachable";
+      case ConnectionErrorReason.NotAllowed:
+        return "You don't have permission to join this voice channel";
+      case ConnectionErrorReason.Timeout:
+        return "Voice connection timed out";
+      case ConnectionErrorReason.Cancelled:
+        return "";
+      default:
+        return "Couldn't join voice channel";
+    }
+  }
+
+  if (typeof error === "string") return error;
+
+  return "Something went wrong";
 }
 
 export function getTime(dateString: string) {
