@@ -1,6 +1,7 @@
 import { pb } from "@/lib/pocketbase";
 import { queryKeys } from "@/lib/querykeys";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 
 export function useCreateGroup() {
   const queryClient = useQueryClient();
@@ -19,10 +20,12 @@ export function useCreateGroup() {
       });
       return res.conversationId;
     },
-    onSuccess: () =>
-      queryClient.invalidateQueries({
+    onSuccess: () => {
+      toast.success("Group created");
+      return queryClient.invalidateQueries({
         queryKey: queryKeys.conversations.all(),
-      }),
+      });
+    },
   });
 }
 
@@ -48,9 +51,11 @@ export function useEditGroup() {
       );
       return res.conversationId;
     },
-    onSuccess: () =>
-      queryClient.invalidateQueries({
+    onSuccess: () => {
+      toast.success("Group updated");
+      return queryClient.invalidateQueries({
         queryKey: queryKeys.conversations.all(),
-      }),
+      });
+    },
   });
 }

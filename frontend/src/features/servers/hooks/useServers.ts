@@ -8,6 +8,7 @@ import { pb } from "@/lib/pocketbase";
 import { queryKeys } from "@/lib/querykeys";
 import { Collections } from "@/lib/collections";
 import { useParams } from "@tanstack/react-router";
+import { toast } from "sonner";
 
 export function useServers() {
   const userId = pb.authStore.record?.id;
@@ -46,8 +47,12 @@ export function useCreateServer() {
 
       return pb.collection(Collections.Servers).create(formData);
     },
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: queryKeys.servers.all() }),
+    onSuccess: () => {
+      toast.success("Server created");
+      return queryClient.invalidateQueries({
+        queryKey: queryKeys.servers.all(),
+      });
+    },
   });
 }
 
@@ -61,10 +66,12 @@ export function useJoinServer() {
         body: { inviteCode },
       });
     },
-    onSuccess: () =>
-      queryClient.invalidateQueries({
+    onSuccess: () => {
+      toast.success("Joined server");
+      return queryClient.invalidateQueries({
         queryKey: queryKeys.servers.all(),
-      }),
+      });
+    },
   });
 }
 
@@ -87,8 +94,12 @@ export function useUpdateServer() {
 
       return pb.collection(Collections.Servers).update(serverId, formData);
     },
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: queryKeys.servers.all() }),
+    onSuccess: () => {
+      toast.success("Server updated");
+      return queryClient.invalidateQueries({
+        queryKey: queryKeys.servers.all(),
+      });
+    },
   });
 }
 
@@ -104,10 +115,12 @@ export function useLeaveServer() {
 
       return pb.collection(Collections.ServerMembers).delete(membership.id);
     },
-    onSuccess: () =>
-      queryClient.invalidateQueries({
+    onSuccess: () => {
+      toast.success("Left server");
+      return queryClient.invalidateQueries({
         queryKey: queryKeys.servers.all(),
-      }),
+      });
+    },
   });
 }
 
@@ -117,10 +130,12 @@ export function useDeleteServer() {
   return useMutation({
     mutationFn: (serverId: string) =>
       pb.collection(Collections.Servers).delete(serverId),
-    onSuccess: () =>
-      queryClient.invalidateQueries({
+    onSuccess: () => {
+      toast.success("Server deleted");
+      return queryClient.invalidateQueries({
         queryKey: queryKeys.servers.all(),
-      }),
+      });
+    },
   });
 }
 

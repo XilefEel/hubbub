@@ -9,6 +9,7 @@ import type { Channel, ChannelType } from "@/lib/types";
 import { queryKeys } from "@/lib/querykeys";
 import { useEffect } from "react";
 import { Collections } from "@/lib/collections";
+import { toast } from "sonner";
 
 export function useChannels(serverId: string) {
   return useQuery({
@@ -151,8 +152,12 @@ export function useCreateChannel(serverId: string) {
       pb
         .collection(Collections.Channels)
         .create({ name, server: serverId, type }),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: queryKeys.channels.all() }),
+    onSuccess: () => {
+      toast.success("Channel created");
+      return queryClient.invalidateQueries({
+        queryKey: queryKeys.channels.all(),
+      });
+    },
   });
 }
 
@@ -162,8 +167,12 @@ export function useUpdateChannel() {
   return useMutation({
     mutationFn: ({ channelId, name }: { channelId: string; name: string }) =>
       pb.collection(Collections.Channels).update(channelId, { name }),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: queryKeys.channels.all() }),
+    onSuccess: () => {
+      toast.success("Channel updated");
+      return queryClient.invalidateQueries({
+        queryKey: queryKeys.channels.all(),
+      });
+    },
   });
 }
 
@@ -174,6 +183,7 @@ export function useDeleteChannel() {
     mutationFn: ({ channelId }: { channelId: string }) =>
       pb.collection(Collections.Channels).delete(channelId),
     onSuccess: (_, { channelId }) => {
+      toast.success("Channel deleted");
       queryClient.removeQueries({
         queryKey: queryKeys.channels.detail(channelId),
       });

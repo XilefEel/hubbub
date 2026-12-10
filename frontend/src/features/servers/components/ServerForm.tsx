@@ -4,6 +4,7 @@ import { pb } from "@/lib/pocketbase";
 import type { Server } from "@/lib/types";
 import { useState, useRef, useMemo, useEffect } from "react";
 import { useCreateServer, useUpdateServer } from "../hooks/useServers";
+import { useNavigate } from "@tanstack/react-router";
 
 export default function ServerForm({
   server,
@@ -12,6 +13,8 @@ export default function ServerForm({
   server: Server | null;
   closeModal: () => void;
 }) {
+  const navigate = useNavigate();
+
   const isEdit = server !== null;
 
   const [name, setName] = useState(server?.name ?? "");
@@ -60,7 +63,15 @@ export default function ServerForm({
     } else {
       createServer.mutate(
         { name, icon: iconFile ?? undefined },
-        { onSuccess: closeModal },
+        {
+          onSuccess: (server) => {
+            closeModal();
+            navigate({
+              to: "/servers/$serverId",
+              params: { serverId: server.id },
+            });
+          },
+        },
       );
     }
   };

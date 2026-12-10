@@ -6,6 +6,7 @@ import {
   useRespondToFriendRequest,
 } from "../hooks/useFriendships";
 import Tooltip from "@/components/ui/Tooltip";
+import { toast } from "sonner";
 
 export default function FriendRequestButton({ user }: { user: User }) {
   const relation = useFriendshipStatus(user?.id);
@@ -13,14 +14,25 @@ export default function FriendRequestButton({ user }: { user: User }) {
   const respondToFriendRequest = useRespondToFriendRequest();
 
   const handleAccept = (friendshipId: string) => {
-    respondToFriendRequest.mutate({ friendshipId, accept: true });
+    respondToFriendRequest.mutate(
+      { friendshipId, accept: true },
+      { onSuccess: () => toast.success("Friend request accepted") },
+    );
   };
 
   const handleRemove = (friendshipId: string) => {
-    respondToFriendRequest.mutate({ friendshipId, accept: false });
+    respondToFriendRequest.mutate(
+      { friendshipId, accept: false },
+      { onSuccess: () => toast.success("Friend removed") },
+    );
   };
 
-  const handleSubmit = () => sendRequest.mutate(user.name);
+  const handleSubmit = () =>
+    sendRequest.mutate(user.name, {
+      onSuccess: (result) => {
+        if (result.status === "sent") toast.success("Friend request sent");
+      },
+    });
 
   if (relation?.kind === "outgoing_pending") {
     return (

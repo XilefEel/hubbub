@@ -4,6 +4,7 @@ import { queryKeys } from "@/lib/querykeys";
 import type { Role } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Permission } from "../utils/permissions";
+import { toast } from "sonner";
 
 export function useRoles(serverId: string) {
   return useQuery({
@@ -32,6 +33,7 @@ export function useCreateRole(serverId: string) {
         body: data,
       }),
     onSuccess: () => {
+      toast.success("Role created");
       queryClient.invalidateQueries({
         queryKey: queryKeys.roles.byServer(serverId),
       });
@@ -58,6 +60,7 @@ export function useUpdateRole(serverId: string) {
         body: data,
       }),
     onSuccess: () => {
+      toast.success("Role updated");
       queryClient.invalidateQueries({
         queryKey: queryKeys.roles.byServer(serverId),
       });
@@ -77,6 +80,7 @@ export function useAddMemberRole(serverId: string) {
         },
       ),
     onSuccess: () => {
+      toast.success("Member role added");
       queryClient.invalidateQueries({
         queryKey: queryKeys.serverMembers.byServer(serverId),
       });
@@ -96,6 +100,7 @@ export function useRemoveMemberRole(serverId: string) {
         },
       ),
     onSuccess: () => {
+      toast.success("Member role removed");
       queryClient.invalidateQueries({
         queryKey: queryKeys.serverMembers.byServer(serverId),
       });

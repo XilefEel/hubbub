@@ -4,6 +4,7 @@ import {
   useFriendships,
   useRespondToFriendRequest,
 } from "../hooks/useFriendships";
+import { toast } from "sonner";
 
 export default function PendingRequests() {
   const userId = pb.authStore.record?.id;
@@ -44,7 +45,13 @@ export default function PendingRequests() {
               <div className="text-muted-foreground ml-auto flex gap-2 text-xs">
                 <button
                   onClick={() =>
-                    respond.mutate({ friendshipId: f.id, accept: true })
+                    respond.mutate(
+                      { friendshipId: f.id, accept: true },
+                      {
+                        onSuccess: () =>
+                          toast.success("Friend request accepted"),
+                      },
+                    )
                   }
                   disabled={respond.isPending}
                   className="hover:text-foreground transition-colors duration-100"
@@ -54,7 +61,13 @@ export default function PendingRequests() {
 
                 <button
                   onClick={() =>
-                    respond.mutate({ friendshipId: f.id, accept: false })
+                    respond.mutate(
+                      { friendshipId: f.id, accept: false },
+                      {
+                        onSuccess: () =>
+                          toast.success("Friend request ignored"),
+                      },
+                    )
                   }
                   disabled={respond.isPending}
                   className="hover:text-foreground transition-colors duration-100"
@@ -80,7 +93,13 @@ export default function PendingRequests() {
 
               <button
                 onClick={() =>
-                  respond.mutate({ friendshipId: f.id, accept: false })
+                  respond.mutate(
+                    { friendshipId: f.id, accept: false },
+                    {
+                      onSuccess: () =>
+                        toast.success("Friend request canceled"),
+                    },
+                  )
                 }
                 disabled={respond.isPending}
                 className="text-muted-foreground hover:text-foreground ml-auto text-xs transition-colors duration-100"

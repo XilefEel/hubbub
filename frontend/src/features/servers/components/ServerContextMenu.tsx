@@ -9,6 +9,7 @@ import { useLeaveServer, useDeleteServer } from "../hooks/useServers";
 import { useServerModal } from "../modals/useServerModal";
 import { useMyPerms } from "@/features/roles/hooks/usePermissions";
 import { pb } from "@/lib/pocketbase";
+import { toast } from "sonner";
 
 export default function ServerContextMenu({
   server,
@@ -34,8 +35,10 @@ function ServerMenuItems({ server }: { server: Server }) {
 
   const isPending = leaveServer.isPending || deleteServer.isPending;
 
-  const handleCopyInvite = () =>
+  const handleCopyInvite = () => {
+    toast.success("Invite code copied to clipboard");
     navigator.clipboard.writeText(server.inviteCode);
+  };
 
   return (
     <>
