@@ -11,6 +11,7 @@ import ServerModal from "@/features/servers/modals/ServerModal";
 import ChangePasswordModal from "@/features/settings/modals/ChangePasswordModal";
 import SettingsModal from "@/features/settings/modals/SettingsModal";
 import UpdateUsernameModal from "@/features/settings/modals/UpdateUsernameModal";
+import QuickSwitchModal from "@/features/channels/modals/QuickSwitchModal";
 
 export default function GlobalModals() {
   return (
@@ -28,6 +29,7 @@ export default function GlobalModals() {
       <CreateGroupModal />
       <KickMemberModal />
       <BanMemberModal />
+      <QuickSwitchModal />
     </>
   );
 }

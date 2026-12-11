@@ -52,6 +52,10 @@ import {
   type BanMemberSlice,
   banMemberSlice,
 } from "@/features/members/modals/banMemberSlice";
+import {
+  quickSwitchSlice,
+  type QuickSwitchSlice,
+} from "@/features/channels/modals/quickSwitchSlice";
 
 export type ModalStore = ServerSlice &
   JoinServerSlice &
@@ -65,7 +69,8 @@ export type ModalStore = ServerSlice &
   ChangePasswordSlice &
   GroupSlice &
   KickMemberSlice &
-  BanMemberSlice;
+  BanMemberSlice &
+  QuickSwitchSlice;
 
 export type Slice<T> = StateCreator<ModalStore, [], [], T>;
 
@@ -83,4 +88,5 @@ export const useModalStore = create<ModalStore>((...a) => ({
   ...groupSlice(...a),
   ...kickMemberSlice(...a),
   ...banMemberSlice(...a),
+  ...quickSwitchSlice(...a),
 }));

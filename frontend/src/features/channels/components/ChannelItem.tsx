@@ -8,6 +8,7 @@ import VoiceParticipantsList from "@/features/voice/components/VoiceParticipants
 import { useActiveScope } from "@/features/voice/store/useVoiceChannelStore";
 import { cn } from "cn";
 import { isChannelUnread } from "../utils/unread";
+import { useVisitChannel } from "../stores/useRecentChannelStore";
 
 export default function ChannelItem({
   channel,
@@ -18,6 +19,8 @@ export default function ChannelItem({
   serverId: string;
   participants: VoiceParticipant[];
 }) {
+  const visit = useVisitChannel();
+
   const activeScope = useActiveScope();
   const joinVoice = useJoinVoiceChannel();
 
@@ -36,8 +39,15 @@ export default function ChannelItem({
   const isUnread = !isPending && isChannelUnread(channel, read);
 
   const handleClick = () => {
-    if (channel.type !== "voice") return;
     if (isThisChannelActive) return;
+    if (channel.type === "text") {
+      visit({
+        serverId,
+        channelId: channel.id,
+        channelName: channel.name,
+      });
+      return;
+    }
     joinVoice.mutate(scope);
   };
 
