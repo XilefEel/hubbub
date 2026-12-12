@@ -3,7 +3,7 @@ import { useConversations } from "../hooks/useConversations";
 import ConversationItem from "./ConversationItem";
 import ConversationListSkeleton from "./ConversationListSkeleton";
 import Tooltip from "@/components/ui/Tooltip";
-import { useGroupModal } from "../modals/useGroupModal";
+import { useModalActions } from "@/app/modals/useModalStore";
 import { isConversationHidden } from "../utils/conversation";
 import { pb } from "@/lib/pocketbase";
 import { useDmActiveCalls } from "@/features/voice/hooks/useVoiceParticipants";
@@ -17,7 +17,7 @@ export default function ConversationList() {
     (c) => !isConversationHidden(c, userId),
   );
 
-  const { openModal } = useGroupModal();
+  const { openModal } = useModalActions();
 
   return (
     <div className="flex flex-col gap-1">
@@ -25,7 +25,10 @@ export default function ConversationList() {
         <span>Direct Messages</span>
 
         <Tooltip content="Create Group">
-          <button className="ml-auto" onClick={() => openModal(null)}>
+          <button
+            className="ml-auto"
+            onClick={() => openModal({ type: "group", conversation: null })}
+          >
             <Plus className="text-muted-foreground hover:text-primary size-4" />
           </button>
         </Tooltip>

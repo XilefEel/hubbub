@@ -1,23 +1,19 @@
 import { useServerId, useServers } from "../hooks/useServers";
 import { Compass, Plus, Settings } from "lucide-react";
 import ServerSkeleton from "./ServerSkeleton";
-import { useSettingsModal } from "@/features/settings/modals/useSettingsModal";
-import { useJoinServerModal } from "../modals/useJoinServerModal";
+import { useModalActions } from "@/app/modals/useModalStore";
 import { useUnreadConversations } from "@/features/conversations/hooks/useConversations";
 import { useEffect } from "react";
 import ServerItem from "./ServerItem";
 import ServerRailButton from "./ServerRailButton";
 import HomeItem from "./HomeItem";
 import { useServerUnreads } from "../hooks/useServerReads";
-import { useServerModal } from "../modals/useServerModal";
 
 export default function ServerRail() {
   const serverId = useServerId();
 
   const { data: servers, isLoading, isError, error } = useServers();
-  const { openCreate } = useServerModal();
-  const { openModal: openJoin } = useJoinServerModal();
-  const { openModal: openSettings } = useSettingsModal();
+  const { openModal } = useModalActions();
 
   const unread = useUnreadConversations();
   const serverUnreads = useServerUnreads();
@@ -57,15 +53,21 @@ export default function ServerRail() {
       <ServerRailButton
         label="Create server"
         Icon={Plus}
-        onClick={openCreate}
+        onClick={() =>
+          openModal({ type: "server", server: null, tab: "overview" })
+        }
       />
 
-      <ServerRailButton label="Join server" Icon={Compass} onClick={openJoin} />
+      <ServerRailButton
+        label="Join server"
+        Icon={Compass}
+        onClick={() => openModal({ type: "joinServer" })}
+      />
 
       <ServerRailButton
         label="Settings"
         Icon={Settings}
-        onClick={openSettings}
+        onClick={() => openModal({ type: "settings" })}
       />
     </nav>
   );

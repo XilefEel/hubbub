@@ -3,21 +3,25 @@ import { useState } from "react";
 import { useUpdateChannel } from "../hooks/useChannels";
 import SubmitButton from "@/components/ui/SubmitButton";
 import Input from "@/components/ui/Input";
-import { useEditChannelModal } from "./useEditChannelModal";
 
-export default function EditChannelModal() {
-  const { isOpen, channelId, channelName, closeModal, setIsOpen } =
-    useEditChannelModal();
-
-  if (!channelId || channelName === null) return null;
-
+export default function EditChannelModal({
+  channelId,
+  channelName,
+  isOpen,
+  onClose,
+}: {
+  channelId: string;
+  channelName: string;
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen} title="Edit channel">
+    <Dialog open={isOpen} onOpenChange={onClose} title="Edit channel">
       <EditChannelForm
         key={channelId}
         channelId={channelId}
         channelName={channelName}
-        onSuccess={closeModal}
+        onSuccess={onClose}
       />
     </Dialog>
   );

@@ -1,20 +1,25 @@
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
-import { useBanMemberModal } from "./useBanMemberModal";
 import { useBanMember } from "../hooks/useBans";
+import type { ServerMember } from "@/lib/types";
 
-export default function BanMemberModal() {
-  const { isOpen, target, serverId, setIsOpen, closeModal } =
-    useBanMemberModal();
-
+export default function BanMemberModal({
+  serverId,
+  target,
+  isOpen,
+  onClose,
+}: {
+  serverId: string;
+  target: ServerMember;
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   const banMember = useBanMember();
-  const memberName = target?.expand?.user?.name ?? "this member";
-
-  if (!target || !serverId) return null;
+  const memberName = target.expand?.user?.name ?? "this member";
 
   return (
     <ConfirmDialog
       open={isOpen}
-      onOpenChange={setIsOpen}
+      onOpenChange={onClose}
       title={`Ban ${memberName}?`}
       description="They will be removed from this server and won't be able to rejoin."
       confirmLabel="Ban"
@@ -22,7 +27,7 @@ export default function BanMemberModal() {
       onConfirm={() =>
         banMember.mutate(
           { serverId, userId: target.user },
-          { onSuccess: closeModal },
+          { onSuccess: onClose },
         )
       }
     />

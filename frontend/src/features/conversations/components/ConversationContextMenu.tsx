@@ -1,7 +1,7 @@
 import { ContextMenu, ContextMenuItem } from "@/components/ui/ContextMenu";
 import type { Conversation } from "@/lib/types";
 import { CheckCheck, Edit, LogOut } from "lucide-react";
-import { useGroupModal } from "../modals/useGroupModal";
+import { useModalActions } from "@/app/modals/useModalStore";
 
 export default function ConversationContextMenu({
   conversation,
@@ -12,7 +12,7 @@ export default function ConversationContextMenu({
   isOwner: boolean;
   children: React.ReactNode;
 }) {
-  const { openModal } = useGroupModal();
+  const { openModal } = useModalActions();
 
   return (
     <ContextMenu
@@ -20,7 +20,7 @@ export default function ConversationContextMenu({
       content={
         <>
           <ContextMenuItem
-            action={() => openModal(conversation)}
+            action={() => openModal({ type: "group", conversation })}
             Icon={Edit}
             label="Edit Conversation"
             show={isOwner}

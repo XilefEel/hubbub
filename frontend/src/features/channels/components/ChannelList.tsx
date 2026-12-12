@@ -3,7 +3,7 @@ import { useChannels } from "../hooks/useChannels";
 import ChannelItem from "./ChannelItem";
 import Tooltip from "@/components/ui/Tooltip";
 import ChannelListSkeleton from "./ChannelListSkeleton";
-import { useCreateChannelModal } from "../modals/useCreateChannelModal";
+import { useModalActions } from "@/app/modals/useModalStore";
 import { useServerActiveCalls } from "@/features/voice/hooks/useVoiceParticipants";
 import { useMyPerms } from "@/features/roles/hooks/usePermissions";
 
@@ -13,7 +13,7 @@ export default function ChannelList({ serverId }: { serverId: string }) {
 
   const myPerms = useMyPerms(serverId);
 
-  const { openModal } = useCreateChannelModal();
+  const { openModal } = useModalActions();
 
   return (
     <div className="flex flex-col gap-2">
@@ -23,7 +23,7 @@ export default function ChannelList({ serverId }: { serverId: string }) {
         {myPerms.ManageChannels && (
           <Tooltip content="Create Channel">
             <button
-              onClick={() => openModal(serverId)}
+              onClick={() => openModal({ type: "createChannel", serverId })}
               className="hover:text-primary text-sm transition-colors duration-100"
             >
               <Plus className="size-3 shrink-0" />

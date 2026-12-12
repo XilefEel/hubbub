@@ -1,22 +1,26 @@
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { useDeleteChannel } from "../hooks/useChannels";
-import { useDeleteChannelModal } from "./useDeleteChannelModal";
 
-export default function DeleteChannelModal() {
-  const { isOpen, channelId, closeModal, setIsOpen } = useDeleteChannelModal();
+export default function DeleteChannelModal({
+  channelId,
+  isOpen,
+  onClose,
+}: {
+  channelId: string;
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   const deleteChannel = useDeleteChannel();
-
-  if (!channelId) return null;
 
   return (
     <ConfirmDialog
       open={isOpen}
-      onOpenChange={setIsOpen}
+      onOpenChange={onClose}
       title="Delete channel?"
       description="This will permanently delete the channel and all its messages."
       isPending={deleteChannel.isPending}
       onConfirm={() =>
-        deleteChannel.mutate({ channelId }, { onSuccess: closeModal })
+        deleteChannel.mutate({ channelId }, { onSuccess: onClose })
       }
     />
   );

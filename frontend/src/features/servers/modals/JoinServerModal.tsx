@@ -3,14 +3,17 @@ import { useState } from "react";
 import { useJoinServer } from "../hooks/useServers";
 import Input from "@/components/ui/Input";
 import SubmitButton from "@/components/ui/SubmitButton";
-import { useJoinServerModal } from "./useJoinServerModal";
 
-export default function JoinServerModal() {
-  const { isOpen, closeModal, setIsOpen } = useJoinServerModal();
-
+export default function JoinServerModal({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen} title="Join server">
-      <JoinServerForm onClose={closeModal} />
+    <Dialog open={isOpen} onOpenChange={onClose} title="Join server">
+      <JoinServerForm onClose={onClose} />
     </Dialog>
   );
 }

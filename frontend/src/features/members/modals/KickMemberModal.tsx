@@ -1,20 +1,25 @@
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
-import { useKickMemberModal } from "./useKickMemberModal";
 import { useKickMember } from "../hooks/useServerMembers";
+import type { ServerMember } from "@/lib/types";
 
-export default function KickMemberModal() {
-  const { isOpen, target, serverId, setIsOpen, closeModal } =
-    useKickMemberModal();
-
+export default function KickMemberModal({
+  serverId,
+  target,
+  isOpen,
+  onClose,
+}: {
+  serverId: string;
+  target: ServerMember;
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   const kickMember = useKickMember();
-  const memberName = target?.expand?.user?.name ?? "this member";
-
-  if (!target || !serverId) return null;
+  const memberName = target.expand?.user?.name ?? "this member";
 
   return (
     <ConfirmDialog
       open={isOpen}
-      onOpenChange={setIsOpen}
+      onOpenChange={onClose}
       title={`Kick ${memberName}?`}
       description="They will be removed from this server but can still rejoin again."
       confirmLabel="Kick"
@@ -22,7 +27,7 @@ export default function KickMemberModal() {
       onConfirm={() =>
         kickMember.mutate(
           { serverId, userId: target.user },
-          { onSuccess: closeModal },
+          { onSuccess: onClose },
         )
       }
     />

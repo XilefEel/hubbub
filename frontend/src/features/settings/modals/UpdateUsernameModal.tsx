@@ -4,17 +4,21 @@ import Dialog from "@/components/ui/Dialog";
 import SubmitButton from "@/components/ui/SubmitButton";
 import Input from "@/components/ui/Input";
 import { useUpdateUsername } from "@/features/users/hooks/useUserProfile";
-import { useUpdateUsernameModal } from "./useUpdateUsernameModal";
 
-export default function UpdateUsernameModal() {
+export default function UpdateUsernameModal({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   const { user } = useAuth();
-  const { isOpen, closeModal, setIsOpen } = useUpdateUsernameModal();
 
   if (!user) return null;
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen} title="Update Username">
-      <UpdateUsernameForm currentName={user.name} onSuccess={closeModal} />
+    <Dialog open={isOpen} onOpenChange={onClose} title="Update Username">
+      <UpdateUsernameForm currentName={user.name} onSuccess={onClose} />
     </Dialog>
   );
 }

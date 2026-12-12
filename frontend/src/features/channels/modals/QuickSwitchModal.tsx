@@ -1,31 +1,23 @@
-import { useEffect } from "react";
 import { Command } from "cmdk";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import * as RadixDialog from "@radix-ui/react-dialog";
-import { useQuickSwitchModal } from "./useQuickSwitchModal";
 import { useRecentChannels } from "../stores/useRecentChannelStore";
 
-export default function QuickSwitchModal() {
+export default function QuickSwitchModal({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   const recent = useRecentChannels();
-  const { isOpen, setIsOpen, closeModal } = useQuickSwitchModal();
   const { channelId: currentId } = useParams({ strict: false });
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        setIsOpen(!isOpen);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen, setIsOpen]);
 
   const items = recent.filter((r) => r.channelId !== currentId);
 
   return (
-    <RadixDialog.Root open={isOpen} onOpenChange={setIsOpen}>
+    <RadixDialog.Root open={isOpen} onOpenChange={onClose}>
       <RadixDialog.Portal>
         <RadixDialog.Content className="bg-background text-foreground fixed inset-x-0 top-[5vh] z-50 mx-auto w-full max-w-md overflow-hidden rounded-xl border shadow-lg">
           <Command loop>
@@ -49,7 +41,7 @@ export default function QuickSwitchModal() {
                       to: "/servers/$serverId/channels/$channelId",
                       params: { serverId: c.serverId, channelId: c.channelId },
                     });
-                    closeModal();
+                    onClose();
                   }}
                 >
                   # {c.channelName}

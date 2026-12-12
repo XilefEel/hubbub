@@ -1,23 +1,25 @@
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { useDeleteMessage } from "../hooks/useMessages";
-import { useDeleteMessageModal } from "./useDeleteMessageModal";
 
-export default function DeleteMessageModal() {
-  const { isOpen, messageId, closeModal, setIsOpen } = useDeleteMessageModal();
+export default function DeleteMessageModal({
+  messageId,
+  isOpen,
+  onClose,
+}: {
+  messageId: string;
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   const deleteMessage = useDeleteMessage();
-
-  if (!messageId) return null;
 
   return (
     <ConfirmDialog
       open={isOpen}
-      onOpenChange={setIsOpen}
+      onOpenChange={onClose}
       title="Delete message?"
       description="This action cannot be undone."
       isPending={deleteMessage.isPending}
-      onConfirm={() =>
-        deleteMessage.mutate(messageId, { onSuccess: closeModal })
-      }
+      onConfirm={() => deleteMessage.mutate(messageId, { onSuccess: onClose })}
     />
   );
 }

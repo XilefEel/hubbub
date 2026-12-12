@@ -4,7 +4,6 @@ import { User, Palette, LogOut, Shield, type LucideIcon } from "lucide-react";
 import { cn } from "cn";
 import AccountSettings from "../components/AccountSettings";
 import AppearanceSettings from "../components/AppearanceSettings";
-import { useSettingsModal } from "./useSettingsModal";
 import { pb } from "@/lib/pocketbase";
 import { useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
@@ -18,8 +17,13 @@ const TABS: { id: TabId; label: string; Icon: LucideIcon }[] = [
   { id: "privacy", label: "Privacy", Icon: Shield },
 ];
 
-export default function SettingsModal() {
-  const { isOpen, setIsOpen } = useSettingsModal();
+export default function SettingsModal({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   const [activeTab, setActiveTab] = useState<TabId>("account");
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -27,7 +31,7 @@ export default function SettingsModal() {
   return (
     <Dialog
       open={isOpen}
-      onOpenChange={setIsOpen}
+      onOpenChange={onClose}
       title="Settings"
       width="max-w-3xl"
     >
@@ -51,7 +55,7 @@ export default function SettingsModal() {
 
           <button
             onClick={async () => {
-              setIsOpen(false);
+              onClose();
               await pb.realtime.unsubscribe().catch(() => {});
               pb.authStore.clear();
               queryClient.clear();

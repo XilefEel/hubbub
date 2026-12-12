@@ -1,21 +1,25 @@
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { useDeleteServer } from "../hooks/useServers";
-import { useDeleteServerModal } from "./useDeleteServerModal";
 
-export default function DeleteServerModal() {
-  const { isOpen, serverId, closeModal, setIsOpen } = useDeleteServerModal();
+export default function DeleteServerModal({
+  serverId,
+  isOpen,
+  onClose,
+}: {
+  serverId: string;
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   const deleteServer = useDeleteServer();
-
-  if (!serverId) return null;
 
   return (
     <ConfirmDialog
       open={isOpen}
-      onOpenChange={setIsOpen}
+      onOpenChange={onClose}
       title="Delete server?"
       description="This will permanently delete the server and all its channels and messages."
       isPending={deleteServer.isPending}
-      onConfirm={() => deleteServer.mutate(serverId, { onSuccess: closeModal })}
+      onConfirm={() => deleteServer.mutate(serverId, { onSuccess: onClose })}
     />
   );
 }

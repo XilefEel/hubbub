@@ -5,7 +5,7 @@ import { useChannelsSubscription } from "@/features/channels/hooks/useChannels";
 import MemberList from "@/features/members/components/MemberList";
 import { useMyPerms } from "@/features/roles/hooks/usePermissions";
 import { usePanelSync } from "@/features/servers/hooks/usePanelSync";
-import { useServerModal } from "@/features/servers/modals/useServerModal";
+import { useModalActions } from "@/app/modals/useModalStore";
 import {
   serverDetailOptions,
   useServerDetail,
@@ -44,7 +44,7 @@ function ServerPage() {
   const { serverId } = Route.useParams();
   const { data: server, isLoading, isError, error } = useServerDetail(serverId);
 
-  const { openEdit } = useServerModal();
+  const { openModal } = useModalActions();
 
   const channelsRef = useRef<PanelImperativeHandle>(null);
   const membersRef = useRef<PanelImperativeHandle>(null);
@@ -109,7 +109,9 @@ function ServerPage() {
 
             {myPerms.ManageRoles && (
               <div
-                onClick={() => server && openEdit(server, "roles")}
+                onClick={() =>
+                  server && openModal({ type: "server", server, tab: "roles" })
+                }
                 className="text-muted-foreground hover:text-foreground mb-4 text-sm"
               >
                 Manage Roles

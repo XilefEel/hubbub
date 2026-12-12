@@ -4,14 +4,17 @@ import { useChangePassword } from "../../auth/hooks/useAuth";
 import Dialog from "@/components/ui/Dialog";
 import SubmitButton from "@/components/ui/SubmitButton";
 import Input from "@/components/ui/Input";
-import { useChangePasswordModal } from "./useChangePasswordModal";
 
-export default function ChangePasswordModal() {
-  const { isOpen, setIsOpen, closeModal } = useChangePasswordModal();
-
+export default function ChangePasswordModal({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen} title="Change Password">
-      <ChangePasswordForm onSuccess={closeModal} />
+    <Dialog open={isOpen} onOpenChange={onClose} title="Change Password">
+      <ChangePasswordForm onSuccess={onClose} />
     </Dialog>
   );
 }

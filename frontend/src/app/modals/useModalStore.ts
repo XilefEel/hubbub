@@ -1,92 +1,98 @@
 import { create } from "zustand";
-import type { StateCreator } from "zustand";
-import {
-  type CreateChannelSlice,
-  createChannelSlice,
-} from "@/features/channels/modals/createChannelSlice";
-import {
-  type DeleteChannelSlice,
-  deleteChannelSlice,
-} from "@/features/channels/modals/deleteChannelSlice";
-import {
-  type EditChannelSlice,
-  editChannelSlice,
-} from "@/features/channels/modals/editChannelSlice";
-import {
-  type GroupSlice,
-  groupSlice,
-} from "@/features/conversations/modals/groupSlice";
-import {
-  type DeleteMessageSlice,
-  deleteMessageSlice,
-} from "@/features/messages/modals/deleteMessageSlice";
-import {
-  type DeleteServerSlice,
-  deleteServerSlice,
-} from "@/features/servers/modals/deleteServerSlice";
-import {
-  type JoinServerSlice,
-  joinServerSlice,
-} from "@/features/servers/modals/joinServerSlice";
-import {
-  type ServerSlice,
-  serverSlice,
-} from "@/features/servers/modals/serverSlice";
-import {
-  type ChangePasswordSlice,
-  changePasswordSlice,
-} from "@/features/settings/modals/changePasswordSlice";
-import {
-  type SettingsSlice,
-  settingsSlice,
-} from "@/features/settings/modals/settingsSlice";
-import {
-  type UpdateUsernameSlice,
-  updateUsernameSlice,
-} from "@/features/settings/modals/updateUsernameSlice";
-import {
-  type KickMemberSlice,
-  kickMemberSlice,
-} from "@/features/members/modals/kickMemberSlice";
-import {
-  type BanMemberSlice,
-  banMemberSlice,
-} from "@/features/members/modals/banMemberSlice";
-import {
-  quickSwitchSlice,
-  type QuickSwitchSlice,
-} from "@/features/channels/modals/quickSwitchSlice";
+import type { Conversation, Server, ServerMember } from "@/lib/types";
+import { useShallow } from "zustand/react/shallow";
 
-export type ModalStore = ServerSlice &
-  JoinServerSlice &
-  CreateChannelSlice &
-  EditChannelSlice &
-  DeleteMessageSlice &
-  DeleteChannelSlice &
-  DeleteServerSlice &
-  SettingsSlice &
-  UpdateUsernameSlice &
-  ChangePasswordSlice &
-  GroupSlice &
-  KickMemberSlice &
-  BanMemberSlice &
-  QuickSwitchSlice;
+export type ServerTab = "overview" | "roles" | "bans";
 
-export type Slice<T> = StateCreator<ModalStore, [], [], T>;
+export type ActiveModal =
+  | { type: "server"; server: Server | null; tab: ServerTab }
+  | { type: "joinServer" }
+  | { type: "createChannel"; serverId: string }
+  | { type: "editChannel"; channelId: string; channelName: string }
+  | { type: "deleteMessage"; messageId: string }
+  | { type: "deleteChannel"; channelId: string }
+  | { type: "deleteServer"; serverId: string }
+  | { type: "settings" }
+  | { type: "updateUsername" }
+  | { type: "changePassword" }
+  | { type: "group"; conversation: Conversation | null }
+  | { type: "kickMember"; serverId: string; target: ServerMember }
+  | { type: "banMember"; serverId: string; target: ServerMember }
+  | { type: "quickSwitch" };
 
-export const useModalStore = create<ModalStore>((...a) => ({
-  ...serverSlice(...a),
-  ...joinServerSlice(...a),
-  ...createChannelSlice(...a),
-  ...editChannelSlice(...a),
-  ...deleteMessageSlice(...a),
-  ...deleteChannelSlice(...a),
-  ...deleteServerSlice(...a),
-  ...settingsSlice(...a),
-  ...updateUsernameSlice(...a),
-  ...changePasswordSlice(...a),
-  ...groupSlice(...a),
-  ...kickMemberSlice(...a),
-  ...banMemberSlice(...a),
-  ...quickSwitchSlice(...a),
-}));
+export type ModalEntry = { id: string; modal: ActiveModal; isOpen: boolean };
+
+const EXIT_MS = 200; // Time in ms to wait before removing a closed modal from the stack
+
+type ModalStore = {
+  stack: ModalEntry[];
+  openModal: (modal: ActiveModal) => void;
+  closeModal: () => void;
+  closeAllModals: () => void;
+  setServerModalTab: (tab: ServerTab) => void;
+};
+
+export const useModalStore = create<ModalStore>((set, get) => {
+  const removeLater = (ids: string[]) =>
+    setTimeout(
+      () => set((s) => ({ stack: s.stack.filter((e) => !ids.includes(e.id)) })),
+      EXIT_MS,
+    );
+
+  const topOpen = () => [...get().stack].reverse().find((e) => e.isOpen);
+
+  return {
+    stack: [],
+
+    openModal: (modal) =>
+      set((s) => ({
+        stack: [...s.stack, { id: crypto.randomUUID(), modal, isOpen: true }],
+      })),
+
+    closeModal: () => {
+      const target = topOpen();
+      if (!target) return;
+
+      set((s) => ({
+        stack: s.stack.map((e) =>
+          e.id === target.id ? { ...e, isOpen: false } : e,
+        ),
+      }));
+      removeLater([target.id]);
+    },
+
+    closeAllModals: () => {
+      const ids = get()
+        .stack.filter((e) => e.isOpen)
+        .map((e) => e.id);
+
+      set((s) => ({ stack: s.stack.map((e) => ({ ...e, isOpen: false })) }));
+      removeLater(ids);
+    },
+
+    setServerModalTab: (tab) => {
+      const target = topOpen();
+      if (!target || target.modal.type !== "server") return;
+
+      set((s) => ({
+        stack: s.stack.map((e) =>
+          e.id === target.id && e.modal.type === "server"
+            ? { ...e, modal: { ...e.modal, tab } }
+            : e,
+        ),
+      }));
+    },
+  };
+});
+
+export const useModalStack = () => useModalStore((s) => s.stack);
+
+export const useModalActions = () =>
+  useModalStore(
+    useShallow((s) => ({
+      openModal: s.openModal,
+      closeModal: s.closeModal,
+      closeAllModals: s.closeAllModals,
+      setServerModalTab: s.setServerModalTab,
+    })),
+  );

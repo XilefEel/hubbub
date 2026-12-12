@@ -7,8 +7,7 @@ import {
 import type { Channel } from "@/lib/types";
 import { useMarkChannelRead } from "../hooks/useReadStates";
 import { fetchLastMessage } from "@/features/messages/hooks/useMessages";
-import { useDeleteChannelModal } from "../modals/useDeleteChannelModal";
-import { useEditChannelModal } from "../modals/useEditChannelModal";
+import { useModalActions } from "@/app/modals/useModalStore";
 import { useMyPerms } from "@/features/roles/hooks/usePermissions";
 
 export default function ChannelContextMenu({
@@ -18,8 +17,7 @@ export default function ChannelContextMenu({
   channel: Channel;
   children: React.ReactNode;
 }) {
-  const { openModal: openEdit } = useEditChannelModal();
-  const { openModal: openDelete } = useDeleteChannelModal();
+  const { openModal } = useModalActions();
 
   const markRead = useMarkChannelRead();
 
@@ -36,7 +34,13 @@ export default function ChannelContextMenu({
       content={
         <>
           <ContextMenuItem
-            action={() => openEdit(channel.id, channel.name)}
+            action={() =>
+              openModal({
+                type: "editChannel",
+                channelId: channel.id,
+                channelName: channel.name,
+              })
+            }
             Icon={Edit}
             label="Edit Channel"
             show={myPerms.ManageChannels}
@@ -58,7 +62,9 @@ export default function ChannelContextMenu({
           <ContextMenuSeparator show={myPerms.ManageChannels} />
 
           <ContextMenuItem
-            action={() => openDelete(channel.id)}
+            action={() =>
+              openModal({ type: "deleteChannel", channelId: channel.id })
+            }
             Icon={Trash}
             label="Delete Channel"
             isDelete

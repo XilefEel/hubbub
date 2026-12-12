@@ -5,9 +5,9 @@ import { cn } from "cn";
 import ServerForm from "./ServerForm";
 import RolesTab from "@/features/roles/components/RolesTab";
 import BansTab from "@/features/members/components/BansTab";
-import type { TabId } from "../modals/serverSlice";
+import type { ServerTab } from "@/app/modals/useModalStore";
 
-const TABS: { id: TabId; label: string; Icon: LucideIcon }[] = [
+const TABS: { id: ServerTab; label: string; Icon: LucideIcon }[] = [
   { id: "overview", label: "Overview", Icon: Settings },
   { id: "roles", label: "Roles", Icon: Shield },
   { id: "bans", label: "Bans", Icon: Ban },
@@ -20,13 +20,13 @@ export default function ServerSettings({
   closeModal,
 }: {
   server: Server;
-  tab: TabId;
-  setTab: (tab: TabId) => void;
+  tab: ServerTab;
+  setTab: (tab: ServerTab) => void;
   closeModal: () => void;
 }) {
   const permissions = useMyPerms(server.id);
 
-  const allowed: Record<TabId, boolean> = {
+  const allowed: Record<ServerTab, boolean> = {
     overview: permissions.ManageServer,
     roles: permissions.ManageRoles,
     bans: permissions.BanMembers,

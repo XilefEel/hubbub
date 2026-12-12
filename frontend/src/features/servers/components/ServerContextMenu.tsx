@@ -6,7 +6,7 @@ import {
 import type { Server } from "@/lib/types";
 import { Copy, Settings, Trash2, LogOut } from "lucide-react";
 import { useLeaveServer, useDeleteServer } from "../hooks/useServers";
-import { useServerModal } from "../modals/useServerModal";
+import { useModalActions } from "@/app/modals/useModalStore";
 import { useMyPerms } from "@/features/roles/hooks/usePermissions";
 import { pb } from "@/lib/pocketbase";
 import { toast } from "sonner";
@@ -26,7 +26,7 @@ export default function ServerContextMenu({
 }
 
 function ServerMenuItems({ server }: { server: Server }) {
-  const { openEdit } = useServerModal();
+  const { openModal } = useModalActions();
   const leaveServer = useLeaveServer();
   const deleteServer = useDeleteServer();
 
@@ -49,7 +49,7 @@ function ServerMenuItems({ server }: { server: Server }) {
       />
 
       <ContextMenuItem
-        action={() => openEdit(server)}
+        action={() => openModal({ type: "server", server, tab: "overview" })}
         Icon={Settings}
         label="Server settings"
         show={myPerms.ManageServer}

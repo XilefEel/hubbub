@@ -4,7 +4,7 @@ import {
   ContextMenuItem,
   ContextMenuSeparator,
 } from "@/components/ui/ContextMenu";
-import { useDeleteMessageModal } from "../modals/useDeleteMessageModal";
+import { useModalActions } from "@/app/modals/useModalStore";
 
 export default function MessageContextMenu({
   messageId,
@@ -23,7 +23,7 @@ export default function MessageContextMenu({
   canManageMessages: boolean;
   children: React.ReactNode;
 }) {
-  const { openModal } = useDeleteMessageModal();
+  const { openModal } = useModalActions();
   const canDelete = isAuthor || canManageMessages;
 
   return (
@@ -43,7 +43,7 @@ export default function MessageContextMenu({
           <ContextMenuSeparator show={canDelete} />
 
           <ContextMenuItem
-            action={() => openModal(messageId)}
+            action={() => openModal({ type: "deleteMessage", messageId })}
             Icon={Trash2}
             label="Delete"
             isDelete

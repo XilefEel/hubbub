@@ -1,7 +1,7 @@
 import { Pencil, Reply, SmilePlus, Trash } from "lucide-react";
 import Tooltip from "@/components/ui/Tooltip";
 import { EmojiPickerPopover } from "@/components/ui/EmojiPickerPopover";
-import { useDeleteMessageModal } from "../modals/useDeleteMessageModal";
+import { useModalActions } from "@/app/modals/useModalStore";
 
 export default function MessageActions({
   messageId,
@@ -20,7 +20,7 @@ export default function MessageActions({
   onToggleReaction: (emoji: string) => void;
   canManageMessages: boolean;
 }) {
-  const { openModal } = useDeleteMessageModal();
+  const { openModal } = useModalActions();
   const canDelete = isAuthor || canManageMessages;
 
   return (
@@ -85,7 +85,7 @@ export default function MessageActions({
         <Tooltip content="Delete">
           <button
             disabled={isPending}
-            onClick={() => openModal(messageId)}
+            onClick={() => openModal({ type: "deleteMessage", messageId })}
             className="text-muted-foreground hover:text-destructive transition-colors duration-100 disabled:opacity-50"
           >
             <Trash className="size-4 shrink-0" />

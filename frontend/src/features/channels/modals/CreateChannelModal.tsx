@@ -6,19 +6,22 @@ import SubmitButton from "@/components/ui/SubmitButton";
 import Input from "@/components/ui/Input";
 import Dialog from "@/components/ui/Dialog";
 import { useCreateChannel } from "../hooks/useChannels";
-import { useCreateChannelModal } from "./useCreateChannelModal";
 
-export default function CreateChannelModal() {
-  const { isOpen, serverId, closeModal, setIsOpen } = useCreateChannelModal();
-
-  if (!serverId) return null;
-
+export default function CreateChannelModal({
+  serverId,
+  isOpen,
+  onClose,
+}: {
+  serverId: string;
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen} title="Create channel">
+    <Dialog open={isOpen} onOpenChange={onClose} title="Create channel">
       <CreateChannelForm
         key={serverId}
         serverId={serverId}
-        onSuccess={closeModal}
+        onSuccess={onClose}
       />
     </Dialog>
   );
