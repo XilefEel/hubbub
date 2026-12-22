@@ -69,18 +69,18 @@ function ServerPage() {
 
   if (isLoading)
     return (
-      <div className="bg-background text-foreground h-full">Loading...</div>
+      <div className="h-full bg-background text-foreground">Loading...</div>
     );
 
   if (isError)
     return (
-      <p className="bg-background text-destructive h-full">
+      <p className="h-full bg-background text-destructive">
         Failed to load server: {error.message}
       </p>
     );
 
   return (
-    <div className="bg-background flex h-full">
+    <div className="flex h-full bg-background">
       <Group defaultLayout={defaultLayout} onLayoutChanged={onLayoutChanged}>
         <Panel
           id="channels-sidebar"
@@ -89,21 +89,21 @@ function ServerPage() {
           onResize={handleChannelsResize}
           collapsible
         >
-          <aside className="bg-sidebar text-foreground flex h-full flex-col p-4">
+          <aside className="flex h-full flex-col bg-sidebar p-4 text-foreground">
             <div className="flex items-center justify-between">
               <h1 className="text-xl font-bold">{server?.name}</h1>
 
               <Tooltip content="Hide Channels">
                 <button
                   onClick={toggleChannels}
-                  className="hover:text-primary text-muted-foreground transition-colors duration-100"
+                  className="text-muted-foreground transition-colors duration-100 hover:text-primary"
                 >
                   <PanelLeft className="size-4 shrink-0" />
                 </button>
               </Tooltip>
             </div>
 
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               Invite code: {server?.inviteCode}
             </p>
 
@@ -112,7 +112,7 @@ function ServerPage() {
                 onClick={() =>
                   server && openModal({ type: "server", server, tab: "roles" })
                 }
-                className="text-muted-foreground hover:text-foreground mb-4 text-sm"
+                className="mb-4 text-sm text-muted-foreground hover:text-foreground"
               >
                 Manage Roles
               </div>
@@ -124,15 +124,15 @@ function ServerPage() {
           </aside>
         </Panel>
 
-        <Separator className="hover:border-primary w-px cursor-col-resize border-l transition-colors duration-100" />
+        <Separator className="w-px cursor-col-resize border-l transition-colors duration-100 hover:border-primary" />
 
         <Panel id="main-content" minSize="50%">
-          <main className="bg-background h-full">
+          <main className="h-full bg-background">
             <Outlet />
           </main>
         </Panel>
 
-        <Separator className="hover:border-primary w-px cursor-col-resize border-l transition-colors duration-100" />
+        <Separator className="w-px cursor-col-resize border-l transition-colors duration-100 hover:border-primary" />
 
         <Panel
           id="members-sidebar"
@@ -141,7 +141,7 @@ function ServerPage() {
           onResize={handleMembersResize}
           collapsible
         >
-          <aside className="bg-sidebar flex h-full flex-col gap-2 p-4">
+          <aside className="flex h-full flex-col gap-2 bg-sidebar p-4">
             <MemberList serverId={serverId} owner={server?.owner} />
           </aside>
         </Panel>

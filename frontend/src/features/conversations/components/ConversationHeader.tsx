@@ -38,7 +38,7 @@ export default function ConversationHeader({
           <Tooltip content="Show Conversations">
             <button
               onClick={toggleConversations}
-              className="hover:text-primary text-muted-foreground transition-colors duration-100"
+              className="text-muted-foreground transition-colors duration-100 hover:text-primary"
             >
               <PanelLeft className="size-4 shrink-0" />
             </button>
@@ -54,7 +54,7 @@ export default function ConversationHeader({
         <h1 className="font-semibold">{title}</h1>
 
         {conversation.isGroup && (
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {users.length + 1} members
           </span>
         )}
@@ -71,11 +71,11 @@ export default function ConversationHeader({
           <button
             onClick={() => joinVoice.mutate(scope)}
             disabled={joinVoice.isPending}
-            className="bg-primary text-primary-foreground hover:bg-primary-hover flex items-center gap-1.5 rounded-lg px-3 py-1 text-sm font-medium transition-colors duration-100 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1 text-sm font-medium text-primary-foreground transition-colors duration-100 hover:bg-primary-hover disabled:opacity-50"
           >
             <span className="relative flex size-2">
-              <span className="bg-primary-foreground absolute inline-flex size-full animate-ping rounded-full opacity-75" />
-              <span className="bg-primary-foreground relative inline-flex size-2 rounded-full" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary-foreground opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-primary-foreground" />
             </span>
             Join call
           </button>
@@ -85,7 +85,7 @@ export default function ConversationHeader({
           <button
             onClick={() => joinVoice.mutate(scope)}
             disabled={joinVoice.isPending}
-            className="hover:text-primary text-muted-foreground transition-colors duration-100 disabled:opacity-50"
+            className="text-muted-foreground transition-colors duration-100 hover:text-primary disabled:opacity-50"
           >
             <Video className="size-4 shrink-0" />
           </button>

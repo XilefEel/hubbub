@@ -16,7 +16,7 @@ function LoginPage() {
 
       <button
         onClick={() => setShowSignup(!showSignup)}
-        className="text-primary hover:text-primary-hover mt-4 text-sm underline transition-colors duration-100"
+        className="mt-4 text-sm text-primary underline transition-colors duration-100 hover:text-primary-hover"
       >
         {showSignup
           ? "Already have an account? Log in"

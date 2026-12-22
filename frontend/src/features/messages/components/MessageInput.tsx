@@ -90,8 +90,8 @@ export default function MessageInput({
       {attachments.isDragging && (
         <div
           className={cn(
-            "text-primary fixed inset-0 z-50 flex flex-col items-center justify-center gap-2 rounded-2xl",
-            "border-primary border-2 border-dashed",
+            "fixed inset-0 z-50 flex flex-col items-center justify-center gap-2 rounded-2xl text-primary",
+            "border-2 border-dashed border-primary",
             "bg-selected",
           )}
         >
@@ -154,7 +154,7 @@ export default function MessageInput({
               className={cn(
                 "relative w-full rounded-xl py-2 pr-28 pl-12",
                 "bg-transparent text-transparent outline-none focus:outline-none",
-                "border-input caret-foreground border",
+                "border border-input caret-foreground",
               )}
             />
           </div>
@@ -171,7 +171,7 @@ export default function MessageInput({
             className={cn(
               "absolute top-1/2 right-4 z-10 -translate-y-1/2 transition-colors duration-100",
               "text-muted-foreground hover:text-primary",
-              "disabled:hover:text-muted-foreground disabled:opacity-50 disabled:hover:cursor-not-allowed",
+              "disabled:opacity-50 disabled:hover:cursor-not-allowed disabled:hover:text-muted-foreground",
             )}
           >
             <ArrowUp className="size-5 shrink-0" />

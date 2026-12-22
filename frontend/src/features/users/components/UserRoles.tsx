@@ -12,7 +12,7 @@ export default function UserRoles({
   if (roles.length === 0) return null;
 
   return (
-    <div className="text-muted-foreground mt-2 flex flex-wrap gap-1">
+    <div className="mt-2 flex flex-wrap gap-1 text-muted-foreground">
       {roles.map((role) => (
         <span
           key={role.id}

@@ -24,13 +24,13 @@ export default function ServerRail() {
   }, [count]);
 
   return (
-    <nav className="bg-sidebar flex h-full w-16 shrink-0 flex-col items-center gap-2 overflow-y-auto border-r py-3">
+    <nav className="flex h-full w-16 shrink-0 flex-col items-center gap-2 overflow-y-auto border-r bg-sidebar py-3">
       <HomeItem active={serverId === undefined} unread={count} />
 
       <div className="w-12 border-t" />
 
       {isError ? (
-        <p className="bg-background text-destructive h-full w-16">
+        <p className="h-full w-16 bg-background text-destructive">
           Failed to load servers: {error.message}
         </p>
       ) : isLoading ? (

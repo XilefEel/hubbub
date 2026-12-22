@@ -18,7 +18,7 @@ export default function ServerRailButton({
         className={cn(
           "flex size-10 shrink-0 items-center justify-center",
           "rounded-[50%] transition-[border-radius,background-color] duration-100 hover:rounded-xl",
-          "bg-accent hover:bg-primary hover:text-primary-foreground text-foreground",
+          "bg-accent text-foreground hover:bg-primary hover:text-primary-foreground",
         )}
       >
         <Icon className="size-5 shrink-0" />

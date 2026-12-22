@@ -9,7 +9,7 @@ export default function SettingsButton({
   return (
     <button
       className={cn(
-        "hover:bg-accent rounded-md border px-3 py-1.5 text-sm transition-colors duration-100 disabled:opacity-50",
+        "rounded-md border px-3 py-1.5 text-sm transition-colors duration-100 hover:bg-accent disabled:opacity-50",
         className,
       )}
       {...props}

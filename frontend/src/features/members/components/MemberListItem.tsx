@@ -31,7 +31,7 @@ export default function MemberListItem({
         <UserCard user={member.expand?.user}>
           <li
             className={cn(
-              "hover:bg-accent flex items-center gap-2 rounded px-2 py-1 text-sm transition-colors duration-100",
+              "flex items-center gap-2 rounded px-2 py-1 text-sm transition-colors duration-100 hover:bg-accent",
               !isOnline && "opacity-80 hover:opacity-100",
             )}
           >
@@ -41,10 +41,10 @@ export default function MemberListItem({
               {member.expand?.user?.name || "Unknown User"}
             </span>
 
-            {isOwner && <Crown className="text-primary size-4" />}
+            {isOwner && <Crown className="size-4 text-primary" />}
 
             {isSelf && (
-              <span className="text-muted-foreground text-xs">(You)</span>
+              <span className="text-xs text-muted-foreground">(You)</span>
             )}
           </li>
         </UserCard>

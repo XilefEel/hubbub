@@ -45,7 +45,7 @@ export default function UserCard({
                 <button
                   onClick={() => open(user.id)}
                   disabled={isPending}
-                  className="bg-overlay text-primary-foreground hover:text-primary rounded-full p-1.5 text-sm transition-colors duration-100"
+                  className="rounded-full bg-overlay p-1.5 text-sm text-primary-foreground transition-colors duration-100 hover:text-primary"
                 >
                   <MessageCircle className="size-4 shrink-0" />
                 </button>
@@ -60,7 +60,7 @@ export default function UserCard({
               <UserAvatar
                 user={user}
                 size="size-20"
-                className="border-background border-6"
+                className="border-6 border-background"
                 showStatus
                 statusClassName="size-4 right-1 bottom-1 ring-4"
               />
@@ -69,7 +69,7 @@ export default function UserCard({
             <h3 className="font-semibold">{user.name}</h3>
 
             {user.bio && (
-              <p className="text-muted-foreground text-sm">{user.bio}</p>
+              <p className="text-sm text-muted-foreground">{user.bio}</p>
             )}
 
             {serverId && <UserRoles userId={user.id} serverId={serverId} />}

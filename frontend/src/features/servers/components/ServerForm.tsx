@@ -86,7 +86,7 @@ export default function ServerForm({
             className="size-16 shrink-0 rounded-full object-cover"
           />
         ) : (
-          <div className="bg-muted flex size-16 shrink-0 items-center justify-center rounded-full text-xl">
+          <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-muted text-xl">
             {name.slice(0, 2).toUpperCase()}
           </div>
         )}
@@ -111,7 +111,7 @@ export default function ServerForm({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={mutation.isPending}
-              className="hover:bg-accent rounded-md border px-3 py-1.5 text-sm transition-colors duration-100 disabled:opacity-50"
+              className="rounded-md border px-3 py-1.5 text-sm transition-colors duration-100 hover:bg-accent disabled:opacity-50"
             >
               {previewUrl ? "Change icon" : "Upload icon"}
             </button>
@@ -124,14 +124,14 @@ export default function ServerForm({
                   setRemoveIcon(true);
                 }}
                 disabled={mutation.isPending}
-                className="hover:bg-accent rounded-md border px-3 py-1.5 text-sm transition-colors duration-100 disabled:opacity-50"
+                className="rounded-md border px-3 py-1.5 text-sm transition-colors duration-100 hover:bg-accent disabled:opacity-50"
               >
                 Remove
               </button>
             )}
           </div>
 
-          <p className="text-muted-foreground mt-1 text-xs">
+          <p className="mt-1 text-xs text-muted-foreground">
             JPG, PNG or GIF. Max 5MB.
           </p>
         </div>

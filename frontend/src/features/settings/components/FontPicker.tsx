@@ -27,7 +27,7 @@ export default function FontPicker() {
             onClick={() => setFont(f.id)}
             className={cn(
               "rounded-lg border px-3 py-1.5 text-sm transition-colors duration-100",
-              "hover:bg-accent focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
+              "hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
               current === f.id &&
                 "border-primary bg-primary/10 hover:bg-primary/15",
             )}

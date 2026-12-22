@@ -23,7 +23,7 @@ export default function PendingRequests() {
 
   if (incoming.length === 0 && outgoing.length === 0) {
     return (
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         No pending friend requests.
       </p>
     );
@@ -33,7 +33,7 @@ export default function PendingRequests() {
     <div className="flex flex-col gap-4 text-sm">
       {incoming.length > 0 && (
         <section className="flex flex-col gap-1">
-          <h2 className="text-muted-foreground font-semibold">
+          <h2 className="font-semibold text-muted-foreground">
             Incoming — {incoming.length}
           </h2>
 
@@ -42,7 +42,7 @@ export default function PendingRequests() {
               <UserAvatar user={f.expand?.requester} size="size-10" />
               <span>{f.expand?.requester?.name}</span>
 
-              <div className="text-muted-foreground ml-auto flex gap-2 text-xs">
+              <div className="ml-auto flex gap-2 text-xs text-muted-foreground">
                 <button
                   onClick={() =>
                     respond.mutate(
@@ -54,7 +54,7 @@ export default function PendingRequests() {
                     )
                   }
                   disabled={respond.isPending}
-                  className="hover:text-foreground transition-colors duration-100"
+                  className="transition-colors duration-100 hover:text-foreground"
                 >
                   accept
                 </button>
@@ -70,7 +70,7 @@ export default function PendingRequests() {
                     )
                   }
                   disabled={respond.isPending}
-                  className="hover:text-foreground transition-colors duration-100"
+                  className="transition-colors duration-100 hover:text-foreground"
                 >
                   ignore
                 </button>
@@ -82,7 +82,7 @@ export default function PendingRequests() {
 
       {outgoing.length > 0 && (
         <section className="flex flex-col gap-1">
-          <h2 className="text-muted-foreground font-semibold">
+          <h2 className="font-semibold text-muted-foreground">
             Outgoing — {outgoing.length}
           </h2>
 
@@ -96,13 +96,12 @@ export default function PendingRequests() {
                   respond.mutate(
                     { friendshipId: f.id, accept: false },
                     {
-                      onSuccess: () =>
-                        toast.success("Friend request canceled"),
+                      onSuccess: () => toast.success("Friend request canceled"),
                     },
                   )
                 }
                 disabled={respond.isPending}
-                className="text-muted-foreground hover:text-foreground ml-auto text-xs transition-colors duration-100"
+                className="ml-auto text-xs text-muted-foreground transition-colors duration-100 hover:text-foreground"
               >
                 cancel
               </button>

@@ -81,9 +81,9 @@ function AppToaster({ theme }: { theme: "light" | "dark" }) {
       position="top-right"
       closeButton
       icons={{
-        success: <CheckCircle2 className="text-success size-4" />,
-        error: <XCircle className="text-destructive size-4" />,
-        info: <Info className="text-primary size-4" />,
+        success: <CheckCircle2 className="size-4 text-success" />,
+        error: <XCircle className="size-4 text-destructive" />,
+        info: <Info className="size-4 text-primary" />,
       }}
     />
   );

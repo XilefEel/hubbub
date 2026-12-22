@@ -49,18 +49,18 @@ export default function MemberList({
   }, [filteredMembers, onlineUsers]);
 
   return (
-    <div className="text-foreground flex flex-col gap-4">
+    <div className="flex flex-col gap-4 text-foreground">
       <div className="relative flex items-center gap-4">
         <Tooltip content="Hide Members">
           <button
             onClick={toggleMembers}
-            className="hover:text-primary text-muted-foreground transition-colors duration-100"
+            className="text-muted-foreground transition-colors duration-100 hover:text-primary"
           >
             <PanelRight className="size-4 shrink-0" />
           </button>
         </Tooltip>
 
-        <Search className="text-muted-foreground absolute top-1/2 left-10 size-4 shrink-0 -translate-y-1/2" />
+        <Search className="absolute top-1/2 left-10 size-4 shrink-0 -translate-y-1/2 text-muted-foreground" />
 
         <Input
           type="text"
@@ -72,7 +72,7 @@ export default function MemberList({
       </div>
 
       {isError ? (
-        <p className="text-destructive text-sm">
+        <p className="text-sm text-destructive">
           Failed to load channels: {error.message}
         </p>
       ) : isLoading ? (
@@ -80,14 +80,14 @@ export default function MemberList({
       ) : (
         <>
           {query && filteredMembers.length === 0 && (
-            <p className="text-muted-foreground text-xs">
+            <p className="text-xs text-muted-foreground">
               No members match "{query}"
             </p>
           )}
 
           {onlineMembers.length > 0 && (
             <div>
-              <h3 className="text-muted-foreground mb-1 text-xs font-semibold uppercase">
+              <h3 className="mb-1 text-xs font-semibold text-muted-foreground uppercase">
                 Online — {onlineMembers.length}
               </h3>
 
@@ -107,7 +107,7 @@ export default function MemberList({
 
           {offlineMembers.length > 0 && (
             <div>
-              <h3 className="text-muted-foreground mb-1 text-xs font-semibold uppercase">
+              <h3 className="mb-1 text-xs font-semibold text-muted-foreground uppercase">
                 Offline — {offlineMembers.length}
               </h3>
 

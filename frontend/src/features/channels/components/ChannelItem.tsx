@@ -62,7 +62,7 @@ export default function ChannelItem({
             "flex w-full items-center gap-1 rounded px-2 py-1 text-sm transition-colors duration-100",
             "text-muted-foreground",
             "not-data-[status=active]:hover:bg-accent/50 not-data-[status=active]:hover:text-accent-foreground",
-            "data-[status=active]:bg-accent data-[status=active]:text-foreground data-[status=active]:font-semibold",
+            "data-[status=active]:bg-accent data-[status=active]:font-semibold data-[status=active]:text-foreground",
           )}
         >
           {channel.type === "voice" ? (
@@ -74,12 +74,12 @@ export default function ChannelItem({
           <span className="truncate">{channel.name}</span>
 
           {mentionCount > 0 ? (
-            <span className="bg-destructive text-destructive-foreground ml-auto rounded-full px-1.5 text-[10px] font-bold">
+            <span className="ml-auto rounded-full bg-destructive px-1.5 text-[10px] font-bold text-destructive-foreground">
               {mentionCount}
             </span>
           ) : (
             isUnread && (
-              <span className="bg-primary ml-auto size-1.5 rounded-full" />
+              <span className="ml-auto size-1.5 rounded-full bg-primary" />
             )
           )}
         </Link>

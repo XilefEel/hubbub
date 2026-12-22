@@ -110,15 +110,15 @@ export default function MessageItem({
         className={cn(
           "group relative flex items-start gap-4 px-2 py-1.5 transition-colors duration-100",
           isHighlighted
-            ? "border-primary bg-selected hover:bg-selected-hover border-l-2"
-            : "hover:bg-accent rounded-lg",
+            ? "border-l-2 border-primary bg-selected hover:bg-selected-hover"
+            : "rounded-lg hover:bg-accent",
         )}
       >
         {showHeader ? (
           <UserAvatar user={message.expand?.user} />
         ) : (
           <div className="w-10 shrink-0">
-            <span className="text-muted-foreground absolute top-2.5 left-2.5 text-[10px] opacity-0 transition-opacity duration-100 group-hover:opacity-100">
+            <span className="absolute top-2.5 left-2.5 text-[10px] text-muted-foreground opacity-0 transition-opacity duration-100 group-hover:opacity-100">
               {getTime(message.created)}
             </span>
           </div>
@@ -137,12 +137,12 @@ export default function MessageItem({
                 </span>
               </UserCard>
 
-              <span className="text-muted-foreground text-[11px]">
+              <span className="text-[11px] text-muted-foreground">
                 {formatMessageDate(message.created)}
               </span>
 
               {message.updated !== message.created && (
-                <span className="text-muted-foreground text-[10px] italic">
+                <span className="text-[10px] text-muted-foreground italic">
                   (edited)
                 </span>
               )}

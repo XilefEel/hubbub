@@ -33,7 +33,7 @@ function MePage() {
   const { toggleConversations } = useUIActions();
 
   return (
-    <div className="bg-background text-foreground flex h-full">
+    <div className="flex h-full bg-background text-foreground">
       <Group defaultLayout={defaultLayout} onLayoutChanged={onLayoutChanged}>
         <Panel
           id="dm-sidebar"
@@ -42,11 +42,11 @@ function MePage() {
           onResize={handleConversationsResize}
           collapsible
         >
-          <div className="bg-sidebar flex h-full min-w-56 flex-col p-4">
+          <div className="flex h-full min-w-56 flex-col bg-sidebar p-4">
             <div className="mb-3 flex items-center justify-between gap-2">
               <Link
                 to="/me"
-                className="hover:bg-accent flex w-full items-center gap-2 rounded px-2 py-1 transition-colors duration-100"
+                className="flex w-full items-center gap-2 rounded px-2 py-1 transition-colors duration-100 hover:bg-accent"
               >
                 <UsersRound className="size-4" />
                 Friends
@@ -55,7 +55,7 @@ function MePage() {
               <Tooltip content="Hide Conversations">
                 <button
                   onClick={toggleConversations}
-                  className="hover:text-primary text-muted-foreground transition-colors duration-100"
+                  className="text-muted-foreground transition-colors duration-100 hover:text-primary"
                 >
                   <PanelLeft className="size-4 shrink-0" />
                 </button>
@@ -72,10 +72,10 @@ function MePage() {
           </div>
         </Panel>
 
-        <Separator className="hover:border-primary w-px cursor-col-resize border-l transition-colors duration-100" />
+        <Separator className="w-px cursor-col-resize border-l transition-colors duration-100 hover:border-primary" />
 
         <Panel id="main-content" minSize="50%">
-          <main className="bg-background h-full">
+          <main className="h-full bg-background">
             <Outlet />
           </main>
         </Panel>

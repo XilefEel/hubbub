@@ -9,7 +9,7 @@ export default function ReplyBanner({
   onCancelReply: () => void;
 }) {
   return (
-    <div className="bg-muted text-muted-foreground flex items-center justify-between rounded-t-xl px-3 py-1.5 text-sm">
+    <div className="flex items-center justify-between rounded-t-xl bg-muted px-3 py-1.5 text-sm text-muted-foreground">
       <span>
         Replying to{" "}
         <span className="font-medium">
@@ -19,7 +19,7 @@ export default function ReplyBanner({
 
       <button
         onClick={onCancelReply}
-        className="text-muted-foreground hover:text-destructive transition-colors duration-100"
+        className="text-muted-foreground transition-colors duration-100 hover:text-destructive"
       >
         <X className="size-4 shrink-0" />
       </button>

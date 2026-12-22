@@ -10,13 +10,13 @@ export default function Checkbox(
       {...props}
       className={cn(
         "flex size-5 shrink-0 items-center justify-center rounded transition-colors duration-100",
-        "bg-background border",
-        "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
+        "border bg-background",
+        "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
       )}
     >
       <RadixCheckbox.Indicator>
-        <Check className="text-primary-foreground size-3.5" strokeWidth={3} />
+        <Check className="size-3.5 text-primary-foreground" strokeWidth={3} />
       </RadixCheckbox.Indicator>
     </RadixCheckbox.Root>
   );

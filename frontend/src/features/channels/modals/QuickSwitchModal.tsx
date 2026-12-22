@@ -19,7 +19,7 @@ export default function QuickSwitchModal({
   return (
     <RadixDialog.Root open={isOpen} onOpenChange={onClose}>
       <RadixDialog.Portal>
-        <RadixDialog.Content className="bg-background text-foreground fixed inset-x-0 top-[5vh] z-50 mx-auto w-full max-w-md overflow-hidden rounded-xl border shadow-lg">
+        <RadixDialog.Content className="fixed inset-x-0 top-[5vh] z-50 mx-auto w-full max-w-md overflow-hidden rounded-xl border bg-background text-foreground shadow-lg">
           <Command loop>
             <Command.Input
               placeholder="Jump to a recent channel..."
@@ -27,7 +27,7 @@ export default function QuickSwitchModal({
             />
 
             <Command.List className="max-h-72 overflow-y-auto p-1">
-              <Command.Empty className="text-muted-foreground p-2 text-sm">
+              <Command.Empty className="p-2 text-sm text-muted-foreground">
                 No recent channels.
               </Command.Empty>
 
@@ -35,7 +35,7 @@ export default function QuickSwitchModal({
                 <Command.Item
                   key={c.channelId}
                   value={`${c.channelName} ${c.channelId}`}
-                  className="data-[selected=true]:bg-accent rounded-md px-2 py-1.5 text-sm transition-colors duration-100"
+                  className="rounded-md px-2 py-1.5 text-sm transition-colors duration-100 data-[selected=true]:bg-accent"
                   onSelect={() => {
                     navigate({
                       to: "/servers/$serverId/channels/$channelId",

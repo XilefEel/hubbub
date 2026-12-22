@@ -23,7 +23,7 @@ export default function AppearanceSettings() {
           className={cn(
             "rounded-lg border p-2 transition-colors duration-100",
             mode === "dark"
-              ? "bg-foreground text-background hover:bg-foreground/50 border-transparent"
+              ? "border-transparent bg-foreground text-background hover:bg-foreground/50"
               : "text-foreground hover:bg-accent",
           )}
         >

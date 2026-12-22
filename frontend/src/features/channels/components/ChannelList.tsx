@@ -17,14 +17,14 @@ export default function ChannelList({ serverId }: { serverId: string }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="text-muted-foreground flex items-center justify-between">
+      <div className="flex items-center justify-between text-muted-foreground">
         <h2 className="text-sm">Channels</h2>
 
         {myPerms.ManageChannels && (
           <Tooltip content="Create Channel">
             <button
               onClick={() => openModal({ type: "createChannel", serverId })}
-              className="hover:text-primary text-sm transition-colors duration-100"
+              className="text-sm transition-colors duration-100 hover:text-primary"
             >
               <Plus className="size-3 shrink-0" />
             </button>
@@ -33,7 +33,7 @@ export default function ChannelList({ serverId }: { serverId: string }) {
       </div>
 
       {isError ? (
-        <p className="text-destructive text-sm">
+        <p className="text-sm text-destructive">
           Failed to load channels: {error.message}
         </p>
       ) : isLoading ? (

@@ -23,7 +23,7 @@ export default function SettingsRow({
       </label>
 
       {value && (
-        <div className="text-muted-foreground ml-auto text-sm">{value}</div>
+        <div className="ml-auto text-sm text-muted-foreground">{value}</div>
       )}
 
       <SettingsButton onClick={onEdit} className={cn(!value && "ml-auto")}>

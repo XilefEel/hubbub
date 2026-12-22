@@ -14,19 +14,19 @@ export default function MutualFriends({ userId }: { userId: string }) {
             <UserAvatar
               user={friend}
               size="size-6"
-              className="ring-background ring-2"
+              className="ring-2 ring-background"
             />
           </li>
         ))}
 
         {friends.length > 5 && (
-          <li className="bg-muted text-foreground ring-background relative flex size-6 items-center justify-center rounded-full text-xs font-semibold ring-2">
+          <li className="relative flex size-6 items-center justify-center rounded-full bg-muted text-xs font-semibold text-foreground ring-2 ring-background">
             +{friends.length - 5}
           </li>
         )}
       </ul>
 
-      <span className="text-muted-foreground text-xs">
+      <span className="text-xs text-muted-foreground">
         {friends.length} mutual {friends.length === 1 ? "friend" : "friends"}
       </span>
     </div>

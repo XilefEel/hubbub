@@ -29,7 +29,7 @@ export default function GlobalModals() {
 
       e.preventDefault();
       const { stack, closeModal, openModal } = useModalStore.getState();
-      const top = [...stack].reverse().find((e) => e.isOpen);
+      const top = stack.findLast((e) => e.isOpen);
 
       if (top?.modal.type === "quickSwitch") {
         closeModal();

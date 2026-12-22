@@ -29,7 +29,7 @@ export default function ColorPicker({
           side={side}
           align={align}
           className={cn(
-            "bg-background text-foreground z-50 rounded-lg border p-1.5 shadow-md",
+            "z-50 rounded-lg border bg-background p-1.5 text-foreground shadow-md",
             "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
             "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           )}
@@ -43,7 +43,7 @@ export default function ColorPicker({
                 className="relative size-8 rounded-full border-2 transition-all hover:scale-110"
               >
                 {currentColor === color && (
-                  <Check className="text-primary-foreground absolute inset-0 m-auto size-4 drop-shadow" />
+                  <Check className="absolute inset-0 m-auto size-4 text-primary-foreground drop-shadow" />
                 )}
               </button>
             ))}

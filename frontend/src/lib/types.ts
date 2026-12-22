@@ -69,7 +69,8 @@ export type Channel = BaseRecord & {
 };
 
 export type MessageScope =
-  { type: "channel"; id: string } | { type: "conversation"; id: string };
+  | { type: "channel"; id: string }
+  | { type: "conversation"; id: string };
 
 export type Message = BaseRecord & {
   content: string;
@@ -139,7 +140,11 @@ export type Friendship = BaseRecord & {
 };
 
 export type FriendRequestStatus =
-  "sent" | "not_found" | "already_friends" | "already_pending" | "self";
+  | "sent"
+  | "not_found"
+  | "already_friends"
+  | "already_pending"
+  | "self";
 
 export type SendFriendRequestResult = {
   status: FriendRequestStatus;

@@ -41,15 +41,15 @@ export function EmojiPickerPopover({
               onEmojiSelect(emoji);
               setOpen(false);
             }}
-            className="bg-background flex h-90 w-75 flex-col rounded-lg border shadow-md"
+            className="flex h-90 w-75 flex-col rounded-lg border bg-background shadow-md"
           >
             <EmojiPicker.Search
-              className="text-foreground mx-2 mt-2 rounded-lg border px-2 py-1 text-sm outline-none focus:outline-none"
+              className="mx-2 mt-2 rounded-lg border px-2 py-1 text-sm text-foreground outline-none focus:outline-none"
               placeholder="Search emoji..."
             />
 
             <EmojiPicker.Viewport className="relative flex-1 outline-none">
-              <EmojiPicker.Empty className="text-muted-foreground absolute inset-0 flex items-center justify-center text-sm">
+              <EmojiPicker.Empty className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
                 No emoji found.
               </EmojiPicker.Empty>
 
@@ -61,7 +61,7 @@ export function EmojiPickerPopover({
                     ...props
                   }: EmojiPickerListCategoryHeaderProps) => (
                     <div
-                      className="bg-background text-muted-foreground px-3 pt-3 pb-1.5 text-xs font-medium"
+                      className="bg-background px-3 pt-3 pb-1.5 text-xs font-medium text-muted-foreground"
                       {...props}
                     >
                       {category.label}
@@ -74,7 +74,7 @@ export function EmojiPickerPopover({
                   ),
                   Emoji: ({ emoji, ...props }: EmojiPickerListEmojiProps) => (
                     <button
-                      className="data-active:bg-accent flex size-8 items-center justify-center rounded-md text-xl transition-colors duration-100"
+                      className="flex size-8 items-center justify-center rounded-md text-xl transition-colors duration-100 data-active:bg-accent"
                       {...props}
                     >
                       {emoji.emoji}

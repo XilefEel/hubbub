@@ -23,9 +23,9 @@ export default function ThemePicker() {
             onClick={() => setTheme(t.id)}
             className={cn(
               "flex flex-col gap-2 rounded-xl border p-2 text-sm transition-colors duration-100",
-              "hover:bg-accent focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
+              "hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
               current === t.id &&
-                "border-primary ring-primary bg-primary/10 hover:bg-primary/15 ring-1",
+                "border-primary bg-primary/10 ring-1 ring-primary hover:bg-primary/15",
             )}
           >
             <ThemePreview id={t.id} dark={isDark} />
@@ -33,7 +33,7 @@ export default function ThemePicker() {
             <span className="flex items-center justify-between px-1">
               {t.label}
               {current === t.id && (
-                <Check className="text-primary size-4 shrink-0" />
+                <Check className="size-4 shrink-0 text-primary" />
               )}
             </span>
           </button>

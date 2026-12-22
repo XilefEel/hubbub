@@ -14,16 +14,16 @@ export default function VoiceChannel({ channel }: { channel: Channel }) {
 
   if (!isInVoiceCall)
     return (
-      <div className="text-foreground flex h-full flex-col items-center justify-center gap-3">
+      <div className="flex h-full flex-col items-center justify-center gap-3 text-foreground">
         <h2 className="text-2xl font-semibold">{channel.name}</h2>
 
-        <p className="text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground">
           No one is currently in this channel.
         </p>
 
         <button
           onClick={() => joinVoice.mutate(scope)}
-          className="hover:bg-accent rounded-md border px-3 py-1.5 text-sm transition-colors duration-100 disabled:opacity-50"
+          className="rounded-md border px-3 py-1.5 text-sm transition-colors duration-100 hover:bg-accent disabled:opacity-50"
         >
           Join Voice
         </button>

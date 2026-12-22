@@ -53,7 +53,7 @@ function UpdateUsernameForm({
       />
 
       {updateUsername.isError && (
-        <p className="text-destructive text-sm">
+        <p className="text-sm text-destructive">
           {updateUsername.error.message}
         </p>
       )}

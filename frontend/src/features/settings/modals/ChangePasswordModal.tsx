@@ -73,11 +73,11 @@ function ChangePasswordForm({ onSuccess }: { onSuccess?: () => void }) {
       />
 
       {passwordConfirm && !passwordsMatch && (
-        <p className="text-destructive text-sm">Passwords do not match</p>
+        <p className="text-sm text-destructive">Passwords do not match</p>
       )}
 
       {changePassword.isError && (
-        <p className="text-destructive text-sm">
+        <p className="text-sm text-destructive">
           {changePassword.error.message}
         </p>
       )}

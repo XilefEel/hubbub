@@ -22,7 +22,7 @@ export default function FilePreview({
       />
 
       <div className="flex min-w-0 flex-col">
-        <span className="text-foreground truncate font-medium">
+        <span className="truncate font-medium text-foreground">
           {file.name}
         </span>
 
@@ -34,7 +34,7 @@ export default function FilePreview({
       <button
         type="button"
         onClick={onRemove}
-        className="text-muted-foreground hover:text-destructive ml-auto transition-colors duration-100"
+        className="ml-auto text-muted-foreground transition-colors duration-100 hover:text-destructive"
       >
         <X className="size-4 shrink-0" />
       </button>

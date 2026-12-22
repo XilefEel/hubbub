@@ -113,7 +113,7 @@ export default function RoleForm({
         {Object.entries(Perm).map(([key, bit]) => (
           <label
             key={key}
-            className="hover:bg-accent flex items-center gap-2 rounded-md px-2 py-1.5"
+            className="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-accent"
           >
             <Checkbox
               checked={(permissions & bit) !== 0}
@@ -126,7 +126,7 @@ export default function RoleForm({
       </fieldset>
 
       {error && (
-        <p className="text-destructive text-sm">
+        <p className="text-sm text-destructive">
           {error.message || "An error occurred"}
         </p>
       )}

@@ -44,7 +44,7 @@ export function StickerPopover({
               disabled={createSticker.isPending}
               className={cn(
                 "flex aspect-square w-full items-center justify-center rounded-md transition-colors duration-100",
-                "hover:bg-accent text-muted-foreground border-2 border-dashed",
+                "border-2 border-dashed text-muted-foreground hover:bg-accent",
               )}
             >
               {createSticker.isPending ? (
@@ -71,7 +71,7 @@ export function StickerPopover({
                   <button
                     type="button"
                     onClick={() => onSend(sticker.id)}
-                    className="hover:bg-accent block size-full rounded-md"
+                    className="block size-full rounded-md hover:bg-accent"
                   >
                     <img
                       src={pb.files.getURL(sticker, sticker.file, {
@@ -87,7 +87,7 @@ export function StickerPopover({
                     type="button"
                     aria-label="Remove sticker"
                     onClick={() => removeSticker.mutate(ms.id)}
-                    className="bg-overlay text-primary-foreground absolute -top-1 -right-1 rounded-full p-0.5 opacity-0 transition-opacity duration-100 group-hover:opacity-100"
+                    className="absolute -top-1 -right-1 rounded-full bg-overlay p-0.5 text-primary-foreground opacity-0 transition-opacity duration-100 group-hover:opacity-100"
                   >
                     <X className="size-3" />
                   </button>
@@ -97,7 +97,7 @@ export function StickerPopover({
           </div>
 
           {myStickers?.length === 0 && (
-            <p className="text-muted-foreground px-3 pb-3 text-center text-xs">
+            <p className="px-3 pb-3 text-center text-xs text-muted-foreground">
               No stickers yet. Upload an image or save one from chat.
             </p>
           )}

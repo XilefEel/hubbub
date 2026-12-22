@@ -20,7 +20,7 @@ export function StickerMessage({ sticker }: { sticker: Sticker | undefined }) {
 
   if (!sticker) {
     return (
-      <p className="text-muted-foreground text-sm italic">Sticker removed</p>
+      <p className="text-sm text-muted-foreground italic">Sticker removed</p>
     );
   }
 
@@ -47,9 +47,9 @@ export function StickerMessage({ sticker }: { sticker: Sticker | undefined }) {
         onClick={(e) => {
           if (e.target === dialogRef.current) closeDialog();
         }}
-        className="backdrop:bg-overlay m-auto bg-transparent backdrop:backdrop-blur-sm"
+        className="m-auto bg-transparent backdrop:bg-overlay backdrop:backdrop-blur-sm"
       >
-        <div className="bg-background flex flex-col gap-2 rounded-xl border p-2 shadow-2xl">
+        <div className="flex flex-col gap-2 rounded-xl border bg-background p-2 shadow-2xl">
           <img
             src={full}
             alt="sticker"
@@ -66,7 +66,7 @@ export function StickerMessage({ sticker }: { sticker: Sticker | undefined }) {
               "flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors duration-100 disabled:opacity-50",
               isSaved
                 ? "border-destructive/30 bg-destructive-subtle text-destructive hover:bg-destructive-subtle"
-                : "hover:bg-accent bg-background text-foreground",
+                : "bg-background text-foreground hover:bg-accent",
             )}
           >
             <Heart className={cn("size-4", isSaved && "fill-current")} />

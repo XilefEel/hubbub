@@ -39,7 +39,7 @@ export const useModalStore = create<ModalStore>((set, get) => {
       EXIT_MS,
     );
 
-  const topOpen = () => [...get().stack].reverse().find((e) => e.isOpen);
+  const topOpen = () => get().stack.findLast((e) => e.isOpen);
 
   return {
     stack: [],

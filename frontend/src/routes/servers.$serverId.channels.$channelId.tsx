@@ -93,7 +93,7 @@ function ChannelPage() {
 
   if (channelIsError)
     return (
-      <p className="bg-background text-destructive h-full p-8">
+      <p className="h-full bg-background p-8 text-destructive">
         Channel not found or access denied: {channelError.message}
       </p>
     );
@@ -102,7 +102,7 @@ function ChannelPage() {
 
   if (channel.type === "text")
     return (
-      <div className="text-foreground mx-auto flex h-full max-w-3xl flex-col p-4">
+      <div className="mx-auto flex h-full max-w-3xl flex-col p-4 text-foreground">
         <ChannelHeader channel={channel} />
 
         {messagesIsError ? (

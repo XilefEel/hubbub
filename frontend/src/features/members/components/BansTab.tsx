@@ -8,10 +8,10 @@ export default function BansTab({ serverId }: { serverId: string }) {
   const unban = useUnbanMember(serverId);
 
   if (isLoading) {
-    return <p className="text-muted-foreground text-sm">Loading bans…</p>;
+    return <p className="text-sm text-muted-foreground">Loading bans…</p>;
   }
   if (isError || !bans) {
-    return <p className="text-destructive text-sm">Failed to load bans.</p>;
+    return <p className="text-sm text-destructive">Failed to load bans.</p>;
   }
 
   return (
@@ -19,7 +19,7 @@ export default function BansTab({ serverId }: { serverId: string }) {
       <h2 className="mb-2 font-semibold">Bans ({bans.length})</h2>
 
       {bans.length === 0 ? (
-        <p className="text-muted-foreground text-sm">No banned users.</p>
+        <p className="text-sm text-muted-foreground">No banned users.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {bans.map((ban) => (
@@ -34,7 +34,7 @@ export default function BansTab({ serverId }: { serverId: string }) {
       )}
 
       {unban.isError && (
-        <p className="text-destructive mt-2 text-xs">Failed to unban user.</p>
+        <p className="mt-2 text-xs text-destructive">Failed to unban user.</p>
       )}
     </section>
   );
@@ -54,12 +54,12 @@ function BanRow({
   const name = user?.name ?? "Deleted user";
 
   return (
-    <li className="hover:bg-accent group flex items-center gap-2 rounded px-2 py-1 text-sm transition-colors duration-100">
+    <li className="group flex items-center gap-2 rounded px-2 py-1 text-sm transition-colors duration-100 hover:bg-accent">
       <UserAvatar user={user} />
 
       <div className="flex min-w-0 flex-col">
         <p className="truncate text-sm">{name}</p>
-        <p className="text-muted-foreground truncate text-xs">
+        <p className="truncate text-xs text-muted-foreground">
           Banned by {moderator} ·{" "}
           <span>{formatDistanceToNow(ban.created, { addSuffix: true })}</span>
         </p>
@@ -71,7 +71,7 @@ function BanRow({
           if (window.confirm(`Unban ${name}?`)) onUnban();
         }}
         disabled={disabled}
-        className="text-destructive ml-auto text-sm opacity-0 transition-opacity duration-100 group-hover:opacity-100 hover:underline focus-visible:opacity-100"
+        className="ml-auto text-sm text-destructive opacity-0 transition-opacity duration-100 group-hover:opacity-100 hover:underline focus-visible:opacity-100"
       >
         unban
       </button>

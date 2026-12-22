@@ -38,11 +38,11 @@ export default function VoiceToolbar() {
   if (!activeScope) return null;
 
   return (
-    <div className="bg-muted mt-auto flex items-center justify-center gap-2 rounded px-2 py-1">
+    <div className="mt-auto flex items-center justify-center gap-2 rounded bg-muted px-2 py-1">
       <Tooltip content={isMuted ? "Unmute" : "Mute"}>
         <button
           onClick={toggleMute}
-          className="hover:bg-accent rounded p-1.5 transition-colors duration-100"
+          className="rounded p-1.5 transition-colors duration-100 hover:bg-accent"
         >
           {isMuted ? (
             <MicOff className="size-4 shrink-0" />
@@ -55,7 +55,7 @@ export default function VoiceToolbar() {
       <Tooltip content={isDeafened ? "Undeafen" : "Deafen"}>
         <button
           onClick={toggleDeafen}
-          className="hover:bg-accent rounded p-1.5 transition-colors duration-100"
+          className="rounded p-1.5 transition-colors duration-100 hover:bg-accent"
         >
           {isDeafened ? (
             <HeadphoneOff className="size-4 shrink-0" />
@@ -68,7 +68,7 @@ export default function VoiceToolbar() {
       <Tooltip content={isVideoEnabled ? "Disable Video" : "Enable Video"}>
         <button
           onClick={toggleVideo}
-          className="hover:bg-accent rounded p-1.5 transition-colors duration-100"
+          className="rounded p-1.5 transition-colors duration-100 hover:bg-accent"
         >
           {isVideoEnabled ? (
             <Video className="size-4 shrink-0" />
@@ -85,7 +85,7 @@ export default function VoiceToolbar() {
       >
         <button
           onClick={toggleScreenShare}
-          className="hover:bg-accent rounded p-1.5 transition-colors duration-100"
+          className="rounded p-1.5 transition-colors duration-100 hover:bg-accent"
         >
           {isScreenSharing ? (
             <Monitor className="size-4 shrink-0" />
@@ -98,7 +98,7 @@ export default function VoiceToolbar() {
       <Tooltip content="Disconnect">
         <button
           onClick={disconnect}
-          className="text-destructive hover:bg-destructive-subtle rounded p-1.5 transition-colors duration-100"
+          className="rounded p-1.5 text-destructive transition-colors duration-100 hover:bg-destructive-subtle"
         >
           <PhoneOff className="size-4 shrink-0" />
         </button>

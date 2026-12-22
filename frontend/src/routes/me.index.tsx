@@ -25,13 +25,13 @@ function FriendsPage() {
   const { toggleConversations } = useUIActions();
 
   return (
-    <section className="text-foreground mx-auto flex h-full max-w-3xl flex-col gap-4 p-4">
+    <section className="mx-auto flex h-full max-w-3xl flex-col gap-4 p-4 text-foreground">
       <div className="flex items-center gap-1 border-b pb-2">
         {!isConversationsOpen && (
           <Tooltip content="Show Conversations">
             <button
               onClick={toggleConversations}
-              className="hover:text-primary mr-3 text-sm transition-colors duration-100"
+              className="mr-3 text-sm transition-colors duration-100 hover:text-primary"
             >
               <PanelLeft className="size-4 shrink-0" />
             </button>

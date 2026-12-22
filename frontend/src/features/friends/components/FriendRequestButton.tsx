@@ -37,7 +37,7 @@ export default function FriendRequestButton({ user }: { user: User }) {
   if (relation?.kind === "outgoing_pending") {
     return (
       <Tooltip content="Friend Request Sent">
-        <span className="bg-overlay text-primary-foreground rounded-full p-1.5 text-sm opacity-70">
+        <span className="rounded-full bg-overlay p-1.5 text-sm text-primary-foreground opacity-70">
           <Clock className="size-4 shrink-0" />
         </span>
       </Tooltip>
@@ -49,7 +49,7 @@ export default function FriendRequestButton({ user }: { user: User }) {
       <Tooltip content="Accept Friend Request">
         <button
           onClick={() => handleAccept(relation.friendship.id)}
-          className="bg-overlay text-primary-foreground hover:text-primary rounded-full p-1.5 text-sm transition-colors duration-100"
+          className="rounded-full bg-overlay p-1.5 text-sm text-primary-foreground transition-colors duration-100 hover:text-primary"
         >
           <UserRoundCheck className="size-4 shrink-0" />
         </button>
@@ -62,7 +62,7 @@ export default function FriendRequestButton({ user }: { user: User }) {
       <Tooltip content="Remove Friend">
         <button
           onClick={() => handleRemove(relation.friendship.id)}
-          className="bg-overlay text-primary-foreground hover:text-destructive rounded-full p-1.5 text-sm transition-colors duration-100"
+          className="rounded-full bg-overlay p-1.5 text-sm text-primary-foreground transition-colors duration-100 hover:text-destructive"
         >
           <UserRoundX className="size-4 shrink-0" />
         </button>
@@ -74,7 +74,7 @@ export default function FriendRequestButton({ user }: { user: User }) {
     <Tooltip content="Add Friend">
       <button
         onClick={handleSubmit}
-        className="bg-overlay text-primary-foreground hover:text-primary rounded-full p-1.5 text-sm transition-colors duration-100"
+        className="rounded-full bg-overlay p-1.5 text-sm text-primary-foreground transition-colors duration-100 hover:text-primary"
       >
         <UserRoundPlus className="size-4 shrink-0" />
       </button>

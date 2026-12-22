@@ -21,13 +21,13 @@ export default function ConfirmDialog({
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="bg-overlay fixed inset-0 z-50 backdrop-blur-sm" />
+        <AlertDialog.Overlay className="fixed inset-0 z-50 bg-overlay backdrop-blur-sm" />
 
         <AlertDialog.Content
           className={cn(
             "fixed w-full max-w-sm rounded-xl p-4 shadow-lg",
             "top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2",
-            "text-foreground bg-background border",
+            "border bg-background text-foreground",
             "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
             "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           )}
@@ -36,14 +36,14 @@ export default function ConfirmDialog({
             {title}
           </AlertDialog.Title>
 
-          <AlertDialog.Description className="text-muted-foreground mt-1 text-sm">
+          <AlertDialog.Description className="mt-1 text-sm text-muted-foreground">
             {description}
           </AlertDialog.Description>
 
           <div className="mt-5 flex justify-end gap-2">
             <AlertDialog.Cancel
               disabled={isPending}
-              className="hover:bg-accent rounded-lg border px-3 py-1.5 text-sm transition-colors duration-100 disabled:opacity-50"
+              className="rounded-lg border px-3 py-1.5 text-sm transition-colors duration-100 hover:bg-accent disabled:opacity-50"
             >
               Cancel
             </AlertDialog.Cancel>
@@ -51,7 +51,7 @@ export default function ConfirmDialog({
             <AlertDialog.Action
               disabled={isPending}
               onClick={onConfirm}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive-hover rounded-lg px-3 py-1.5 text-sm transition-colors duration-100 disabled:opacity-50"
+              className="rounded-lg bg-destructive px-3 py-1.5 text-sm text-destructive-foreground transition-colors duration-100 hover:bg-destructive-hover disabled:opacity-50"
             >
               {confirmLabel}
             </AlertDialog.Action>
