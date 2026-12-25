@@ -62,6 +62,8 @@ export function getErrorMessage(error: unknown): string {
   return "Something went wrong";
 }
 
+export const isAfter = (a: DateTime, b: DateTime) => a > b;
+
 export function getTime(dateString: string) {
   const date = new Date(dateString);
   if (isNaN(date.getTime())) return "Unknown time";
@@ -74,6 +76,8 @@ export function getTime(dateString: string) {
 
 export function formatMessageDate(dateString: string) {
   const date = new Date(dateString);
+
+  if (isNaN(date.getTime())) return "Unknown time";
 
   const day = date.getDate().toString().padStart(2, "0");
   const month = (date.getMonth() + 1).toString().padStart(2, "0");
@@ -138,8 +142,6 @@ export function groupReactionsByEmoji(
   }));
 }
 
-export const isAfter = (a: DateTime, b: DateTime) => a > b;
-
 export const parseMentions = (mentions: User[], content: string) => {
   const names = mentions
     .map((u) => u.name)
@@ -149,7 +151,10 @@ export const parseMentions = (mentions: User[], content: string) => {
   if (names.length === 0) return [content];
 
   const escaped = names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const pattern = new RegExp(`(@(?:${escaped.join("|")}))`, "g");
+  const pattern = new RegExp(
+    `(@(?:${escaped.join("|")})(?![\\p{L}\\p{N}_]))`,
+    "gu",
+  );
 
   return content.split(pattern);
 };
