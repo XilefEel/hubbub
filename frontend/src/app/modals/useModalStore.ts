@@ -7,18 +7,19 @@ export type ServerTab = "overview" | "roles" | "bans";
 export type ActiveModal =
   | { type: "server"; server: Server | null; tab: ServerTab }
   | { type: "joinServer" }
+  | { type: "leaveServer"; serverId: string }
+  | { type: "deleteServer"; serverId: string }
   | { type: "createChannel"; serverId: string }
   | { type: "editChannel"; channelId: string; channelName: string }
-  | { type: "deleteMessage"; messageId: string }
   | { type: "deleteChannel"; channelId: string }
-  | { type: "deleteServer"; serverId: string }
+  | { type: "quickSwitch" }
+  | { type: "deleteMessage"; messageId: string }
   | { type: "settings" }
   | { type: "updateUsername" }
   | { type: "changePassword" }
   | { type: "group"; conversation: Conversation | null }
   | { type: "kickMember"; serverId: string; target: ServerMember }
-  | { type: "banMember"; serverId: string; target: ServerMember }
-  | { type: "quickSwitch" };
+  | { type: "banMember"; serverId: string; target: ServerMember };
 
 export type ModalEntry = { id: string; modal: ActiveModal; isOpen: boolean };
 

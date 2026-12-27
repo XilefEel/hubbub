@@ -19,6 +19,7 @@ import ServerModal from "@/features/servers/modals/ServerModal";
 import ChangePasswordModal from "@/features/settings/modals/ChangePasswordModal";
 import SettingsModal from "@/features/settings/modals/SettingsModal";
 import UpdateUsernameModal from "@/features/settings/modals/UpdateUsernameModal";
+import LeaveServerModal from "@/features/servers/modals/LeaveServerModal";
 
 export default function GlobalModals() {
   const stack = useModalStack();
@@ -74,6 +75,22 @@ function ModalSwitch({
       );
     case "joinServer":
       return <JoinServerModal isOpen={isOpen} onClose={closeModal} />;
+    case "leaveServer":
+      return (
+        <LeaveServerModal
+          serverId={modal.serverId}
+          isOpen={isOpen}
+          onClose={closeModal}
+        />
+      );
+    case "deleteServer":
+      return (
+        <DeleteServerModal
+          serverId={modal.serverId}
+          isOpen={isOpen}
+          onClose={closeModal}
+        />
+      );
     case "createChannel":
       return (
         <CreateChannelModal
@@ -91,14 +108,6 @@ function ModalSwitch({
           onClose={closeModal}
         />
       );
-    case "deleteMessage":
-      return (
-        <DeleteMessageModal
-          messageId={modal.messageId}
-          isOpen={isOpen}
-          onClose={closeModal}
-        />
-      );
     case "deleteChannel":
       return (
         <DeleteChannelModal
@@ -107,10 +116,12 @@ function ModalSwitch({
           onClose={closeModal}
         />
       );
-    case "deleteServer":
+    case "quickSwitch":
+      return <QuickSwitchModal isOpen={isOpen} onClose={closeModal} />;
+    case "deleteMessage":
       return (
-        <DeleteServerModal
-          serverId={modal.serverId}
+        <DeleteMessageModal
+          messageId={modal.messageId}
           isOpen={isOpen}
           onClose={closeModal}
         />
@@ -147,7 +158,5 @@ function ModalSwitch({
           onClose={closeModal}
         />
       );
-    case "quickSwitch":
-      return <QuickSwitchModal isOpen={isOpen} onClose={closeModal} />;
   }
 }

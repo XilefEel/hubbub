@@ -8,7 +8,6 @@ import { usePanelSync } from "@/features/servers/hooks/usePanelSync";
 import { useModalActions } from "@/app/modals/useModalStore";
 import {
   serverDetailOptions,
-  useLeaveServer,
   useServerDetail,
 } from "@/features/servers/hooks/useServers";
 import VoiceToolbar from "@/features/voice/components/VoiceToolbar";
@@ -74,10 +73,7 @@ function ServerPage() {
   useServerCallsSubscription(serverId);
 
   const myPerms = useMyPerms(serverId);
-
-  const leaveServer = useLeaveServer();
   const isOwner = server?.owner === pb.authStore.record?.id;
-  const isPending = leaveServer.isPending;
 
   const handleCopyInvite = () => {
     toast.success("Invite code copied to clipboard");
@@ -132,8 +128,9 @@ function ServerPage() {
                         label="Leave Server"
                         isDelete
                         show={!isOwner}
-                        disabled={isPending}
-                        action={() => leaveServer.mutate(serverId)}
+                        action={() =>
+                          openModal({ type: "leaveServer", serverId })
+                        }
                       />
                     </>
                   }
