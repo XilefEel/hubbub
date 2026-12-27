@@ -1,5 +1,5 @@
 import { Command } from "cmdk";
-import { useNavigate, useParams } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import * as RadixDialog from "@radix-ui/react-dialog";
 import { useRecentChannels } from "../stores/useRecentChannelStore";
 
@@ -11,10 +11,7 @@ export default function QuickSwitchModal({
   onClose: () => void;
 }) {
   const recent = useRecentChannels();
-  const { channelId: currentId } = useParams({ strict: false });
   const navigate = useNavigate();
-
-  const items = recent.filter((r) => r.channelId !== currentId);
 
   return (
     <RadixDialog.Root open={isOpen} onOpenChange={onClose}>
@@ -31,11 +28,12 @@ export default function QuickSwitchModal({
                 No recent channels.
               </Command.Empty>
 
-              {items.map((c) => (
+              {recent.map((c) => (
                 <Command.Item
                   key={c.channelId}
-                  value={`${c.channelName} ${c.channelId}`}
-                  className="rounded-md px-2 py-1.5 text-sm transition-colors duration-100 data-[selected=true]:bg-accent"
+                  value={c.channelId}
+                  keywords={[c.channelName, c.serverName]}
+                  className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors duration-100 data-[selected=true]:bg-accent"
                   onSelect={() => {
                     navigate({
                       to: "/servers/$serverId/channels/$channelId",
@@ -44,7 +42,13 @@ export default function QuickSwitchModal({
                     onClose();
                   }}
                 >
-                  # {c.channelName}
+                  <span className="text-muted-foreground">#</span>
+                  <span className="min-w-0 flex-1 truncate">
+                    {c.channelName}
+                  </span>
+                  <span className="max-w-[40%] shrink-0 truncate text-xs text-muted-foreground">
+                    {c.serverName}
+                  </span>
                 </Command.Item>
               ))}
             </Command.List>

@@ -18,12 +18,14 @@ import {
 import VoiceChannel from "@/features/voice/components/VoiceChannel";
 import type { Message, MessageScope } from "@/lib/types";
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useChannelReadMarker } from "@/features/messages/hooks/useReadMarker";
 import { useReactionsSubscription } from "@/features/messages/hooks/useReactions";
 import { queryClient } from "@/main";
 import { isNotFoundError } from "@/lib/utils";
 import { useMyPerms } from "@/features/roles/hooks/usePermissions";
+import { useServerDetail } from "@/features/servers/hooks/useServers";
+import { useVisitChannel } from "@/features/channels/stores/useRecentChannelStore";
 
 export const Route = createFileRoute("/servers/$serverId/channels/$channelId")({
   loader: async ({ params }) => {
@@ -88,6 +90,18 @@ function ChannelPage() {
   useReactionsSubscription(scope);
 
   const myPerms = useMyPerms(serverId);
+  const { data: server } = useServerDetail(serverId);
+  const visit = useVisitChannel();
+
+  useEffect(() => {
+    if (!server?.name || !channel?.name || channel.type !== "text") return;
+    visit({
+      serverId,
+      channelId,
+      serverName: server.name,
+      channelName: channel.name,
+    });
+  }, [server?.name, channel?.name, channel?.type, serverId, channelId, visit]);
 
   if (channelLoading) return <ChannelPageSkeleton />;
 

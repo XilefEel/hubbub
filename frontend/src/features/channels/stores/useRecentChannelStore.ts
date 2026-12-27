@@ -4,6 +4,7 @@ import { persist } from "zustand/middleware";
 type RecentChannel = {
   serverId: string;
   channelId: string;
+  serverName: string;
   channelName: string;
 };
 
