@@ -8,6 +8,7 @@ import { usePanelSync } from "@/features/servers/hooks/usePanelSync";
 import { useModalActions } from "@/app/modals/useModalStore";
 import {
   serverDetailOptions,
+  useLeaveServer,
   useServerDetail,
 } from "@/features/servers/hooks/useServers";
 import VoiceToolbar from "@/features/voice/components/VoiceToolbar";
@@ -15,7 +16,7 @@ import { useServerCallsSubscription } from "@/features/voice/hooks/useVoiceParti
 import { isNotFoundError } from "@/lib/utils";
 import { queryClient } from "@/main";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { PanelLeft, Settings } from "lucide-react";
+import { ChevronDown, Link, LogOut, PanelLeft, Settings } from "lucide-react";
 import { useRef } from "react";
 import {
   type PanelImperativeHandle,
@@ -25,6 +26,13 @@ import {
   Group,
 } from "react-resizable-panels";
 import { useServerMembersSubscription } from "@/features/members/hooks/useServerMembers";
+import {
+  Dropdown,
+  DropdownItem,
+  DropdownSeparator,
+} from "@/components/ui/Dropdown";
+import { pb } from "@/lib/pocketbase";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/servers/$serverId")({
   loader: async ({ params }) => {
@@ -67,6 +75,15 @@ function ServerPage() {
 
   const myPerms = useMyPerms(serverId);
 
+  const leaveServer = useLeaveServer();
+  const isOwner = server?.owner === pb.authStore.record?.id;
+  const isPending = leaveServer.isPending;
+
+  const handleCopyInvite = () => {
+    toast.success("Invite code copied to clipboard");
+    navigator.clipboard.writeText(server?.inviteCode ?? "");
+  };
+
   if (isLoading)
     return (
       <div className="h-full bg-background text-foreground">Loading...</div>
@@ -91,31 +108,51 @@ function ServerPage() {
         >
           <aside className="flex h-full flex-col bg-sidebar p-4 text-foreground">
             <div className="mb-4 flex items-center gap-2">
-              <h1 className="min-w-0 flex-1 truncate text-xl font-bold">
-                {server?.name}
-              </h1>
-
-              {myPerms.ManageRoles && server && (
-                <Tooltip content="Server Settings">
+              <div className="min-w-0 text-xl font-bold">
+                <Dropdown
+                  content={
+                    <>
+                      <DropdownItem
+                        Icon={Link}
+                        label="Copy Invite Code"
+                        action={handleCopyInvite}
+                      />
+                      <DropdownItem
+                        Icon={Settings}
+                        label="Server Settings"
+                        show={myPerms.ManageRoles}
+                        action={() =>
+                          server &&
+                          openModal({ type: "server", server, tab: "overview" })
+                        }
+                      />
+                      <DropdownSeparator show={!isOwner} />
+                      <DropdownItem
+                        Icon={LogOut}
+                        label="Leave Server"
+                        isDelete
+                        show={!isOwner}
+                        disabled={isPending}
+                        action={() => leaveServer.mutate(serverId)}
+                      />
+                    </>
+                  }
+                >
                   <button
                     type="button"
-                    aria-label="Server Settings"
-                    onClick={() =>
-                      openModal({ type: "server", server, tab: "overview" })
-                    }
-                    className="shrink-0 rounded-md p-1 text-muted-foreground transition-colors duration-100 hover:bg-accent hover:text-foreground"
+                    className="flex max-w-full items-center gap-1 rounded-md hover:bg-accent"
                   >
-                    <Settings className="size-4" />
+                    <h1 className="truncate">{server?.name}</h1>
+                    <ChevronDown className="size-4 shrink-0" />
                   </button>
-                </Tooltip>
-              )}
+                </Dropdown>
+              </div>
 
               <Tooltip content="Hide Channels">
                 <button
                   type="button"
-                  aria-label="Hide Channels"
                   onClick={toggleChannels}
-                  className="shrink-0 rounded-md p-1 text-muted-foreground transition-colors duration-100 hover:bg-accent hover:text-foreground"
+                  className="ml-auto text-muted-foreground transition-colors duration-100 hover:text-primary"
                 >
                   <PanelLeft className="size-4" />
                 </button>

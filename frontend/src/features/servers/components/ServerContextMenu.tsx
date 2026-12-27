@@ -4,7 +4,7 @@ import {
   ContextMenuSeparator,
 } from "@/components/ui/ContextMenu";
 import type { Server } from "@/lib/types";
-import { Copy, Settings, Trash2, LogOut } from "lucide-react";
+import { Settings, Trash2, LogOut, Link } from "lucide-react";
 import { useLeaveServer, useDeleteServer } from "../hooks/useServers";
 import { useModalActions } from "@/app/modals/useModalStore";
 import { useMyPerms } from "@/features/roles/hooks/usePermissions";
@@ -44,7 +44,7 @@ function ServerMenuItems({ server }: { server: Server }) {
     <>
       <ContextMenuItem
         action={handleCopyInvite}
-        Icon={Copy}
+        Icon={Link}
         label="Copy invite code"
       />
 
