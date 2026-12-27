@@ -15,7 +15,7 @@ import { useServerCallsSubscription } from "@/features/voice/hooks/useVoiceParti
 import { isNotFoundError } from "@/lib/utils";
 import { queryClient } from "@/main";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { PanelLeft } from "lucide-react";
+import { PanelLeft, Settings } from "lucide-react";
 import { useRef } from "react";
 import {
   type PanelImperativeHandle,
@@ -90,33 +90,37 @@ function ServerPage() {
           collapsible
         >
           <aside className="flex h-full flex-col bg-sidebar p-4 text-foreground">
-            <div className="flex items-center justify-between">
-              <h1 className="text-xl font-bold">{server?.name}</h1>
+            <div className="mb-4 flex items-center gap-2">
+              <h1 className="min-w-0 flex-1 truncate text-xl font-bold">
+                {server?.name}
+              </h1>
+
+              {myPerms.ManageRoles && server && (
+                <Tooltip content="Server Settings">
+                  <button
+                    type="button"
+                    aria-label="Server Settings"
+                    onClick={() =>
+                      openModal({ type: "server", server, tab: "overview" })
+                    }
+                    className="shrink-0 rounded-md p-1 text-muted-foreground transition-colors duration-100 hover:bg-accent hover:text-foreground"
+                  >
+                    <Settings className="size-4" />
+                  </button>
+                </Tooltip>
+              )}
 
               <Tooltip content="Hide Channels">
                 <button
+                  type="button"
+                  aria-label="Hide Channels"
                   onClick={toggleChannels}
-                  className="text-muted-foreground transition-colors duration-100 hover:text-primary"
+                  className="shrink-0 rounded-md p-1 text-muted-foreground transition-colors duration-100 hover:bg-accent hover:text-foreground"
                 >
-                  <PanelLeft className="size-4 shrink-0" />
+                  <PanelLeft className="size-4" />
                 </button>
               </Tooltip>
             </div>
-
-            <p className="text-sm text-muted-foreground">
-              Invite code: {server?.inviteCode}
-            </p>
-
-            {myPerms.ManageRoles && (
-              <div
-                onClick={() =>
-                  server && openModal({ type: "server", server, tab: "roles" })
-                }
-                className="mb-4 text-sm text-muted-foreground hover:text-foreground"
-              >
-                Manage Roles
-              </div>
-            )}
 
             <ChannelList serverId={serverId} />
 

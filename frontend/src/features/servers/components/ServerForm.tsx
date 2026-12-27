@@ -5,6 +5,7 @@ import type { Server } from "@/lib/types";
 import { useState, useRef, useMemo, useEffect } from "react";
 import { useCreateServer, useUpdateServer } from "../hooks/useServers";
 import { useNavigate } from "@tanstack/react-router";
+import { Link } from "lucide-react";
 
 export default function ServerForm({
   server,
@@ -20,6 +21,13 @@ export default function ServerForm({
   const [name, setName] = useState(server?.name ?? "");
   const [iconFile, setIconFile] = useState<File | null>(null);
   const [removeIcon, setRemoveIcon] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const copyInviteCode = async () => {
+    if (!server) return;
+    await navigator.clipboard.writeText(server.inviteCode);
+    setCopied(true);
+  };
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -137,17 +145,17 @@ export default function ServerForm({
         </div>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <Input
-          autoFocus
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Server name"
-        />
-
-        {mutation.isError && (
-          <p className="text-destructive">{mutation.error.message}</p>
-        )}
+      <div
+        className={isEdit ? "flex items-center gap-2" : "flex flex-col gap-4"}
+      >
+        <div className="min-w-0 flex-1">
+          <Input
+            autoFocus
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Server name"
+          />
+        </div>
 
         <div className="flex justify-end">
           <SubmitButton
@@ -157,6 +165,35 @@ export default function ServerForm({
           </SubmitButton>
         </div>
       </div>
+
+      {isEdit && (
+        <div className="flex items-center gap-2 border-t pt-4">
+          <span className="flex items-center gap-2">
+            <Link className="size-4 shrink-0" />
+            Invite Code
+          </span>
+
+          <p className="ml-auto font-mono text-muted-foreground select-all">
+            {server.inviteCode}
+          </p>
+
+          <button
+            type="button"
+            disabled
+            className="shrink-0 rounded-md border px-3 py-1.5 transition-colors duration-100 hover:bg-accent"
+          >
+            Regenerate
+          </button>
+
+          <button
+            type="button"
+            onClick={copyInviteCode}
+            className="shrink-0 rounded-md border px-3 py-1.5 transition-colors duration-100 hover:bg-accent"
+          >
+            {copied ? "Copied!" : "Copy"}
+          </button>
+        </div>
+      )}
     </form>
   );
 }
