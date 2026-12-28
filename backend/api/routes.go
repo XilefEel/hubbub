@@ -7,6 +7,7 @@ import (
 
 func RegisterRoutes(se *core.ServeEvent) {
 	se.Router.POST("/api/servers/join", joinServerHandler).Bind(apis.RequireAuth())
+	se.Router.POST("/api/servers/{serverId}/invite", regenerateInvite).Bind(apis.RequireAuth())
 
 	se.Router.DELETE("/api/servers/{serverId}/members/{userId}", kickMemberHandler).Bind(apis.RequireAuth())
 

@@ -3,7 +3,11 @@ import SubmitButton from "@/components/ui/SubmitButton";
 import { pb } from "@/lib/pocketbase";
 import type { Server } from "@/lib/types";
 import { useState, useRef, useMemo, useEffect } from "react";
-import { useCreateServer, useUpdateServer } from "../hooks/useServers";
+import {
+  useCreateServer,
+  useRegenerateInvite,
+  useUpdateServer,
+} from "../hooks/useServers";
 import { useNavigate } from "@tanstack/react-router";
 import { Link } from "lucide-react";
 
@@ -82,6 +86,17 @@ export default function ServerForm({
         },
       );
     }
+  };
+
+  const regenerate = useRegenerateInvite();
+
+  const handleRegenerate = () => {
+    if (!server) return;
+    if (
+      !window.confirm("Regenerate the code? The current one will stop working.")
+    )
+      return;
+    regenerate.mutate(server.id, { onSuccess: () => setCopied(false) });
   };
 
   return (
@@ -179,7 +194,7 @@ export default function ServerForm({
 
           <button
             type="button"
-            disabled
+            onClick={handleRegenerate}
             className="shrink-0 rounded-md border px-3 py-1.5 transition-colors duration-100 hover:bg-accent"
           >
             Regenerate

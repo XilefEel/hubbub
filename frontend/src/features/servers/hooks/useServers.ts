@@ -124,6 +124,19 @@ export function useLeaveServer() {
   });
 }
 
+export function useRegenerateInvite() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (serverId: string) =>
+      pb.send<{ inviteCode: string }>(`/api/servers/${serverId}/invite`, {
+        method: "POST",
+      }),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: queryKeys.servers.all() }),
+  });
+}
+
 export function useDeleteServer() {
   const queryClient = useQueryClient();
 

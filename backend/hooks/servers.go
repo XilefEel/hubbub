@@ -10,7 +10,7 @@ import (
 
 const inviteAlphabet = "abcdefghijklmnopqrstuvwxyz0123456789"
 
-func newInviteCode() string {
+func NewInviteCode() string {
 	return security.RandomStringWithAlphabet(8, inviteAlphabet)
 }
 
@@ -26,7 +26,7 @@ func validateServerOwner(e *core.RecordRequestEvent) error {
 	}
 
 	e.Record.Set("owner", e.Auth.Id)
-	e.Record.Set("inviteCode", newInviteCode())
+	e.Record.Set("inviteCode", NewInviteCode())
 
 	return e.Next()
 }

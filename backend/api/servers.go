@@ -2,6 +2,7 @@ package api
 
 import (
 	"hubbub/backend/collections"
+	"hubbub/backend/hooks"
 	"hubbub/backend/membership"
 	"net/http"
 	"strings"
@@ -54,5 +55,26 @@ func joinServerHandler(e *core.RequestEvent) error {
 	return e.JSON(http.StatusOK, map[string]any{
 		"message":  "Successfully joined the server",
 		"serverId": server.Id,
+	})
+}
+
+func regenerateInvite(e *core.RequestEvent) error {
+	serverId := e.Request.PathValue("serverId")
+	server, err := e.App.FindRecordById(collections.Servers, serverId)
+	if err != nil {
+		return e.NotFoundError("Server not found", err)
+	}
+
+	if server.GetString("owner") != e.Auth.Id {
+		return e.ForbiddenError("You are not the owner of this server", nil)
+	}
+
+	server.Set("inviteCode", hooks.NewInviteCode())
+	if err := e.App.Save(server); err != nil {
+		return e.InternalServerError("Failed to regenerate invite code", err)
+	}
+
+	return e.JSON(http.StatusOK, map[string]string{
+		"inviteCode": server.GetString("inviteCode"),
 	})
 }
