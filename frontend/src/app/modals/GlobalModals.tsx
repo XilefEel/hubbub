@@ -65,8 +65,8 @@ function ModalSwitch({
     case "server":
       return (
         <ServerModal
-          key={modal.server?.id ?? "create"}
-          server={modal.server}
+          key={modal.serverId ?? "create"}
+          serverId={modal.serverId}
           tab={modal.tab}
           setTab={setServerModalTab}
           isOpen={isOpen}

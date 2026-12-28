@@ -92,6 +92,13 @@ function ServerPage() {
       </p>
     );
 
+  if (!server)
+    return (
+      <p className="h-full bg-background text-destructive">
+        Server not found or you do not have access.
+      </p>
+    );
+
   return (
     <div className="flex h-full bg-background">
       <Group defaultLayout={defaultLayout} onLayoutChanged={onLayoutChanged}>
@@ -118,8 +125,11 @@ function ServerPage() {
                         label="Server Settings"
                         show={myPerms.ManageRoles}
                         action={() =>
-                          server &&
-                          openModal({ type: "server", server, tab: "overview" })
+                          openModal({
+                            type: "server",
+                            serverId: server.id,
+                            tab: "overview",
+                          })
                         }
                       />
                       <DropdownSeparator show={!isOwner} />

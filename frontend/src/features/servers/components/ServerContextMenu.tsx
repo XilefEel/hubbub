@@ -43,7 +43,9 @@ function ServerMenuItems({ server }: { server: Server }) {
       />
 
       <ContextMenuItem
-        action={() => openModal({ type: "server", server, tab: "overview" })}
+        action={() =>
+          openModal({ type: "server", serverId: server.id, tab: "overview" })
+        }
         Icon={Settings}
         label="Server settings"
         show={myPerms.ManageServer}

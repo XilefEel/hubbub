@@ -54,7 +54,7 @@ export default function ServerRail() {
         label="Create server"
         Icon={Plus}
         onClick={() =>
-          openModal({ type: "server", server: null, tab: "overview" })
+          openModal({ type: "server", serverId: null, tab: "overview" })
         }
       />
 

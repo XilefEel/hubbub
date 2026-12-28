@@ -1,11 +1,11 @@
 import { create } from "zustand";
-import type { Conversation, Server, ServerMember } from "@/lib/types";
+import type { Conversation, ServerMember } from "@/lib/types";
 import { useShallow } from "zustand/react/shallow";
 
 export type ServerTab = "overview" | "roles" | "bans";
 
 export type ActiveModal =
-  | { type: "server"; server: Server | null; tab: ServerTab }
+  | { type: "server"; serverId: string | null; tab: ServerTab }
   | { type: "joinServer" }
   | { type: "leaveServer"; serverId: string }
   | { type: "deleteServer"; serverId: string }

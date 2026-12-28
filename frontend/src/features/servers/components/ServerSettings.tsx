@@ -1,5 +1,4 @@
 import { useMyPerms } from "@/features/roles/hooks/usePermissions";
-import type { Server } from "@/lib/types";
 import { Ban, Settings, Shield, type LucideIcon } from "lucide-react";
 import { cn } from "cn";
 import ServerForm from "./ServerForm";
@@ -7,6 +6,7 @@ import RolesTab from "@/features/roles/components/RolesTab";
 import BansTab from "@/features/members/components/BansTab";
 import type { ServerTab } from "@/app/modals/useModalStore";
 import InviteSection from "./InviteSection";
+import { useServerDetail } from "../hooks/useServers";
 
 const TABS: { id: ServerTab; label: string; Icon: LucideIcon }[] = [
   { id: "overview", label: "Overview", Icon: Settings },
@@ -15,17 +15,18 @@ const TABS: { id: ServerTab; label: string; Icon: LucideIcon }[] = [
 ];
 
 export default function ServerSettings({
-  server,
+  serverId,
   tab,
   setTab,
   closeModal,
 }: {
-  server: Server;
+  serverId: string;
   tab: ServerTab;
   setTab: (tab: ServerTab) => void;
   closeModal: () => void;
 }) {
-  const permissions = useMyPerms(server.id);
+  const { data: server } = useServerDetail(serverId);
+  const permissions = useMyPerms(serverId);
 
   const allowed: Record<ServerTab, boolean> = {
     overview: permissions.ManageServer,
@@ -35,7 +36,8 @@ export default function ServerSettings({
 
   const tabs = TABS.filter((t) => allowed[t.id]);
   const activeTab = allowed[tab] ? tab : tabs[0]?.id;
-  if (!activeTab) return null;
+
+  if (!activeTab || !server) return null;
 
   return (
     <div className="flex h-120">
@@ -68,9 +70,9 @@ export default function ServerSettings({
             <InviteSection server={server} />
           </>
         ) : activeTab === "roles" ? (
-          <RolesTab serverId={server.id} closeModal={closeModal} />
+          <RolesTab serverId={serverId} closeModal={closeModal} />
         ) : (
-          <BansTab serverId={server.id} />
+          <BansTab serverId={serverId} />
         )}
       </div>
     </div>
