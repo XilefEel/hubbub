@@ -3,13 +3,8 @@ import SubmitButton from "@/components/ui/SubmitButton";
 import { pb } from "@/lib/pocketbase";
 import type { Server } from "@/lib/types";
 import { useState, useRef, useMemo, useEffect } from "react";
-import {
-  useCreateServer,
-  useRegenerateInvite,
-  useUpdateServer,
-} from "../hooks/useServers";
+import { useCreateServer, useUpdateServer } from "../hooks/useServers";
 import { useNavigate } from "@tanstack/react-router";
-import { Link } from "lucide-react";
 
 export default function ServerForm({
   server,
@@ -25,13 +20,6 @@ export default function ServerForm({
   const [name, setName] = useState(server?.name ?? "");
   const [iconFile, setIconFile] = useState<File | null>(null);
   const [removeIcon, setRemoveIcon] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  const copyInviteCode = async () => {
-    if (!server) return;
-    await navigator.clipboard.writeText(server.inviteCode);
-    setCopied(true);
-  };
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -86,17 +74,6 @@ export default function ServerForm({
         },
       );
     }
-  };
-
-  const regenerate = useRegenerateInvite();
-
-  const handleRegenerate = () => {
-    if (!server) return;
-    if (
-      !window.confirm("Regenerate the code? The current one will stop working.")
-    )
-      return;
-    regenerate.mutate(server.id, { onSuccess: () => setCopied(false) });
   };
 
   return (
@@ -180,35 +157,6 @@ export default function ServerForm({
           </SubmitButton>
         </div>
       </div>
-
-      {isEdit && (
-        <div className="flex items-center gap-2 border-t pt-4">
-          <span className="flex items-center gap-2">
-            <Link className="size-4 shrink-0" />
-            Invite Code
-          </span>
-
-          <p className="ml-auto font-mono text-muted-foreground select-all">
-            {server.inviteCode}
-          </p>
-
-          <button
-            type="button"
-            onClick={handleRegenerate}
-            className="shrink-0 rounded-md border px-3 py-1.5 transition-colors duration-100 hover:bg-accent"
-          >
-            Regenerate
-          </button>
-
-          <button
-            type="button"
-            onClick={copyInviteCode}
-            className="shrink-0 rounded-md border px-3 py-1.5 transition-colors duration-100 hover:bg-accent"
-          >
-            {copied ? "Copied!" : "Copy"}
-          </button>
-        </div>
-      )}
     </form>
   );
 }

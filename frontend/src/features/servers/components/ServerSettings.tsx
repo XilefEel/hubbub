@@ -6,6 +6,7 @@ import ServerForm from "./ServerForm";
 import RolesTab from "@/features/roles/components/RolesTab";
 import BansTab from "@/features/members/components/BansTab";
 import type { ServerTab } from "@/app/modals/useModalStore";
+import InviteSection from "./InviteSection";
 
 const TABS: { id: ServerTab; label: string; Icon: LucideIcon }[] = [
   { id: "overview", label: "Overview", Icon: Settings },
@@ -64,6 +65,7 @@ export default function ServerSettings({
           <>
             <h2 className="mb-2 font-semibold">Server details</h2>
             <ServerForm server={server} closeModal={closeModal} />
+            <InviteSection server={server} />
           </>
         ) : activeTab === "roles" ? (
           <RolesTab serverId={server.id} closeModal={closeModal} />
