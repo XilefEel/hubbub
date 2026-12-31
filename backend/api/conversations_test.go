@@ -10,12 +10,6 @@ import (
 	"hubbub/backend/testutils"
 )
 
-const (
-	openDmURL        = "/api/dms/open"
-	groupURL         = "/api/dms/group"
-	conversationsURL = "/api/collections/conversations/records/"
-)
-
 func memberIDs(env *testutils.Env, u *testutils.User, conversationID string) []string {
 	env.T.Helper()
 
@@ -61,7 +55,7 @@ func TestLoggedOutUserCannotOpenDm(t *testing.T) {
 		http.StatusUnauthorized,
 		nil,
 		http.MethodPost,
-		openDmURL,
+		testutils.OpenDmURL,
 		map[string]any{"userId": bob.ID},
 	)
 }
@@ -74,7 +68,7 @@ func TestCannotOpenDmWithSelf(t *testing.T) {
 		http.StatusBadRequest,
 		alice,
 		http.MethodPost,
-		openDmURL,
+		testutils.OpenDmURL,
 		map[string]any{"userId": alice.ID},
 	)
 }
@@ -88,7 +82,7 @@ func TestUnrelatedUsersCannotOpenDm(t *testing.T) {
 		http.StatusForbidden,
 		alice,
 		http.MethodPost,
-		openDmURL,
+		testutils.OpenDmURL,
 		map[string]any{"userId": bob.ID},
 	)
 }
@@ -103,6 +97,7 @@ func TestServerMembersCanOpenAndReuseDm(t *testing.T) {
 	if second != first {
 		t.Errorf("second conversation = %s, want %s", second, first)
 	}
+
 	wantMembers(env, alice, first, alice, bob)
 }
 
@@ -117,7 +112,7 @@ func TestFriendsCanOpenDm(t *testing.T) {
 	conversation := env.Must(
 		alice,
 		http.MethodGet,
-		conversationsURL+id,
+		testutils.ConversationsURL+"/"+id,
 		nil,
 	)
 	if conversation["isGroup"] != false {
@@ -136,7 +131,7 @@ func TestGroupNeedsThreePeople(t *testing.T) {
 		http.StatusBadRequest,
 		alice,
 		http.MethodPost,
-		groupURL,
+		testutils.GroupDmURL,
 		map[string]any{"userIds": []string{bob.ID}, "name": "Too Small"},
 	)
 }
@@ -156,7 +151,7 @@ func TestGroupCannotExceedTenPeople(t *testing.T) {
 		http.StatusBadRequest,
 		owner,
 		http.MethodPost,
-		groupURL,
+		testutils.GroupDmURL,
 		map[string]any{"userIds": ids, "name": "Too Big"},
 	)
 }
@@ -175,7 +170,7 @@ func TestGroupOnlyAllowsFriends(t *testing.T) {
 		http.StatusForbidden,
 		alice,
 		http.MethodPost,
-		groupURL,
+		testutils.GroupDmURL,
 		map[string]any{
 			"userIds": []string{bob.ID, dave.ID, carol.ID},
 			"name":    "Friends",
@@ -195,7 +190,7 @@ func TestGroupDeduplicatesMembers(t *testing.T) {
 	group := env.Must(
 		alice,
 		http.MethodPost,
-		groupURL,
+		testutils.GroupDmURL,
 		map[string]any{
 			"userIds": []string{alice.ID, bob.ID, bob.ID, carol.ID},
 			"name":    "Friends",
@@ -220,7 +215,7 @@ func TestOnlyOwnerCanEditGroup(t *testing.T) {
 	created := env.Must(
 		alice,
 		http.MethodPost,
-		groupURL,
+		testutils.GroupDmURL,
 		map[string]any{
 			"userIds": []string{bob.ID, carol.ID},
 			"name":    "Original",
@@ -231,14 +226,15 @@ func TestOnlyOwnerCanEditGroup(t *testing.T) {
 	env.Expect(
 		http.StatusForbidden,
 		bob,
-		http.MethodPatch, groupURL+"/"+id,
+		http.MethodPatch,
+		testutils.GroupDmURL+"/"+id,
 		map[string]any{"name": "Unauthorized"},
 	)
 
 	updated := env.Must(
 		alice,
 		http.MethodPatch,
-		groupURL+"/"+id,
+		testutils.GroupDmURL+"/"+id,
 		map[string]any{
 			"name":    "Renamed",
 			"userIds": []string{dave.ID},
@@ -251,7 +247,7 @@ func TestOnlyOwnerCanEditGroup(t *testing.T) {
 	conversation := env.Must(
 		alice,
 		http.MethodGet,
-		conversationsURL+id,
+		testutils.ConversationsURL+"/"+id,
 		nil,
 	)
 	if conversation["name"] != "Renamed" {

@@ -7,14 +7,6 @@ import (
 	"hubbub/backend/testutils"
 )
 
-func channelTypingURL(channelID string) string {
-	return "/api/channels/" + channelID + "/typing"
-}
-
-func conversationTypingURL(conversationID string) string {
-	return "/api/conversations/" + conversationID + "/typing"
-}
-
 func sendTyping(env *testutils.Env, u *testutils.User, path string) {
 	env.T.Helper()
 	if data := env.Must(u, http.MethodPost, path, nil); len(data) != 0 {
@@ -25,8 +17,13 @@ func sendTyping(env *testutils.Env, u *testutils.User, path string) {
 func TestLoggedOutUserCannotSendChannelTyping(t *testing.T) {
 	env := testutils.NewEnv(t)
 
-	env.Expect(http.StatusUnauthorized, nil, http.MethodPost,
-		channelTypingURL("missing-channel"), nil)
+	env.Expect(
+		http.StatusUnauthorized,
+		nil,
+		http.MethodPost,
+		testutils.ChannelTypingURL("missing-channel"),
+		nil,
+	)
 }
 
 func TestNonMemberCannotSendChannelTyping(t *testing.T) {
@@ -39,7 +36,7 @@ func TestNonMemberCannotSendChannelTyping(t *testing.T) {
 		http.StatusForbidden,
 		bob,
 		http.MethodPost,
-		channelTypingURL(channelID),
+		testutils.ChannelTypingURL(channelID),
 		nil,
 	)
 }
@@ -52,32 +49,22 @@ func TestCannotSendTypingToMissingChannel(t *testing.T) {
 		http.StatusNotFound,
 		alice,
 		http.MethodPost,
-		channelTypingURL("missing-channel"),
+		testutils.ChannelTypingURL("missing-channel"),
 		nil,
 	)
 }
 
 func TestCannotSendTypingToVoiceChannel(t *testing.T) {
 	env := testutils.NewEnv(t)
-
 	alice := env.MakeUser("alice")
 	serverID, _ := env.MakeServer(alice)
-	voice := env.Must(
-		alice, http.MethodPost,
-		"/api/collections/channels/records",
-		map[string]any{
-			"name":   "voice-channel",
-			"server": serverID,
-			"type":   "voice",
-		},
-	)
-	voiceID, _ := voice["id"].(string)
+	voiceID := env.MakeChannel(alice, serverID, "voice-channel", "voice")
 
 	env.Expect(
 		http.StatusBadRequest,
 		alice,
 		http.MethodPost,
-		channelTypingURL(voiceID),
+		testutils.ChannelTypingURL(voiceID),
 		nil,
 	)
 }
@@ -86,34 +73,32 @@ func TestMemberCanSendChannelTyping(t *testing.T) {
 	env := testutils.NewEnv(t)
 	_, bob, _, channelID := env.MakeServerWithMember()
 
-	sendTyping(env, bob, channelTypingURL(channelID))
+	sendTyping(env, bob, testutils.ChannelTypingURL(channelID))
 }
 
 func TestLoggedOutUserCannotSendConversationTyping(t *testing.T) {
 	env := testutils.NewEnv(t)
-
 	env.Expect(
 		http.StatusUnauthorized,
 		nil,
 		http.MethodPost,
-		conversationTypingURL("missing-conversation"), nil,
+		testutils.ConversationTypingURL("missing-conversation"), nil,
 	)
 }
 
 func TestConversationMemberCanSendTyping(t *testing.T) {
 	env := testutils.NewEnv(t)
-
 	alice := env.MakeUser("alice")
 	bob := env.MakeUser("bob")
+
 	env.MakeFriends(alice, bob)
 
 	conversationID := env.OpenDm(alice, bob)
-	sendTyping(env, bob, conversationTypingURL(conversationID))
+	sendTyping(env, bob, testutils.ConversationTypingURL(conversationID))
 }
 
 func TestNonMemberCannotSendConversationTyping(t *testing.T) {
 	env := testutils.NewEnv(t)
-
 	alice := env.MakeUser("alice")
 	bob := env.MakeUser("bob")
 	carol := env.MakeUser("carol")
@@ -125,6 +110,6 @@ func TestNonMemberCannotSendConversationTyping(t *testing.T) {
 		http.StatusForbidden,
 		carol,
 		http.MethodPost,
-		conversationTypingURL(conversationID), nil,
+		testutils.ConversationTypingURL(conversationID), nil,
 	)
 }

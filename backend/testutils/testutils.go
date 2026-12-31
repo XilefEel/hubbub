@@ -13,10 +13,6 @@ import (
 	_ "hubbub/backend/migrations"
 )
 
-func records(collection string) string {
-	return "/api/collections/" + collection + "/records"
-}
-
 func NewApp(t testing.TB) *tests.TestApp {
 	t.Helper()
 	app, err := tests.NewTestApp(t.TempDir())
@@ -40,7 +36,7 @@ func (e *Env) MakeUser(name string) *User {
 	data := e.Must(
 		nil,
 		"POST",
-		records(collections.Users),
+		UsersURL,
 		map[string]any{
 			"name":            name,
 			"email":           name + "@test.com",
@@ -48,7 +44,7 @@ func (e *Env) MakeUser(name string) *User {
 			"passwordConfirm": "password123",
 		})
 
-	record, err := e.App.FindRecordById("users", data["id"].(string))
+	record, err := e.App.FindRecordById(collections.Users, data["id"].(string))
 	if err != nil {
 		e.T.Fatal(err)
 	}
@@ -66,7 +62,7 @@ func (e *Env) MakeServer(owner *User) (string, string) {
 	data := e.Must(
 		owner,
 		"POST",
-		records(collections.Servers),
+		ServersURL,
 		map[string]any{"name": "Test Server"},
 	)
 
@@ -138,6 +134,28 @@ func (e *Env) OpenDm(u, target *User) string {
 	id, ok := data["conversationId"].(string)
 	if !ok {
 		e.T.Fatalf("no conversationId in response: %v", data)
+	}
+
+	return id
+}
+
+func (e *Env) MakeChannel(owner *User, serverID, name, channelType string) string {
+	e.T.Helper()
+
+	channel := e.Must(
+		owner,
+		http.MethodPost,
+		"/api/collections/channels/records",
+		map[string]any{
+			"name":   name,
+			"server": serverID,
+			"type":   channelType,
+		},
+	)
+
+	id, ok := channel["id"].(string)
+	if !ok {
+		e.T.Fatalf("no id in response: %v", channel)
 	}
 
 	return id

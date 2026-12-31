@@ -8,8 +8,6 @@ import (
 	"hubbub/backend/testutils"
 )
 
-const participantsURL = "/api/collections/voice_participants/records"
-
 func countParticipants(env *testutils.Env, u *testutils.User, channelID string) int {
 	env.T.Helper()
 
@@ -17,7 +15,7 @@ func countParticipants(env *testutils.Env, u *testutils.User, channelID string) 
 	data := env.Must(
 		u,
 		http.MethodGet,
-		participantsURL+"?filter="+url.QueryEscape(filter),
+		testutils.VoiceParticipantsURL+"?filter="+url.QueryEscape(filter),
 		nil,
 	)
 	items, _ := data["items"].([]any)
@@ -31,23 +29,13 @@ func TestNonMemberCannotJoinVoiceChannel(t *testing.T) {
 	bob := env.MakeUser("bob")
 	serverID, _ := env.MakeServer(alice)
 
-	voice := env.Must(
-		alice,
-		http.MethodPost,
-		channelsURL,
-		map[string]any{
-			"name":   "voice-channel",
-			"server": serverID,
-			"type":   "voice",
-		},
-	)
-	voiceID, _ := voice["id"].(string)
+	voiceID := env.MakeChannel(alice, serverID, "voice-channel", "voice")
 
 	env.Expect(
 		http.StatusBadRequest,
 		bob,
 		http.MethodPost,
-		participantsURL,
+		testutils.VoiceParticipantsURL,
 		map[string]any{"channel": voiceID, "user": bob.ID},
 	)
 	if n := countParticipants(env, alice, voiceID); n != 0 {
@@ -57,7 +45,7 @@ func TestNonMemberCannotJoinVoiceChannel(t *testing.T) {
 	env.Must(
 		alice,
 		http.MethodPost,
-		participantsURL,
+		testutils.VoiceParticipantsURL,
 		map[string]any{"channel": voiceID, "user": alice.ID},
 	)
 	if n := countParticipants(env, alice, voiceID); n != 1 {

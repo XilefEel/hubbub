@@ -8,15 +8,13 @@ import (
 	"hubbub/backend/testutils"
 )
 
-const messagesURL = "/api/collections/messages/records"
-
 func sendMessage(env *testutils.Env, u *testutils.User, channelID, content string) string {
 	env.T.Helper()
 
 	message := env.Must(
 		u,
 		http.MethodPost,
-		messagesURL,
+		testutils.MessagesURL,
 		map[string]any{
 			"channel": channelID,
 			"user":    u.ID,
@@ -35,7 +33,7 @@ func countMessages(env *testutils.Env, u *testutils.User, channelID string) int 
 	data := env.Must(
 		u,
 		http.MethodGet,
-		messagesURL+"?filter="+url.QueryEscape(filter),
+		testutils.MessagesURL+"?filter="+url.QueryEscape(filter),
 		nil,
 	)
 	items, _ := data["items"].([]any)
@@ -51,7 +49,7 @@ func TestMemberCannotPostAsSomeoneElse(t *testing.T) {
 		http.StatusBadRequest,
 		bob,
 		http.MethodPost,
-		messagesURL,
+		testutils.MessagesURL,
 		map[string]any{
 			"channel": channelID,
 			"user":    alice.ID,
@@ -65,24 +63,15 @@ func TestAuthorCannotMoveMessage(t *testing.T) {
 	alice := env.MakeUser("alice")
 	serverID, generalID := env.MakeServer(alice)
 
-	other := env.Must(
-		alice,
-		http.MethodPost,
-		channelsURL,
-		map[string]any{
-			"name":   "channel-2",
-			"server": serverID,
-			"type":   "text",
-		},
-	)
-	messageURL := messagesURL + "/" + sendMessage(env, alice, generalID, "In general")
+	otherID := env.MakeChannel(alice, serverID, "channel-2", "text")
+	messageURL := testutils.MessagesURL + "/" + sendMessage(env, alice, generalID, "In general")
 
 	env.Expect(
 		http.StatusNotFound,
 		alice,
 		http.MethodPatch,
 		messageURL,
-		map[string]any{"channel": other["id"]},
+		map[string]any{"channel": otherID},
 	)
 
 	message := env.Must(alice, http.MethodGet, messageURL, nil)
@@ -94,7 +83,7 @@ func TestAuthorCannotMoveMessage(t *testing.T) {
 func TestMemberCannotEditOthersMessage(t *testing.T) {
 	env := testutils.NewEnv(t)
 	alice, bob, _, channelID := env.MakeServerWithMember()
-	messageURL := messagesURL + "/" + sendMessage(env, alice, channelID, "Alice's message")
+	messageURL := testutils.MessagesURL + "/" + sendMessage(env, alice, channelID, "Alice's message")
 
 	env.Expect(
 		http.StatusNotFound,
@@ -112,11 +101,10 @@ func TestMemberCannotEditOthersMessage(t *testing.T) {
 
 func TestNonMemberCannotReadMessages(t *testing.T) {
 	env := testutils.NewEnv(t)
-
 	alice := env.MakeUser("alice")
 	bob := env.MakeUser("bob")
-	_, channelID := env.MakeServer(alice)
 
+	_, channelID := env.MakeServer(alice)
 	sendMessage(env, alice, channelID, "secret message")
 
 	if n := countMessages(env, bob, channelID); n != 0 {

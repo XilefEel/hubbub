@@ -10,8 +10,6 @@ import (
 	"hubbub/backend/testutils"
 )
 
-const membersURL = "/api/collections/server_members/records"
-
 func membershipURL(env *testutils.Env, serverID, userID string) string {
 	env.T.Helper()
 
@@ -24,7 +22,7 @@ func membershipURL(env *testutils.Env, serverID, userID string) string {
 		env.T.Fatal(err)
 	}
 
-	return membersURL + "/" + record.Id
+	return testutils.ServerMembersURL + "/" + record.Id
 }
 
 func TestMemberCanLeaveServer(t *testing.T) {
@@ -50,9 +48,9 @@ func TestMemberCanLeaveServer(t *testing.T) {
 
 func TestMemberCannotKickMember(t *testing.T) {
 	env := testutils.NewEnv(t)
-
 	alice, bob, serverID, _ := env.MakeServerWithMember()
 	carol := env.MakeUser("carol")
+
 	env.AddMember(serverID, carol.ID)
 	carolURL := membershipURL(env, serverID, carol.ID)
 

@@ -7,15 +7,10 @@ import (
 	"hubbub/backend/testutils"
 )
 
-const (
-	heartbeatURL = "/api/presence/heartbeat"
-	usersURL     = "/api/collections/users/records/"
-)
-
 func heartbeat(env *testutils.Env, u *testutils.User) map[string]any {
 	env.T.Helper()
 
-	data := env.Must(u, http.MethodPost, heartbeatURL, nil)
+	data := env.Must(u, http.MethodPost, testutils.HeartbeatURL, nil)
 	online, ok := data["online"].(map[string]any)
 	if !ok {
 		env.T.Fatalf("no online map in response: %v", data)
@@ -26,8 +21,12 @@ func heartbeat(env *testutils.Env, u *testutils.User) map[string]any {
 
 func setPreference(env *testutils.Env, u *testutils.User, preference string) map[string]any {
 	env.T.Helper()
-	env.Must(u, http.MethodPatch, usersURL+u.ID,
-		map[string]any{"presencePreference": preference})
+	env.Must(
+		u,
+		http.MethodPatch,
+		testutils.UsersURL+"/"+u.ID,
+		map[string]any{"presencePreference": preference},
+	)
 
 	return heartbeat(env, u)
 }
@@ -53,7 +52,7 @@ func TestLoggedOutUserCannotHeartbeat(t *testing.T) {
 		http.StatusUnauthorized,
 		nil,
 		http.MethodPost,
-		heartbeatURL,
+		testutils.HeartbeatURL,
 		nil,
 	)
 }
@@ -104,7 +103,7 @@ func TestCannotSetInvalidPreference(t *testing.T) {
 		http.StatusBadRequest,
 		alice,
 		http.MethodPatch,
-		usersURL+alice.ID,
+		testutils.UsersURL+"/"+alice.ID,
 		map[string]any{"presencePreference": "invalid"},
 	)
 }
@@ -151,7 +150,7 @@ func TestCannotUpdateOthersPreference(t *testing.T) {
 		http.StatusNotFound,
 		bob,
 		http.MethodPatch,
-		usersURL+alice.ID,
+		testutils.UsersURL+"/"+alice.ID,
 		map[string]any{"presencePreference": "dnd"},
 	)
 }

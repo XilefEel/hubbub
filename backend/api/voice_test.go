@@ -7,33 +7,13 @@ import (
 	"hubbub/backend/testutils"
 )
 
-const voiceTokenURL = "/api/voice/token"
-
-func makeVoiceChannel(env *testutils.Env, owner *testutils.User, serverID string) string {
-	env.T.Helper()
-
-	channel := env.Must(
-		owner,
-		http.MethodPost,
-		"/api/collections/channels/records",
-		map[string]any{
-			"name":   "voice-channel",
-			"server": serverID,
-			"type":   "voice",
-		},
-	)
-	id, _ := channel["id"].(string)
-
-	return id
-}
-
 func wantToken(env *testutils.Env, u *testutils.User, scope, id string) {
 	env.T.Helper()
 
 	data := env.Must(
 		u,
 		http.MethodPost,
-		voiceTokenURL,
+		testutils.VoiceTokenURL,
 		map[string]any{"type": scope, "id": id},
 	)
 	if token, _ := data["token"].(string); token == "" {
@@ -50,7 +30,7 @@ func wantTokenError(env *testutils.Env, status int, u *testutils.User, scope, id
 	env.Expect(
 		status,
 		u,
-		http.MethodPost, voiceTokenURL,
+		http.MethodPost, testutils.VoiceTokenURL,
 		map[string]any{"type": scope, "id": id},
 	)
 }
@@ -66,14 +46,24 @@ func TestOwnerCanRequestChannelToken(t *testing.T) {
 	alice := env.MakeUser("alice")
 	serverID, _ := env.MakeServer(alice)
 
-	wantToken(env, alice, "channel", makeVoiceChannel(env, alice, serverID))
+	wantToken(
+		env,
+		alice,
+		"channel",
+		env.MakeChannel(alice, serverID, "voice-channel", "voice"),
+	)
 }
 
 func TestMemberCanRequestChannelToken(t *testing.T) {
 	env := testutils.NewEnv(t)
 	alice, bob, serverID, _ := env.MakeServerWithMember()
 
-	wantToken(env, bob, "channel", makeVoiceChannel(env, alice, serverID))
+	wantToken(
+		env,
+		bob,
+		"channel",
+		env.MakeChannel(alice, serverID, "voice-channel", "voice"),
+	)
 }
 
 func TestNonMemberCannotRequestChannelToken(t *testing.T) {
@@ -81,7 +71,7 @@ func TestNonMemberCannotRequestChannelToken(t *testing.T) {
 	alice := env.MakeUser("alice")
 	bob := env.MakeUser("bob")
 	serverID, _ := env.MakeServer(alice)
-	voiceID := makeVoiceChannel(env, alice, serverID)
+	voiceID := env.MakeChannel(alice, serverID, "voice-channel", "voice")
 
 	wantTokenError(env, http.StatusForbidden, bob, "channel", voiceID)
 }
@@ -103,7 +93,7 @@ func TestCannotRequestTokenWithBadInput(t *testing.T) {
 		http.StatusBadRequest,
 		alice,
 		http.MethodPost,
-		voiceTokenURL,
+		testutils.VoiceTokenURL,
 		map[string]any{"type": "channel"},
 	)
 }

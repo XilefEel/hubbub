@@ -7,8 +7,6 @@ import (
 	"hubbub/backend/testutils"
 )
 
-const channelsURL = "/api/collections/channels/records"
-
 func TestOwnerCanManageChannel(t *testing.T) {
 	env := testutils.NewEnv(t)
 	alice := env.MakeUser("alice")
@@ -17,7 +15,7 @@ func TestOwnerCanManageChannel(t *testing.T) {
 	created := env.Must(
 		alice,
 		http.MethodPost,
-		channelsURL,
+		testutils.ChannelsURL,
 		map[string]any{
 			"name":   "Alice's Channel",
 			"server": serverID,
@@ -28,7 +26,7 @@ func TestOwnerCanManageChannel(t *testing.T) {
 	}
 
 	id, _ := created["id"].(string)
-	channelURL := channelsURL + "/" + id
+	channelURL := testutils.ChannelsURL + "/" + id
 
 	updated := env.Must(
 		alice,
@@ -46,11 +44,11 @@ func TestOwnerCanManageChannel(t *testing.T) {
 
 func TestOwnerCannotMoveChannel(t *testing.T) {
 	env := testutils.NewEnv(t)
-
 	alice := env.MakeUser("alice")
 	serverID, channelID := env.MakeServer(alice)
 	otherID, _ := env.MakeServer(alice)
-	channelURL := channelsURL + "/" + channelID
+
+	channelURL := testutils.ChannelsURL + "/" + channelID
 
 	env.Expect(
 		http.StatusNotFound,

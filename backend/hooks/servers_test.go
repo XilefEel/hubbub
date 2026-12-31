@@ -8,21 +8,28 @@ import (
 	"hubbub/backend/testutils"
 )
 
-const serversURL = "/api/collections/servers/records"
-
 func TestLoggedOutUserCannotCreateServer(t *testing.T) {
 	env := testutils.NewEnv(t)
 
-	env.Expect(http.StatusBadRequest, nil, http.MethodPost, serversURL,
-		map[string]any{"name": "My Server"})
+	env.Expect(
+		http.StatusBadRequest,
+		nil,
+		http.MethodPost,
+		testutils.ServersURL,
+		map[string]any{"name": "My Server"},
+	)
 }
 
 func TestLoggedInUserCanCreateServer(t *testing.T) {
 	env := testutils.NewEnv(t)
 	alice := env.MakeUser("alice")
 
-	server := env.Must(alice, http.MethodPost, serversURL,
-		map[string]any{"name": "Alice's Server"})
+	server := env.Must(
+		alice,
+		http.MethodPost,
+		testutils.ServersURL,
+		map[string]any{"name": "Alice's Server"},
+	)
 
 	if server["name"] != "Alice's Server" {
 		t.Errorf("name = %v", server["name"])
@@ -41,16 +48,35 @@ func TestCannotSendOwnerOrInviteCode(t *testing.T) {
 	alice := env.MakeUser("alice")
 	bob := env.MakeUser("bob")
 
-	env.Expect(http.StatusBadRequest, alice, http.MethodPost, serversURL,
-		map[string]any{"name": "Evil", "owner": bob.ID, "inviteCode": "hacked00"})
+	env.Expect(
+		http.StatusBadRequest,
+		alice,
+		http.MethodPost,
+		testutils.ServersURL,
+		map[string]any{
+			"name":       "Evil",
+			"owner":      bob.ID,
+			"inviteCode": "hacked00",
+		},
+	)
 }
 
 func TestServersGetDistinctInviteCodes(t *testing.T) {
 	env := testutils.NewEnv(t)
 	alice := env.MakeUser("alice")
 
-	a := env.Must(alice, http.MethodPost, serversURL, map[string]any{"name": "A"})
-	b := env.Must(alice, http.MethodPost, serversURL, map[string]any{"name": "B"})
+	a := env.Must(
+		alice,
+		http.MethodPost,
+		testutils.ServersURL,
+		map[string]any{"name": "A"},
+	)
+	b := env.Must(
+		alice,
+		http.MethodPost,
+		testutils.ServersURL,
+		map[string]any{"name": "B"},
+	)
 
 	if a["inviteCode"] == b["inviteCode"] {
 		t.Errorf("both servers got invite code %v", a["inviteCode"])
@@ -63,7 +89,13 @@ func TestNonMemberCannotViewServer(t *testing.T) {
 	bob := env.MakeUser("bob")
 	serverID, _ := env.MakeServer(alice)
 
-	env.Expect(http.StatusNotFound, bob, http.MethodGet, serversURL+"/"+serverID, nil)
+	env.Expect(
+		http.StatusNotFound,
+		bob,
+		http.MethodGet,
+		testutils.ServersURL+"/"+serverID,
+		nil,
+	)
 }
 
 func TestNonMemberCannotPost(t *testing.T) {
@@ -72,7 +104,11 @@ func TestNonMemberCannotPost(t *testing.T) {
 	bob := env.MakeUser("bob")
 	_, channelID := env.MakeServer(alice)
 
-	env.Expect(http.StatusBadRequest, bob, http.MethodPost, "/api/collections/messages/records",
+	env.Expect(
+		http.StatusBadRequest,
+		bob,
+		http.MethodPost,
+		"/api/collections/messages/records",
 		map[string]any{
 			"channel": channelID,
 			"user":    bob.ID,
@@ -84,9 +120,10 @@ func TestOnlyOwnerCanDeleteServer(t *testing.T) {
 	env := testutils.NewEnv(t)
 	alice := env.MakeUser("alice")
 	bob := env.MakeUser("bob")
+
 	serverID, _ := env.MakeServer(alice)
+	serverURL := testutils.ServersURL + "/" + serverID
 	env.AddMember(serverID, bob.ID)
-	serverURL := serversURL + "/" + serverID
 
 	env.Expect(http.StatusNotFound, bob, http.MethodDelete, serverURL, nil)
 	env.Must(alice, http.MethodGet, serverURL, nil)
