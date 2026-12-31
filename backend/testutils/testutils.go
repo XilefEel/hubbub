@@ -1,6 +1,7 @@
 package testutils
 
 import (
+	"net/http"
 	"testing"
 
 	"github.com/pocketbase/pocketbase/core"
@@ -103,4 +104,41 @@ func (e *Env) MakeServerWithMember() (alice, bob *User, serverID, channelID stri
 	e.AddMember(serverID, bob.ID)
 
 	return alice, bob, serverID, channelID
+}
+
+func (e *Env) MakeFriends(requester, addressee *User) {
+	e.T.Helper()
+	const friendshipsURL = "/api/collections/friendships/records"
+
+	friendship := e.Must(requester, http.MethodPost, friendshipsURL, map[string]any{
+		"requester": requester.ID,
+		"addressee": addressee.ID,
+		"status":    "pending",
+	})
+	id, _ := friendship["id"].(string)
+
+	e.Must(
+		addressee,
+		http.MethodPatch,
+		friendshipsURL+"/"+id,
+		map[string]any{"status": "accepted"},
+	)
+}
+
+func (e *Env) OpenDm(u, target *User) string {
+	e.T.Helper()
+
+	data := e.Must(
+		u,
+		http.MethodPost,
+		"/api/dms/open",
+		map[string]any{"userId": target.ID},
+	)
+
+	id, ok := data["conversationId"].(string)
+	if !ok {
+		e.T.Fatalf("no conversationId in response: %v", data)
+	}
+
+	return id
 }
