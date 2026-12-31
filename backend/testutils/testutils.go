@@ -92,3 +92,15 @@ func (e *Env) AddMember(serverID, userID string) {
 		e.T.Fatal(err)
 	}
 }
+
+func (e *Env) MakeServerWithMember() (alice, bob *User, serverID, channelID string) {
+	e.T.Helper()
+
+	alice = e.MakeUser("alice")
+	bob = e.MakeUser("bob")
+	serverID, channelID = e.MakeServer(alice)
+
+	e.AddMember(serverID, bob.ID)
+
+	return alice, bob, serverID, channelID
+}
