@@ -40,3 +40,7 @@ func ReorderURL(serverID string) string {
 func MemberRoleURL(serverID, userID, roleID string) string {
 	return "/api/servers/" + serverID + "/members/" + userID + "/roles/" + roleID
 }
+
+func KickURL(serverID, userID string) string {
+	return "/api/servers/" + serverID + "/members/" + userID
+}
