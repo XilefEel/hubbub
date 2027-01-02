@@ -91,3 +91,20 @@ func (e *Env) Expect(want int, u *User, method, path string, body any) {
 		e.T.Fatalf("%s %s: got %d, want %d: %v", method, path, status, want, data)
 	}
 }
+
+func (e *Env) GetList(u *User, path string) []map[string]any {
+	e.T.Helper()
+	req := httptest.NewRequest(http.MethodGet, path, nil)
+	req.Header.Set("Authorization", u.Token)
+	res := httptest.NewRecorder()
+	e.mux.ServeHTTP(res, req)
+
+	if res.Code != http.StatusOK {
+		e.T.Fatalf("GET %s: %d %s", path, res.Code, res.Body)
+	}
+	var items []map[string]any
+	if err := json.Unmarshal(res.Body.Bytes(), &items); err != nil {
+		e.T.Fatal(err)
+	}
+	return items
+}

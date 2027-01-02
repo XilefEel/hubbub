@@ -44,3 +44,11 @@ func MemberRoleURL(serverID, userID, roleID string) string {
 func KickURL(serverID, userID string) string {
 	return "/api/servers/" + serverID + "/members/" + userID
 }
+
+func BansURL(serverID string) string {
+	return "/api/servers/" + serverID + "/bans"
+}
+
+func BanURL(serverID, userID string) string {
+	return BansURL(serverID) + "/" + userID
+}
