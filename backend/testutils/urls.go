@@ -24,3 +24,19 @@ func ChannelTypingURL(channelID string) string {
 func ConversationTypingURL(conversationID string) string {
 	return "/api/conversations/" + conversationID + "/typing"
 }
+
+func RolesURL(serverID string) string {
+	return "/api/servers/" + serverID + "/roles"
+}
+
+func RoleURL(serverID, roleID string) string {
+	return RolesURL(serverID) + "/" + roleID
+}
+
+func ReorderURL(serverID string) string {
+	return RolesURL(serverID) + "/reorder"
+}
+
+func MemberRoleURL(serverID, userID, roleID string) string {
+	return "/api/servers/" + serverID + "/members/" + userID + "/roles/" + roleID
+}

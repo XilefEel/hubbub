@@ -211,8 +211,12 @@ func checkRolePermissions(e *core.RequestEvent) (*core.Record, *core.Record, err
 		return nil, nil, e.NotFoundError("Role not found", nil)
 	}
 
-	if !permissions.Can(e.App, server, actor, permissions.ManageRoles) {
+	perms := permissions.GetPerms(e.App, server, actor)
+	if !perms.Has(permissions.ManageRoles) {
 		return nil, nil, e.ForbiddenError("You can't manage roles", nil)
+	}
+	if !perms.Has(permissions.Permission(role.GetInt("permissions"))) {
+		return nil, nil, e.ForbiddenError("That role has permissions you don't have", nil)
 	}
 
 	actorRank := permissions.MemberRank(e.App, server, actor)
