@@ -5,6 +5,7 @@ import (
 	"net/url"
 	"testing"
 
+	p "hubbub/backend/permissions"
 	"hubbub/backend/testutils"
 )
 
@@ -64,7 +65,8 @@ func TestAuthorCannotMoveMessage(t *testing.T) {
 	serverID, generalID := env.MakeServer(alice)
 
 	otherID := env.MakeChannel(alice, serverID, "channel-2", "text")
-	messageURL := testutils.MessagesURL + "/" + sendMessage(env, alice, generalID, "In general")
+	messageURL := testutils.MessagesURL + "/" +
+		sendMessage(env, alice, generalID, "In general")
 
 	env.Expect(
 		http.StatusNotFound,
@@ -83,7 +85,8 @@ func TestAuthorCannotMoveMessage(t *testing.T) {
 func TestMemberCannotEditOthersMessage(t *testing.T) {
 	env := testutils.NewEnv(t)
 	alice, bob, _, channelID := env.MakeServerWithMember()
-	messageURL := testutils.MessagesURL + "/" + sendMessage(env, alice, channelID, "Alice's message")
+	messageURL := testutils.MessagesURL + "/" +
+		sendMessage(env, alice, channelID, "Alice's message")
 
 	env.Expect(
 		http.StatusNotFound,
@@ -113,4 +116,87 @@ func TestNonMemberCannotReadMessages(t *testing.T) {
 	if n := countMessages(env, alice, channelID); n != 1 {
 		t.Errorf("alice sees %d messages, want 1", n)
 	}
+}
+
+func TestOnlyMessageManagersCanDeleteOthersMessages(t *testing.T) {
+	env := testutils.NewEnv(t)
+	alice, bob, serverID, channelID := env.MakeServerWithMember()
+	outsider := env.MakeUser("outsider")
+	url := testutils.MessagesURL + "/" +
+		sendMessage(env, alice, channelID, "hello")
+
+	env.Expect(
+		http.StatusForbidden,
+		bob,
+		http.MethodDelete,
+		url,
+		nil,
+	)
+	env.Expect(
+		http.StatusForbidden,
+		outsider,
+		http.MethodDelete,
+		url,
+		nil,
+	)
+
+	env.GrantPerms(serverID, bob, p.ManageMessages)
+	env.Expect(
+		http.StatusNoContent,
+		bob,
+		http.MethodDelete,
+		url,
+		nil,
+	)
+}
+
+func TestAuthorCanDeleteOwnMessage(t *testing.T) {
+	env := testutils.NewEnv(t)
+	_, bob, _, channelID := env.MakeServerWithMember()
+	url := testutils.MessagesURL + "/" +
+		sendMessage(env, bob, channelID, "hello")
+
+	env.Expect(
+		http.StatusNoContent,
+		bob,
+		http.MethodDelete,
+		url,
+		nil,
+	)
+}
+
+func TestOnlyAuthorCanDeleteDm(t *testing.T) {
+	env := testutils.NewEnv(t)
+	alice := env.MakeUser("alice")
+	bob := env.MakeUser("bob")
+	env.MakeFriends(alice, bob)
+
+	message := env.Must(
+		alice,
+		http.MethodPost,
+		testutils.MessagesURL,
+		map[string]any{
+			"conversation": env.OpenDm(alice, bob),
+			"user":         alice.ID,
+			"content":      "hi",
+		},
+	)
+
+	id, _ := message["id"].(string)
+	url := testutils.MessagesURL + "/" + id
+
+	env.Expect(
+		http.StatusForbidden,
+		bob,
+		http.MethodDelete,
+		url,
+		nil,
+	)
+	env.Expect(
+		http.StatusNoContent,
+		alice,
+		http.MethodDelete,
+		url,
+		nil,
+	)
 }

@@ -72,3 +72,20 @@ func TestMemberCannotKickMember(t *testing.T) {
 		t.Errorf("user = %v, want %v", membership["user"], carol.ID)
 	}
 }
+
+func TestNobodyCanUpdateMemberships(t *testing.T) {
+	env := testutils.NewEnv(t)
+	alice, bob, serverID, _ := env.MakeServerWithMember()
+	otherID, _ := env.MakeServer(alice)
+	bobURL := membershipURL(env, serverID, bob.ID)
+
+	for _, u := range []*testutils.User{alice, bob} {
+		env.Expect(
+			http.StatusForbidden,
+			u,
+			http.MethodPatch,
+			bobURL,
+			map[string]any{"server": otherID},
+		)
+	}
+}

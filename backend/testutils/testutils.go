@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/pocketbase/dbx"
 	"github.com/pocketbase/pocketbase/core"
 	"github.com/pocketbase/pocketbase/tests"
 
@@ -11,6 +12,7 @@ import (
 	"hubbub/backend/collections"
 	"hubbub/backend/hooks"
 	_ "hubbub/backend/migrations"
+	"hubbub/backend/permissions"
 )
 
 func NewApp(t testing.TB) *tests.TestApp {
@@ -159,4 +161,38 @@ func (e *Env) MakeChannel(owner *User, serverID, name, channelType string) strin
 	}
 
 	return id
+}
+
+func (e *Env) GrantPerms(serverID string, u *User, perms permissions.Permission) {
+	e.T.Helper()
+
+	roles, err := e.App.FindCollectionByNameOrId(collections.Roles)
+	if err != nil {
+		e.T.Fatal(err)
+	}
+
+	role := core.NewRecord(roles)
+	role.Load(map[string]any{
+		"server":      serverID,
+		"name":        "granted",
+		"permissions": int(perms),
+		"position":    1,
+	})
+	if err := e.App.Save(role); err != nil {
+		e.T.Fatal(err)
+	}
+
+	member, err := e.App.FindFirstRecordByFilter(
+		collections.ServerMembers,
+		"server = {:server} && user = {:user}",
+		dbx.Params{"server": serverID, "user": u.ID},
+	)
+	if err != nil {
+		e.T.Fatal(err)
+	}
+
+	member.Set("roles+", role.Id)
+	if err := e.App.Save(member); err != nil {
+		e.T.Fatal(err)
+	}
 }

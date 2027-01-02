@@ -5,6 +5,7 @@ import (
 	"regexp"
 	"testing"
 
+	p "hubbub/backend/permissions"
 	"hubbub/backend/testutils"
 )
 
@@ -130,4 +131,37 @@ func TestOnlyOwnerCanDeleteServer(t *testing.T) {
 
 	env.Must(alice, http.MethodDelete, serverURL, nil)
 	env.Expect(http.StatusNotFound, alice, http.MethodGet, serverURL, nil)
+}
+
+func TestOnlyServerManagersCanEditServer(t *testing.T) {
+	env := testutils.NewEnv(t)
+	alice, bob, serverID, _ := env.MakeServerWithMember()
+	outsider := env.MakeUser("outsider")
+
+	url := testutils.ServersURL + "/" + serverID
+	body := map[string]any{"name": "Renamed"}
+
+	env.Expect(
+		http.StatusForbidden,
+		bob,
+		http.MethodPatch,
+		url,
+		body,
+	)
+	env.Expect(
+		http.StatusForbidden,
+		outsider,
+		http.MethodPatch,
+		url,
+		body,
+	)
+
+	env.GrantPerms(serverID, bob, p.ManageServer)
+	env.Must(bob, http.MethodPatch, url, body)
+	env.Must(
+		alice,
+		http.MethodPatch,
+		url,
+		map[string]any{"name": "Renamed again"},
+	)
 }

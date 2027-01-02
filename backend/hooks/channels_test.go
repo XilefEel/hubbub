@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"testing"
 
+	p "hubbub/backend/permissions"
 	"hubbub/backend/testutils"
 )
 
@@ -62,4 +63,47 @@ func TestOwnerCannotMoveChannel(t *testing.T) {
 	if channel["server"] != serverID {
 		t.Errorf("server = %v, want %v", channel["server"], serverID)
 	}
+}
+
+func TestOnlyChannelManagersCanChangeChannels(t *testing.T) {
+	env := testutils.NewEnv(t)
+	_, bob, serverID, channelID := env.MakeServerWithMember()
+	outsider := env.MakeUser("outsider")
+	url := testutils.ChannelsURL + "/" + channelID
+
+	create := map[string]any{
+		"name":   "new",
+		"server": serverID,
+		"type":   "text",
+	}
+	rename := map[string]any{"name": "renamed"}
+
+	for _, u := range []*testutils.User{bob, outsider} {
+		env.Expect(
+			http.StatusForbidden,
+			u,
+			http.MethodPost,
+			testutils.ChannelsURL,
+			create,
+		)
+		env.Expect(
+			http.StatusForbidden,
+			u,
+			http.MethodPatch,
+			url,
+			rename,
+		)
+		env.Expect(
+			http.StatusForbidden,
+			u,
+			http.MethodDelete,
+			url,
+			nil,
+		)
+	}
+
+	env.GrantPerms(serverID, bob, p.ManageChannels)
+	env.Must(bob, http.MethodPost, testutils.ChannelsURL, create)
+	env.Must(bob, http.MethodPatch, url, rename)
+	env.Must(bob, http.MethodDelete, url, nil)
 }
